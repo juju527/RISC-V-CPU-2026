@@ -1,4 +1,5 @@
-// Course interface. Defaults describe the V4 single-issue CPU.
+// Course interface. Defaults describe the dual-issue CPU; set ISSUE_WIDTH=1
+// to reproduce the V4 single-issue baseline.
 module student_top #(
     parameter integer ROB_DEPTH = 16,
     parameter integer PRF_SIZE = 48,
@@ -11,7 +12,7 @@ module student_top #(
     parameter integer ICACHE_WAYS = 1,
     parameter integer DCACHE_WAYS = 4,
     parameter integer DCACHE_WRITE_BACK = 1,
-    parameter integer ISSUE_WIDTH = 1,
+    parameter integer ISSUE_WIDTH = 2,
     parameter integer FETCH_QUEUE_DEPTH = 8,
     parameter integer FETCH_OUTSTANDING = 4,
     parameter integer BTB_ENTRIES = 64,
@@ -40,8 +41,13 @@ module student_top #(
     input  logic bvalid,
     output logic bready
 );
+    localparam integer FETCH_WORDS = (ISSUE_WIDTH >= 4) ? 4
+                                   : (ISSUE_WIDTH >= 2) ? 2 : 1;
+    localparam integer FETCH_BITS = FETCH_WORDS * 32;
+
     logic i_req_valid, i_req_ready, i_rsp_valid, i_rsp_ready, i_rsp_error;
-    logic [31:0] i_req_addr, i_rsp_data;
+    logic [31:0] i_req_addr;
+    logic [FETCH_BITS-1:0] i_rsp_data;
     logic d_req_valid, d_req_ready, d_req_write;
     logic d_rsp_valid, d_rsp_ready, d_rsp_error;
     logic [31:0] d_req_addr, d_req_wdata, d_rsp_data;
@@ -49,7 +55,8 @@ module student_top #(
 
     cpu_core #(
         .ROB_DEPTH(ROB_DEPTH), .PRF_SIZE(PRF_SIZE), .IQ_DEPTH(IQ_DEPTH),
-        .LSQ_DEPTH(LSQ_DEPTH), .MEM_QUEUE_DEPTH(MEM_QUEUE_DEPTH), .ISSUE_WIDTH(ISSUE_WIDTH), .TRACE(TRACE),
+        .LSQ_DEPTH(LSQ_DEPTH), .MEM_QUEUE_DEPTH(MEM_QUEUE_DEPTH),
+        .ISSUE_WIDTH(ISSUE_WIDTH), .FETCH_WIDTH(FETCH_WORDS), .TRACE(TRACE),
         .FETCH_QUEUE_DEPTH(FETCH_QUEUE_DEPTH), .FETCH_OUTSTANDING(FETCH_OUTSTANDING),
         .BTB_ENTRIES(BTB_ENTRIES), .EARLY_FETCH(EARLY_FETCH), .RAS_DEPTH(RAS_DEPTH), .PREDICT_ENABLE(PREDICT_ENABLE)
     ) core (
@@ -68,7 +75,7 @@ module student_top #(
         .ICACHE_BYTES(ICACHE_BYTES), .DCACHE_BYTES(DCACHE_BYTES),
         .CACHE_LINE_BYTES(CACHE_LINE_BYTES),
         .ICACHE_WAYS(ICACHE_WAYS), .DCACHE_WAYS(DCACHE_WAYS),
-        .DCACHE_WRITE_BACK(DCACHE_WRITE_BACK)
+        .DCACHE_WRITE_BACK(DCACHE_WRITE_BACK), .FETCH_WORDS(FETCH_WORDS)
     ) memory (
         .clock(clock), .reset(reset),
         .i_req_valid(i_req_valid), .i_req_ready(i_req_ready), .i_req_addr(i_req_addr),

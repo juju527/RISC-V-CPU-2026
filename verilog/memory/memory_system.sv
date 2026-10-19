@@ -4,7 +4,9 @@ module memory_system #(
     parameter integer CACHE_LINE_BYTES = 16,
     parameter integer ICACHE_WAYS = 1,
     parameter integer DCACHE_WAYS = 4,
-    parameter integer DCACHE_WRITE_BACK = 1
+    parameter integer DCACHE_WRITE_BACK = 1,
+    parameter integer FETCH_WORDS = 1,
+    parameter integer FETCH_BITS = (FETCH_WORDS > 0) ? FETCH_WORDS * 32 : 32
 ) (
     input  wire        clock,
     input  wire        reset,
@@ -13,7 +15,7 @@ module memory_system #(
     input  wire [31:0] i_req_addr,
     output wire        i_rsp_valid,
     input  wire        i_rsp_ready,
-    output wire [31:0] i_rsp_data,
+    output wire [FETCH_BITS-1:0] i_rsp_data,
     output wire        i_rsp_error,
     input  wire        d_req_valid,
     output wire        d_req_ready,
@@ -59,7 +61,8 @@ module memory_system #(
     wire [31:0] d_wr_addr, d_wr_data;
     wire [3:0] d_wr_strb;
     icache_pipeline #(
-        .CACHE_BYTES(ICACHE_BYTES), .LINE_BYTES(CACHE_LINE_BYTES)
+        .CACHE_BYTES(ICACHE_BYTES), .LINE_BYTES(CACHE_LINE_BYTES),
+        .FETCH_WORDS(FETCH_WORDS)
     ) instruction_cache (
         .clock(clock), .reset(reset),
         .req_valid(i_req_valid), .req_ready(i_req_ready), .req_addr(i_req_addr),

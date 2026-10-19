@@ -14,6 +14,8 @@ module fetch_frontend_tb #(
     logic redirect_valid = 0;
     logic [31:0] redirect_pc = 0;
     logic instruction_valid, instruction_ready = 0;
+    logic instruction_consume;
+    assign instruction_consume = instruction_ready;
     logic [31:0] instruction_pc, instruction_data, instruction_predicted_pc;
     logic instruction_error;
     logic i_req_valid, i_req_ready;
