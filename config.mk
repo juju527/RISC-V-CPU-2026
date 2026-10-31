@@ -43,8 +43,12 @@ SIM ?=
 # BUILD = build
 # MODE = opt
 # CLOCK_PERIOD_NS = 2.0
+# ABC_DRIVING_CELL = INVx1_ASAP7_75t_R
+# ABC_LOAD_FF = 5.0
 # SYNTH_OUT = build/synth
 # MAX_CYCLES = 100000000
 # LATENCY = 10
 # WAVE = trace.vcd
 # LOG = run.log
+
+include $(FRAMEWORK_DIR)/config.synth.mk

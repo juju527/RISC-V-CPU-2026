@@ -1,8 +1,13 @@
 `timescale 1ns/1ps
-module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
-    parameter integer DCACHE_BYTES = 256, parameter integer DCACHE_WAYS = 2);
+module writeback_memory_tb #(parameter integer FETCH_WIDTH = 1, parameter integer CACHE_LINE_BYTES = 16,
+    parameter integer ICACHE_LINE_BYTES = CACHE_LINE_BYTES,
+    parameter integer DCACHE_BYTES = 256, parameter integer DCACHE_WAYS = 2,
+    parameter integer FAST_HIT_RESPONSE = 0, parameter integer FAST_INSTRUCTION_RESPONSE = 0,
+    parameter integer PIPELINED_STORE_HITS = 0);
     localparam integer WAY_BYTES = DCACHE_BYTES / DCACHE_WAYS;
     localparam integer LINE_WORDS = CACHE_LINE_BYTES / 4;
+    localparam integer I_LINE_WORDS = ICACHE_LINE_BYTES / 4;
+    localparam integer CONCURRENT_WORDS = LINE_WORDS < I_LINE_WORDS ? LINE_WORDS : I_LINE_WORDS;
     localparam integer WRITE_CREDITS = 16;
     localparam integer CACHE_LINES = DCACHE_BYTES / CACHE_LINE_BYTES;
     localparam integer FLUSH_GROUP_SIZE = CACHE_LINES >= 8 ? 8 : CACHE_LINES;
@@ -35,11 +40,21 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
     wire [1:0] bresp;
     wire bvalid;
 
-    memory_system #(.CACHE_LINE_BYTES(CACHE_LINE_BYTES), .DCACHE_BYTES(DCACHE_BYTES),
-        .DCACHE_WAYS(DCACHE_WAYS), .DCACHE_WRITE_BACK(1)) dut (.*);
+    wire [31:0] i_rsp_data2;
+    reg [31:0] last_i_data2;
 
-    reg [31:0] memory [0:16383];
-    reg [31:0] expected_memory [0:16383];
+    memory_system #(.FETCH_WIDTH(FETCH_WIDTH), .CACHE_LINE_BYTES(CACHE_LINE_BYTES), .ICACHE_LINE_BYTES(ICACHE_LINE_BYTES),
+        .DCACHE_LINE_BYTES(CACHE_LINE_BYTES), .DCACHE_BYTES(DCACHE_BYTES),
+        .DCACHE_WAYS(DCACHE_WAYS), .DCACHE_WRITE_BACK(1),
+        .FAST_HIT_RESPONSE(FAST_HIT_RESPONSE), .FAST_INSTRUCTION_RESPONSE(FAST_INSTRUCTION_RESPONSE),
+        .PIPELINED_STORE_HITS(PIPELINED_STORE_HITS)) dut (.*);
+
+    // Congruent-address tests extend past 64 KiB with V7's 8 KiB way span.
+    // Scale only the bench RAM; CPU/course RAM and performance are unchanged.
+    localparam integer MEMORY_WORDS = DCACHE_BYTES > 16384 ? DCACHE_BYTES : 16384;
+    localparam integer MEMORY_BYTES = MEMORY_WORDS * 4;
+    reg [31:0] memory [0:MEMORY_WORDS-1];
+    reg [31:0] expected_memory [0:MEMORY_WORDS-1];
     integer verify_word;
     integer cycle = 0;
     integer ar_count = 0, aw_count = 0, w_count = 0, b_count = 0;
@@ -116,8 +131,8 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
                 ar_count <= ar_count + 1;
                 read_tail <= (read_tail + 1) % 32;
                 queued_due[read_tail] <= cycle + read_latency;
-                queued_rdata[read_tail] <= araddr < 65536 ? memory[araddr >> 2] : 32'b0;
-                queued_rresp[read_tail] <= araddr >= 65536 ? 2'b11 :
+                queued_rdata[read_tail] <= araddr < MEMORY_BYTES ? memory[araddr >> 2] : 32'b0;
+                queued_rresp[read_tail] <= araddr >= MEMORY_BYTES ? 2'b11 :
                     ((read_fault && araddr == read_fault_address) ? 2'b10 : 2'b00);
             end
             if (awvalid && awready) begin
@@ -125,7 +140,7 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
                 if (awaddr == 32'h80000000) begin
                     if (aw_count != b_count)
                         $fatal(1, "Exit AW was issued before all earlier B responses completed");
-                    for (verify_word = 0; verify_word < 16384; verify_word = verify_word + 1)
+                    for (verify_word = 0; verify_word < MEMORY_WORDS; verify_word = verify_word + 1)
                         if (memory[verify_word] !== expected_memory[verify_word])
                             $fatal(1, "Exit AW preceded dirty RAM visibility: address=%h got=%h expected=%h",
                                 32'(verify_word * 4), memory[verify_word], expected_memory[verify_word]);
@@ -149,7 +164,7 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
                         exit_value <= write_payloads[paired_writes % 32];
                         exit_count <= exit_count + 1;
                     end else write_responses[paired_writes % 32] <= 2'b10;
-                end else if (write_addresses[paired_writes % 32] >= 65536)
+                end else if (write_addresses[paired_writes % 32] >= MEMORY_BYTES)
                     write_responses[paired_writes % 32] <= 2'b11;
                 else begin
                     for (lane = 0; lane < 4; lane = lane + 1)
@@ -196,7 +211,7 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
             last_internal_addr <= dut.d_wr_addr;
             last_internal_data <= dut.d_wr_data;
             last_internal_mask <= dut.d_wr_strb;
-            if (dut.d_wr_valid && dut.d_wr_ready && dut.d_wr_addr < 65536) begin
+            if (dut.d_wr_valid && dut.d_wr_ready && dut.d_wr_addr < MEMORY_BYTES) begin
                 if (dut.d_wr_data !== expected_memory[dut.d_wr_addr >> 2] || dut.d_wr_strb !== 4'hf)
                     $fatal(1, "Writeback SRAM pipeline lost a word or byte mask at %h", dut.d_wr_addr);
                 // Each line starts only after all previous B responses. The
@@ -233,6 +248,7 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
             if (held_w && (!wvalid || wdata !== last_wdata || wstrb !== last_wstrb))
                 $fatal(1, "W payload/VALID changed under backpressure");
             if (held_i_rsp && (!i_rsp_valid || i_rsp_data !== last_i_data ||
+                              (FETCH_WIDTH == 2 && i_rsp_data2 !== last_i_data2) ||
                               i_rsp_error !== last_i_error))
                 $fatal(1, "I response changed under backpressure");
             if (held_d_rsp && (!d_rsp_valid || d_rsp_data !== last_d_data ||
@@ -248,6 +264,7 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
             last_wdata <= wdata;
             last_wstrb <= wstrb;
             last_i_data <= i_rsp_data;
+            last_i_data2 <= i_rsp_data2;
             last_d_data <= d_rsp_data;
             last_i_error <= i_rsp_error;
             last_d_error <= d_rsp_error;
@@ -269,6 +286,10 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
                 (!expected_error && i_rsp_data !== expected))
                 $fatal(1, "I read %h: got %h error=%b expected %h error=%b",
                        address, i_rsp_data, i_rsp_error, expected, expected_error);
+            if (FETCH_WIDTH == 2 && ICACHE_LINE_BYTES >= 8 && !expected_error
+                && address[31:28] == 0 && address[2:0] == 0
+                && i_rsp_data2 !== memory[(address >> 2) + 1])
+                $fatal(1, "I paired read second word at %h is wrong: %h", address + 4, i_rsp_data2);
             repeat (stall) @(posedge clock);
             @(negedge clock);
             i_rsp_ready = 1'b1;
@@ -297,6 +318,7 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
                             input integer wrap_words, input bit stall_response,
                             input bit require_full_rate);
         integer sent, received, previous_accept, previous_response, ticks;
+        integer accepted_cycle [0:127];
         reg [31:0] expected_address;
         reg expected_error;
         begin
@@ -308,6 +330,7 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
                         i_req_valid = 1;
                         i_req_addr = base + 4 * (wrap_words == 0 ? sent : sent % wrap_words);
                         do @(posedge clock); while (!i_req_ready);
+                        accepted_cycle[sent] = cycle;
                         if (require_full_rate && previous_accept >= 0 && cycle != previous_accept + 1)
                             $fatal(1, "I hit stream did not accept one request per cycle");
                         previous_accept = cycle;
@@ -324,13 +347,19 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
                         i_rsp_ready = !stall_response || (ticks % 11 >= 6);
                         @(posedge clock);
                         if (i_rsp_valid && i_rsp_ready) begin
+                            if (require_full_rate && cycle - accepted_cycle[received] != (FAST_INSTRUCTION_RESPONSE != 0 ? 1 : 2))
+                                $fatal(1, "I hit response latency=%0d expected=%0d", cycle-accepted_cycle[received], FAST_INSTRUCTION_RESPONSE != 0 ? 1 : 2);
                             expected_address = base + 4 * (wrap_words == 0 ? received : received % wrap_words);
                             expected_error = read_fault &&
-                                ((expected_address & ~32'(CACHE_LINE_BYTES-1)) ==
-                                 (read_fault_address & ~32'(CACHE_LINE_BYTES-1)));
+                                ((expected_address & ~32'(ICACHE_LINE_BYTES-1)) ==
+                                 (read_fault_address & ~32'(ICACHE_LINE_BYTES-1)));
                             if (i_rsp_error !== expected_error ||
                                 (!expected_error && i_rsp_data !== memory[expected_address >> 2]))
                                 $fatal(1, "I stream response %0d at %h is wrong or out of order", received, expected_address);
+                            if (FETCH_WIDTH == 2 && ICACHE_LINE_BYTES >= 8 && !expected_error
+                                && expected_address[2:0] == 0
+                                && i_rsp_data2 !== memory[(expected_address >> 2) + 1])
+                                $fatal(1, "I paired stream second word at %h is wrong", expected_address + 4);
                             if (require_full_rate && previous_response >= 0 && cycle != previous_response + 1)
                                 $fatal(1, "I hit stream did not return one response per cycle");
                             previous_response = cycle;
@@ -350,9 +379,11 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
     // evolving oracle at response time; otherwise an ordering bug could hide.
     task automatic d_stream(input [31:0] base, input integer length,
                             input integer wrap_words, input integer mode,
-                            input bit stall_response, input bit require_full_rate);
+                            input bit stall_response, input bit require_full_rate,
+                            input integer stride = 4);
         integer sent, received, previous_accept, previous_response, ticks, byte_lane;
         integer accept_interval, response_interval;
+        integer accepted_cycle [0:127];
         reg [31:0] expected_data [0:127];
         reg expected_error [0:127];
         reg [31:0] current_address, current_data;
@@ -364,7 +395,7 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
                     previous_accept = -1;
                     for (sent = 0; sent < length; sent = sent + 1) begin
                         @(negedge clock);
-                        current_address = base + 4 * (wrap_words == 0 ? sent : sent % wrap_words);
+                        current_address = base + 32'(stride * (wrap_words == 0 ? sent : sent % wrap_words));
                         current_write = mode == 1 || (mode == 2 && sent % 2 == 0);
                         current_data = 32'hd7012345 ^ (32'(sent) * 32'h010a3051);
                         current_mask = 4'b0001 << (sent % 4);
@@ -374,6 +405,7 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
                         d_req_wdata = current_data;
                         d_req_wstrb = current_mask;
                         do @(posedge clock); while (!d_req_ready);
+                        accepted_cycle[sent] = cycle;
                         expected_error[sent] = !current_write && read_fault &&
                             ((current_address & ~32'(CACHE_LINE_BYTES - 1)) ==
                              (read_fault_address & ~32'(CACHE_LINE_BYTES - 1)));
@@ -382,7 +414,7 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
                             for (byte_lane = 0; byte_lane < 4; byte_lane = byte_lane + 1)
                                 if (current_mask[byte_lane])
                                     expected_memory[current_address >> 2][byte_lane*8 +: 8] = current_data[byte_lane*8 +: 8];
-                        accept_interval = mode == 0 ? 1 : (mode == 1 ? 2 : (sent % 2 == 1 ? 2 : 1));
+                        accept_interval = mode == 0 ? 1 : (mode == 1 ? (PIPELINED_STORE_HITS != 0 ? 1 : 2) : (sent % 2 == 1 ? 2 : 1));
                         if (require_full_rate && previous_accept >= 0 && cycle != previous_accept + accept_interval)
                             $fatal(1, "D hit stream mode=%0d accept spacing=%0d expected=%0d", mode, cycle-previous_accept, accept_interval);
                         previous_accept = cycle;
@@ -399,11 +431,13 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
                         d_rsp_ready = !stall_response || ticks % 17 >= 10;
                         @(posedge clock);
                         if (d_rsp_valid && d_rsp_ready) begin
+                            if (require_full_rate && cycle - accepted_cycle[received] != (FAST_HIT_RESPONSE != 0 ? 1 : 2))
+                                $fatal(1, "D hit response latency=%0d expected=%0d mode=%0d", cycle-accepted_cycle[received], FAST_HIT_RESPONSE != 0 ? 1 : 2, mode);
                             if (d_rsp_error !== expected_error[received] ||
                                 (!expected_error[received] && d_rsp_data !== expected_data[received]))
                                 $fatal(1, "D stream response %0d wrong/out of order: data=%h expected=%h error=%b expected=%b",
                                     received, d_rsp_data, expected_data[received], d_rsp_error, expected_error[received]);
-                            response_interval = mode == 0 ? 1 : (mode == 1 ? 2 : (received % 2 == 1 ? 2 : 1));
+                            response_interval = mode == 0 ? 1 : (mode == 1 ? (PIPELINED_STORE_HITS != 0 ? 1 : 2) : (received % 2 == 1 ? 2 : 1));
                             if (require_full_rate && previous_response >= 0 && cycle != previous_response + response_interval)
                                 $fatal(1, "D hit stream mode=%0d response spacing=%0d expected=%0d", mode, cycle-previous_response, response_interval);
                             previous_response = cycle;
@@ -502,7 +536,7 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
     task automatic verify_external;
         integer word_number;
         begin
-            for (word_number = 0; word_number < 16384; word_number = word_number + 1)
+            for (word_number = 0; word_number < MEMORY_WORDS; word_number = word_number + 1)
                 if (memory[word_number] !== expected_memory[word_number])
                     $fatal(1, "Flushed RAM mismatch at %h", 32'(word_number * 4));
         end
@@ -528,7 +562,7 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
             stall_write = 0;
             write_latency = 1;
         end
-        for (index = 0; index < 16384; index = index + 1) begin
+        for (index = 0; index < MEMORY_WORDS; index = index + 1) begin
             memory[index] = 32'h9e3779b9 ^ (32'(index) * 32'h01020408);
             expected_memory[index] = memory[index];
         end
@@ -695,11 +729,12 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
             i_read(32'h5004, memory[32'h5004 >> 2], 0, 30);
             d_access(0, 32'h6008, 0, 0, expected_memory[32'h6008 >> 2], 0, 0);
         join
-        if (ar_count != count_before + 2 * LINE_WORDS)
+        if (ar_count != count_before + LINE_WORDS + I_LINE_WORDS)
             $fatal(1, "Concurrent I/D misses lost refill words");
-        for (index = count_before + 1; index < ar_count; index = index + 1)
-            if ((read_trace[index] & ~32'(CACHE_LINE_BYTES - 1)) ==
-                (read_trace[index-1] & ~32'(CACHE_LINE_BYTES - 1)))
+        // Different I/D line sizes legitimately leave one source alone at the
+        // tail. Demand alternation while both sources still have words to issue.
+        for (index = count_before + 1; index < count_before + 2 * CONCURRENT_WORDS; index = index + 1)
+            if (read_trace[index][31:12] == read_trace[index-1][31:12])
                 $fatal(1, "I/D read arbitration was not fair");
         conflicting_store();
         expected_memory[32'h904 >> 2] = 32'hcafefeed;
@@ -712,11 +747,39 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
         d_stream(32'h8000, 64, 8, 0, 1, 0);
         if (max_cpu_d_outstanding != 4) $fatal(1, "D response backpressure failed to exercise all four credits");
         d_stream(32'h8004, 32, 1, 1, 0, 1);
+        d_stream(32'h8000, 64, 8, 1, 0, 1);
+        d_stream(32'h8000, 64, 8, 0, 0, 1);
         d_stream(32'h8004, 64, 1, 2, 0, 1);
         d_stream(32'h8004, 64, 1, 2, 1, 0);
         if (ar_count != count_before || aw_count != writes_before)
             $fatal(1, "Warm D Load/Store stream unexpectedly used AXI");
         d_access(0, 32'h8004, 0, 0, expected_memory[32'h8004 >> 2], 0, 0);
+        // Consecutive tag-only Store lookups must choose the correct way even
+        // while the previous Store updates another way's single-port data SRAM.
+        for (index = 0; index < DCACHE_WAYS; index = index + 1)
+            d_access(0, 32'hc000 + 32'(index * WAY_BYTES), 0, 0,
+                expected_memory[(32'hc000 + 32'(index * WAY_BYTES)) >> 2], 0, 0);
+        count_before = ar_count;
+        writes_before = aw_count;
+        d_stream(32'hc000, 64, DCACHE_WAYS, 1, 0, 1, WAY_BYTES);
+        d_stream(32'hc000, 64, DCACHE_WAYS, 1, 1, 0, WAY_BYTES);
+        d_stream(32'hc000, 64, DCACHE_WAYS, 0, 0, 1, WAY_BYTES);
+        if (ar_count != count_before || aw_count != writes_before)
+            $fatal(1, "Warm multi-way Store stream unexpectedly used AXI");
+        // A tag-only Store miss must not update bytes if the very last refill
+        // response fails; the following Load must re-fetch the original line.
+        read_fault = 1;
+        read_fault_address = 32'hb000 + 32'(CACHE_LINE_BYTES - 4);
+        d_access(1, 32'hb004, 32'hdeadabcd, 4'hf, 0, 1, 7);
+        read_fault = 0;
+        count_before = ar_count;
+        d_access(0, 32'hb004, 0, 0, expected_memory[32'hb004 >> 2], 0, 0);
+        if (ar_count != count_before + LINE_WORDS)
+            $fatal(1, "Faulting tag-only Store miss installed or modified its line");
+        // A Store miss after accepted hit responses must block and later resume
+        // the stream without losing either the older response or its byte writes.
+        d_stream(32'hdff0, 12, 0, 1, 1, 0);
+        d_stream(32'hdff0, 12, 0, 0, 1, 0);
         // Cross-line misses and a faulting line must not lose/reorder already
         // accepted old hits, even while responses repeatedly fill the FIFO.
         d_stream(32'h9000, 32, 0, 0, 1, 0);
@@ -727,8 +790,10 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
         count_before = ar_count;
         d_access(0, 32'ha004, 0, 0, expected_memory[32'ha004 >> 2], 0, 0);
         if (ar_count != count_before + LINE_WORDS) $fatal(1, "Faulting D stream line was installed");
-        i_read(32'h7000, memory[32'h7000 >> 2], 0, 0);
-        i_read(32'h7010, memory[32'h7010 >> 2], 0, 0);
+        // Warm every line in the eight-word throughput window, including
+        // the 8-byte paired-fetch minimum geometry.
+        for (integer warm_offset = 0; warm_offset < 32; warm_offset = warm_offset + ICACHE_LINE_BYTES)
+            i_read(32'h7000 + warm_offset, memory[(32'h7000 + warm_offset) >> 2], 0, 0);
         count_before = ar_count;
         i_stream(32'h7000, 48, 8, 0, 1);
         i_stream(32'h7000, 48, 8, 1, 0);
@@ -739,12 +804,23 @@ module writeback_memory_tb #(parameter integer CACHE_LINE_BYTES = 16,
         i_stream(32'h77f0, 12, 0, 1, 0);
         read_fault = 0;
         count_before = ar_count;
-        i_read(32'h7804, memory[32'h7804 >> 2], 0, 0);
-        if (ar_count != count_before + LINE_WORDS) $fatal(1, "Erroneous I line was installed");
+        i_read(read_fault_address & ~32'(ICACHE_LINE_BYTES-1),
+            memory[(read_fault_address & ~32'(ICACHE_LINE_BYTES-1)) >> 2], 0, 0);
+        if (ar_count != count_before + I_LINE_WORDS) $fatal(1, "Erroneous I line was installed");
+        // The second word of an 8-byte pair, or the last beat of a long
+        // line, can fail after useful words arrived. Neither word may escape
+        // the aggregate error, and the failed line must not become a hit.
+        read_fault = 1;
+        read_fault_address = 32'h7c00 + 32'(ICACHE_LINE_BYTES - 4);
+        i_read(32'h7c00, 0, 1, 11);
+        read_fault = 0;
+        count_before = ar_count;
+        i_read(32'h7c00, memory[32'h7c00 >> 2], 0, 5);
+        if (ar_count != count_before + I_LINE_WORDS) $fatal(1, "Tail-faulted I pair was installed");
         flush_and_reset();
         d_access(0, 32'h904, 0, 0, expected_memory[32'h904 >> 2], 0, 0);
         if (ar_count != LINE_WORDS) $fatal(1, "Reset did not invalidate SRAM tags");
-        $display("PASS writeback_memory: ways=%0d bytes=%0d line=%0d D Load=1/cycle Store=1/2cycles WB=1word/cycle, ordered four-credit streams, dirty retry/MMIO/SRAM/AXI", DCACHE_WAYS, DCACHE_BYTES, CACHE_LINE_BYTES);
+        $display("PASS writeback_memory: ways=%0d bytes=%0d line=%0d i_line=%0d fast_d=%0d fast_i=%0d pipeline_store=%0d D Load=1/cycle Store=1/%0dcycles WB=1word/cycle, ordered four-credit streams, dirty retry/MMIO/SRAM/AXI", DCACHE_WAYS, DCACHE_BYTES, CACHE_LINE_BYTES, ICACHE_LINE_BYTES, FAST_HIT_RESPONSE, FAST_INSTRUCTION_RESPONSE, PIPELINED_STORE_HITS, PIPELINED_STORE_HITS != 0 ? 1 : 2);
         $finish;
     end
 
