@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "experiments": [
+    {
+      "name": "baseline",
+      "group": "baseline",
+      "description": "default V10 configuration",
+      "params": {},
+      "synth": true
+    },
+    {
+      "name": "width-scalar",
+      "group": "width",
+      "description": "all four pipeline widths forced to 1",
+      "params": {
+        "FETCH_WIDTH": 1,
+        "RENAME_WIDTH": 1,
+        "ISSUE_WIDTH": 1,
+        "COMMIT_WIDTH": 1
+      },
+      "synth": true
+    },
+    {
+      "name": "fetch-width-1",
+      "group": "width",
+      "description": "single-instruction fetch width",
+      "params": {
+        "FETCH_WIDTH": 1
+      },
+      "synth": false
+    },
+    {
+      "name": "issue-width-1",
+      "group": "width",
+      "description": "single-issue execution",
+      "params": {
+        "ISSUE_WIDTH": 1
+      },
+      "synth": false
+    },
+    {
+      "name": "rename-width-1",
+      "group": "width",
+      "description": "single-instruction rename",
+      "params": {
+        "RENAME_WIDTH": 1
+      },
+      "synth": false
+    },
+    {
+      "name": "commit-width-1",
+      "group": "width",
+      "description": "single-instruction commit",
+      "params": {
+        "COMMIT_WIDTH": 1
+      },
+      "synth": false
+    },
+    {
+      "name": "no-predict",
+      "group": "frontend",
+      "description": "disable BTB and direction prediction",
+      "params": {
+        "PREDICT_ENABLE": 0
+      },
+      "synth": true
+    },
+    {
+      "name": "btb-16",
+      "group": "frontend",
+      "description": "shrink BTB to 16 entries",
+      "params": {
+        "BTB_ENTRIES": 16
+      },
+      "synth": false
+    },
+    {
+      "name": "btb-256",
+      "group": "frontend",
+      "description": "enlarge BTB to 256 entries",
+      "params": {
+        "BTB_ENTRIES": 256
+      },
+      "synth": false
+    },
+    {
+      "name": "local-history-0",
+      "group": "frontend",
+      "description": "bimodal-only direction prediction",
+      "params": {
+        "LOCAL_HISTORY_BITS": 0
+      },
+      "synth": false
+    },
+    {
+      "name": "local-history-2",
+      "group": "frontend",
+      "description": "two-bit local history",
+      "params": {
+        "LOCAL_HISTORY_BITS": 2
+      },
+      "synth": false
+    },
+    {
+      "name": "btb-index-plain",
+      "group": "frontend",
+      "description": "plain PC BTB index instead of XOR folding",
+      "params": {
+        "BTB_INDEX_XOR": 0
+      },
+      "synth": false
+    },
+    {
+      "name": "redirect-overlap-0",
+      "group": "frontend",
+      "description": "disable new-path overlap with draining fetch",
+      "params": {
+        "REDIRECT_OVERLAP": 0
+      },
+      "synth": false
+    },
+    {
+      "name": "response-bypass-0",
+      "group": "frontend",
+      "description": "disable fetch-response bypass to decode",
+      "params": {
+        "RESPONSE_BYPASS": 0
+      },
+      "synth": false
+    },
+    {
+      "name": "redirect-request-0",
+      "group": "frontend",
+      "description": "do not issue the target fetch on the redirect cycle",
+      "params": {
+        "REDIRECT_REQUEST": 0
+      },
+      "synth": false
+    },
+    {
+      "name": "fetch-queue-8",
+      "group": "frontend",
+      "description": "halve the instruction FIFO",
+      "params": {
+        "FETCH_QUEUE_DEPTH": 8
+      },
+      "synth": false
+    },
+    {
+      "name": "fetch-queue-32",
+      "group": "frontend",
+      "description": "double the instruction FIFO",
+      "params": {
+        "FETCH_QUEUE_DEPTH": 32
+      },
+      "synth": false
+    },
+    {
+      "name": "fetch-outstanding-2",
+      "group": "frontend",
+      "description": "halve outstanding fetch requests",
+      "params": {
+        "FETCH_OUTSTANDING": 2
+      },
+      "synth": false
+    },
+    {
+      "name": "fetch-outstanding-8",
+      "group": "frontend",
+      "description": "double outstanding fetch requests",
+      "params": {
+        "FETCH_OUTSTANDING": 8
+      },
+      "synth": false
+    },
+    {
+      "name": "rob-16",
+      "group": "capacity",
+      "description": "halve the reorder buffer",
+      "params": {
+        "ROB_DEPTH": 16
+      },
+      "synth": true
+    },
+    {
+      "name": "rob-64",
+      "group": "capacity",
+      "description": "double the reorder buffer",
+      "params": {
+        "ROB_DEPTH": 64
+      },
+      "synth": true
+    },
+    {
+      "name": "prf-48",
+      "group": "capacity",
+      "description": "shrink the physical register file",
+      "params": {
+        "PRF_SIZE": 48
+      },
+      "synth": false
+    },
+    {
+      "name": "prf-96",
+      "group": "capacity",
+      "description": "enlarge the physical register file",
+      "params": {
+        "PRF_SIZE": 96
+      },
+      "synth": true
+    },
+    {
+      "name": "iq-6",
+      "group": "capacity",
+      "description": "halve the issue queue",
+      "params": {
+        "IQ_DEPTH": 6
+      },
+      "synth": false
+    },
+    {
+      "name": "iq-16",
+      "group": "capacity",
+      "description": "enlarge the issue queue",
+      "params": {
+        "IQ_DEPTH": 16
+      },
+      "synth": false
+    },
+    {
+      "name": "lsq-8",
+      "group": "capacity",
+      "description": "halve the load/store credit",
+      "params": {
+        "LSQ_DEPTH": 8
+      },
+      "synth": false
+    },
+    {
+      "name": "lsq-32",
+      "group": "capacity",
+      "description": "double the load/store credit",
+      "params": {
+        "LSQ_DEPTH": 32
+      },
+      "synth": false
+    },
+    {
+      "name": "mq-8",
+      "group": "capacity",
+      "description": "halve the persistent memory queue",
+      "params": {
+        "MEM_QUEUE_DEPTH": 8
+      },
+      "synth": false
+    },
+    {
+      "name": "mq-32",
+      "group": "capacity",
+      "description": "double the persistent memory queue",
+      "params": {
+        "MEM_QUEUE_DEPTH": 32
+      },
+      "synth": false
+    },
+    {
+      "name": "checkpoints-4",
+      "group": "capacity",
+      "description": "halve branch checkpoints",
+      "params": {
+        "BRANCH_CHECKPOINTS": 4
+      },
+      "synth": false
+    },
+    {
+      "name": "checkpoints-16",
+      "group": "capacity",
+      "description": "double branch checkpoints",
+      "params": {
+        "BRANCH_CHECKPOINTS": 16
+      },
+      "synth": false
+    },
+    {
+      "name": "no-select-load",
+      "group": "feature",
+      "description": "disable selection-cycle load admission",
+      "params": {
+        "SELECT_LOAD": 0
+      },
+      "synth": true
+    },
+    {
+      "name": "no-execute-redirect",
+      "group": "feature",
+      "description": "disable execute-cycle frontend redirect",
+      "params": {
+        "EXECUTE_REDIRECT": 0
+      },
+      "synth": false
+    },
+    {
+      "name": "no-early-recovery",
+      "group": "feature",
+      "description": "recover the backend at commit instead of early",
+      "params": {
+        "EARLY_RECOVERY": 0
+      },
+      "synth": true
+    },
+    {
+      "name": "no-early-fetch",
+      "group": "feature",
+      "description": "disable early fetch after misprediction",
+      "params": {
+        "EARLY_FETCH": 0
+      },
+      "synth": false
+    },
+    {
+      "name": "no-load-request-bypass",
+      "group": "feature",
+      "description": "route new loads through the memory queue",
+      "params": {
+        "LOAD_REQUEST_BYPASS": 0
+      },
+      "synth": false
+    },
+    {
+      "name": "no-parallel-store",
+      "group": "feature",
+      "description": "serialize load and store enqueue",
+      "params": {
+        "PARALLEL_STORE_ENQUEUE": 0
+      },
+      "synth": false
+    },
+    {
+      "name": "no-parallel-completion",
+      "group": "feature",
+      "description": "share the A-lane completion port",
+      "params": {
+        "PARALLEL_COMPLETION": 0
+      },
+      "synth": false
+    },
+    {
+      "name": "train-execute",
+      "group": "feature",
+      "description": "train the predictor from execute instead of commit",
+      "params": {
+        "TRAIN_EXECUTE": 1
+      },
+      "synth": false
+    },
+    {
+      "name": "icache-1k",
+      "group": "cache",
+      "description": "shrink the I-cache to 1 KiB",
+      "params": {
+        "ICACHE_BYTES": 1024
+      },
+      "synth": false
+    },
+    {
+      "name": "icache-4k",
+      "group": "cache",
+      "description": "enlarge the I-cache to 4 KiB",
+      "params": {
+        "ICACHE_BYTES": 4096
+      },
+      "synth": false
+    },
+    {
+      "name": "icache-line-64",
+      "group": "cache",
+      "description": "64-byte I-cache lines",
+      "params": {
+        "ICACHE_LINE_BYTES": 64
+      },
+      "synth": false
+    },
+    {
+      "name": "dcache-8k",
+      "group": "cache",
+      "description": "shrink the D-cache to 8 KiB",
+      "params": {
+        "DCACHE_BYTES": 8192
+      },
+      "synth": true
+    },
+    {
+      "name": "dcache-16k",
+      "group": "cache",
+      "description": "shrink the D-cache to 16 KiB",
+      "params": {
+        "DCACHE_BYTES": 16384
+      },
+      "synth": false
+    },
+    {
+      "name": "dcache-64k",
+      "group": "cache",
+      "description": "enlarge the D-cache to 64 KiB",
+      "params": {
+        "DCACHE_BYTES": 65536
+      },
+      "synth": true
+    },
+    {
+      "name": "dcache-1way",
+      "group": "cache",
+      "description": "direct-mapped D-cache",
+      "params": {
+        "DCACHE_WAYS": 1
+      },
+      "synth": false
+    },
+    {
+      "name": "dcache-2way",
+      "group": "cache",
+      "description": "two-way D-cache",
+      "params": {
+        "DCACHE_WAYS": 2
+      },
+      "synth": false
+    },
+    {
+      "name": "dcache-line-64",
+      "group": "cache",
+      "description": "64-byte D-cache lines",
+      "params": {
+        "DCACHE_LINE_BYTES": 64
+      },
+      "synth": false
+    },
+    {
+      "name": "dcache-line-512",
+      "group": "cache",
+      "description": "512-byte D-cache lines",
+      "params": {
+        "DCACHE_LINE_BYTES": 512
+      },
+      "synth": false
+    },
+    {
+      "name": "write-through",
+      "group": "cache",
+      "description": "write-through, write-no-allocate D-cache",
+      "params": {
+        "DCACHE_WRITE_BACK": 0,
+        "DCACHE_WAYS": 1
+      },
+      "synth": true
+    },
+    {
+      "name": "fast-hit-off",
+      "group": "cache",
+      "description": "disable D-cache synchronous hit bypass",
+      "params": {
+        "FAST_HIT_RESPONSE": 0
+      },
+      "synth": false
+    },
+    {
+      "name": "pipelined-store-off",
+      "group": "cache",
+      "description": "disable overlap of successive store hits",
+      "params": {
+        "PIPELINED_STORE_HITS": 0
+      },
+      "synth": false
+    },
+    {
+      "name": "fast-instr-off",
+      "group": "cache",
+      "description": "disable I-cache synchronous hit bypass",
+      "params": {
+        "FAST_INSTRUCTION_RESPONSE": 0
+      },
+      "synth": false
+    }
+  ]
+}
