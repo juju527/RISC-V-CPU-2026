@@ -1,0 +1,1020 @@
+{
+  "schema_version": 1,
+  "matrix_sha256": "b69a069d69574c20b42b7713d90dfe5efe6f57455736af90705b23b9632bef27",
+  "baseline": "baseline",
+  "latency": 10,
+  "max_cycles": 100000000,
+  "synth_mode": "none",
+  "experiments": [
+    {
+      "name": "baseline",
+      "group": "baseline",
+      "description": "default V10 configuration",
+      "status": "ok",
+      "overrides": {},
+      "ipc_geomean": 1.100201368597644,
+      "delta_ipc_percent": 0.0,
+      "total_cycles": 288847,
+      "delta_cycles_percent": 0.0,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768,
+          "wall_seconds": 1.8358907990000262
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132,
+          "wall_seconds": 3.0441285580000113
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485,
+          "wall_seconds": 24.56085332900011
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041,
+          "wall_seconds": 25.667636209000193
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166,
+          "wall_seconds": 1.308401060000051
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688,
+          "wall_seconds": 1.0479314700000941
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "width-scalar",
+      "group": "width",
+      "description": "all four pipeline widths forced to 1",
+      "status": "ok",
+      "overrides": {
+        "FETCH_WIDTH": 1,
+        "RENAME_WIDTH": 1,
+        "ISSUE_WIDTH": 1,
+        "COMMIT_WIDTH": 1
+      },
+      "ipc_geomean": 0.7925518615829138,
+      "delta_ipc_percent": -27.963018025224894,
+      "total_cycles": 437667,
+      "delta_cycles_percent": 51.522086087098,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 10459,
+          "ipc": 0.6655511999235109,
+          "wall_seconds": 1.6595050380000202
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 24604,
+          "ipc": 0.8828645748658754,
+          "wall_seconds": 4.548990059000062
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 182805,
+          "ipc": 0.7652963540384563,
+          "wall_seconds": 30.891679172999943
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 206997,
+          "ipc": 0.9455161185910906,
+          "wall_seconds": 35.98157203400012
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 6496,
+          "ipc": 0.8125,
+          "wall_seconds": 1.3070088740000756
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 6306,
+          "ipc": 0.7174119885823026,
+          "wall_seconds": 1.2284556029999294
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "issue-width-1",
+      "group": "width",
+      "description": "single-issue execution",
+      "status": "ok",
+      "overrides": {
+        "ISSUE_WIDTH": 1
+      },
+      "ipc_geomean": 0.7951853152119487,
+      "delta_ipc_percent": -27.723656967858503,
+      "total_cycles": 435501,
+      "delta_cycles_percent": 50.77220812402415,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 10548,
+          "ipc": 0.659935532802427,
+          "wall_seconds": 4.910326440000063
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 24749,
+          "ipc": 0.8776920279607257,
+          "wall_seconds": 6.613798079000162
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 180967,
+          "ipc": 0.7730691230997917,
+          "wall_seconds": 114.80326504599998
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 206577,
+          "ipc": 0.9474384854073784,
+          "wall_seconds": 95.14624151500016
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 6364,
+          "ipc": 0.8293526084223759,
+          "wall_seconds": 1.1596500719999767
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 6296,
+          "ipc": 0.7185514612452351,
+          "wall_seconds": 1.1400929310000265
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "rename-width-1",
+      "group": "width",
+      "description": "single-instruction rename",
+      "status": "ok",
+      "overrides": {
+        "RENAME_WIDTH": 1
+      },
+      "ipc_geomean": 0.7972340817902082,
+      "delta_ipc_percent": -27.53743955014424,
+      "total_cycles": 435016,
+      "delta_cycles_percent": 50.60429916184002,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 10530,
+          "ipc": 0.6610636277302944,
+          "wall_seconds": 1.7719045850001294
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 24746,
+          "ipc": 0.8777984320698294,
+          "wall_seconds": 3.672778178000044
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 180988,
+          "ipc": 0.7729794240502132,
+          "wall_seconds": 27.455080784000074
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 206166,
+          "ipc": 0.9493272411551856,
+          "wall_seconds": 33.28292816500016
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 6332,
+          "ipc": 0.8335439039797852,
+          "wall_seconds": 1.1402930829999605
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 6254,
+          "ipc": 0.7233770386952351,
+          "wall_seconds": 1.12837889299999
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "commit-width-1",
+      "group": "width",
+      "description": "single-instruction commit",
+      "status": "ok",
+      "overrides": {
+        "COMMIT_WIDTH": 1
+      },
+      "ipc_geomean": 0.8367493703079707,
+      "delta_ipc_percent": -23.945798088351644,
+      "total_cycles": 408909,
+      "delta_cycles_percent": 41.56595013969333,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 9691,
+          "ipc": 0.7182953255597978,
+          "wall_seconds": 1.9495913520001977
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 23280,
+          "ipc": 0.9330756013745705,
+          "wall_seconds": 4.257168354999976
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 157223,
+          "ipc": 0.8898189196237192,
+          "wall_seconds": 28.577714963000062
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 206163,
+          "ipc": 0.9493410553785112,
+          "wall_seconds": 37.974500976999934
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 6261,
+          "ipc": 0.8429963264654209,
+          "wall_seconds": 3.4878144990000237
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 6291,
+          "ipc": 0.7191225560324273,
+          "wall_seconds": 1.3389184889999797
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "rob-64",
+      "group": "capacity",
+      "description": "double the reorder buffer",
+      "status": "ok",
+      "overrides": {
+        "ROB_DEPTH": 64
+      },
+      "ipc_geomean": 1.1002050340626794,
+      "delta_ipc_percent": 0.00033316310450448583,
+      "total_cycles": 288849,
+      "delta_cycles_percent": 0.000692408091484964,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768,
+          "wall_seconds": 2.215751977999844
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132,
+          "wall_seconds": 4.422471315999928
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485,
+          "wall_seconds": 32.58688138499997
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041,
+          "wall_seconds": 30.18948985599991
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5331,
+          "ipc": 0.9900581504408179,
+          "wall_seconds": 1.3286559739999575
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4523,
+          "ipc": 1.0002210921954455,
+          "wall_seconds": 1.129792297999984
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "prf-48",
+      "group": "capacity",
+      "description": "shrink the physical register file",
+      "status": "ok",
+      "overrides": {
+        "PRF_SIZE": 48
+      },
+      "ipc_geomean": 1.077234671299969,
+      "delta_ipc_percent": -2.0874994299406424,
+      "total_cycles": 299568,
+      "delta_cycles_percent": 3.7116535743836776,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8648,
+          "ipc": 0.8049259944495837,
+          "wall_seconds": 1.8857460209999317
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16698,
+          "ipc": 1.3008743562103247,
+          "wall_seconds": 3.668075336999891
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132676,
+          "ipc": 1.0544484307636648,
+          "wall_seconds": 23.56845803300007
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 131491,
+          "ipc": 1.4884592861868873,
+          "wall_seconds": 24.129139011000007
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5432,
+          "ipc": 0.9716494845360825,
+          "wall_seconds": 1.02339990199971
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4623,
+          "ipc": 0.9785853341985724,
+          "wall_seconds": 0.9046932549999838
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "lsq-32",
+      "group": "capacity",
+      "description": "double the load/store credit",
+      "status": "ok",
+      "overrides": {
+        "LSQ_DEPTH": 32
+      },
+      "ipc_geomean": 1.0998912925141673,
+      "delta_ipc_percent": -0.028183575509621583,
+      "total_cycles": 288856,
+      "delta_cycles_percent": 0.0031158364116601334,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768,
+          "wall_seconds": 1.6925635890002013
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132,
+          "wall_seconds": 3.346025262999774
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485,
+          "wall_seconds": 24.671464762999676
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041,
+          "wall_seconds": 23.295196169000064
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5326,
+          "ipc": 0.9909876079609463,
+          "wall_seconds": 1.129463945000225
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688,
+          "wall_seconds": 0.9057013040001038
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "checkpoints-16",
+      "group": "capacity",
+      "description": "double branch checkpoints",
+      "status": "ok",
+      "overrides": {
+        "BRANCH_CHECKPOINTS": 16
+      },
+      "ipc_geomean": 1.1013605405549227,
+      "delta_ipc_percent": 0.10535998139651337,
+      "total_cycles": 288431,
+      "delta_cycles_percent": -0.14402088302803984,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8614,
+          "ipc": 0.8081030879962852,
+          "wall_seconds": 2.5298087370001667
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16692,
+          "ipc": 1.301341960220465,
+          "wall_seconds": 4.140643654000087
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132398,
+          "ipc": 1.0566624873487516,
+          "wall_seconds": 29.979496949999884
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 120883,
+          "ipc": 1.6190779514075593,
+          "wall_seconds": 27.24987745999988
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166,
+          "wall_seconds": 1.2278872530000626
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4527,
+          "ipc": 0.9993373094764745,
+          "wall_seconds": 1.0045655220001208
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "no-select-load",
+      "group": "feature",
+      "description": "disable selection-cycle load admission",
+      "status": "ok",
+      "overrides": {
+        "SELECT_LOAD": 0
+      },
+      "ipc_geomean": 1.0806723846913446,
+      "delta_ipc_percent": -1.775037230792731,
+      "total_cycles": 298350,
+      "delta_cycles_percent": 3.289977046671777,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8806,
+          "ipc": 0.7904837610719964,
+          "wall_seconds": 2.0601145219998216
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16742,
+          "ipc": 1.2974555011348703,
+          "wall_seconds": 4.194076897999821
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 139616,
+          "ipc": 1.0020341508136603,
+          "wall_seconds": 31.298887492000176
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 123258,
+          "ipc": 1.5878807055120154,
+          "wall_seconds": 27.436812345999897
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5386,
+          "ipc": 0.9799480133679911,
+          "wall_seconds": 1.2597001929998441
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4542,
+          "ipc": 0.9960369881109643,
+          "wall_seconds": 1.077686382000138
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "no-early-recovery",
+      "group": "feature",
+      "description": "recover the backend at commit instead of early",
+      "status": "ok",
+      "overrides": {
+        "EARLY_RECOVERY": 0
+      },
+      "ipc_geomean": 1.0404848985367476,
+      "delta_ipc_percent": -5.427776383973515,
+      "total_cycles": 308144,
+      "delta_cycles_percent": 6.680699470654017,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 9353,
+          "ipc": 0.744253180797605,
+          "wall_seconds": 1.9160727759999645
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 17310,
+          "ipc": 1.2548815713460428,
+          "wall_seconds": 4.084766010000294
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 150012,
+          "ipc": 0.9325920593019225,
+          "wall_seconds": 31.14487531299983
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121116,
+          "ipc": 1.6159632088245979,
+          "wall_seconds": 33.34914579799988
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5733,
+          "ipc": 0.9206349206349206,
+          "wall_seconds": 2.9743035500000587
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4620,
+          "ipc": 0.9792207792207792,
+          "wall_seconds": 0.9946296190000794
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "no-parallel-completion",
+      "group": "feature",
+      "description": "share the A-lane completion port",
+      "status": "ok",
+      "overrides": {
+        "PARALLEL_COMPLETION": 0
+      },
+      "ipc_geomean": 1.0935499015647723,
+      "delta_ipc_percent": -0.6045681474973863,
+      "total_cycles": 293115,
+      "delta_cycles_percent": 1.4775988672203644,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8646,
+          "ipc": 0.8051121906083738,
+          "wall_seconds": 1.8820192670000324
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132,
+          "wall_seconds": 3.718675297000118
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 133180,
+          "ipc": 1.0504580267307404,
+          "wall_seconds": 31.44637941000019
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 124744,
+          "ipc": 1.5689652408131853,
+          "wall_seconds": 29.469007564000094
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166,
+          "wall_seconds": 1.3499584659998618
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4534,
+          "ipc": 0.9977944419938244,
+          "wall_seconds": 1.2563024040000528
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "train-execute",
+      "group": "feature",
+      "description": "train the predictor from execute instead of commit",
+      "status": "ok",
+      "overrides": {
+        "TRAIN_EXECUTE": 1
+      },
+      "ipc_geomean": 1.1028801292625752,
+      "delta_ipc_percent": 0.24347912494833146,
+      "total_cycles": 288442,
+      "delta_cycles_percent": -0.14021263852489474,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768,
+          "wall_seconds": 2.096966737999992
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16590,
+          "ipc": 1.3093429776974082,
+          "wall_seconds": 4.246399677000227
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132134,
+          "ipc": 1.0587736691540406,
+          "wall_seconds": 30.322629022
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121277,
+          "ipc": 1.6138179539401536,
+          "wall_seconds": 28.63639747699972
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5273,
+          "ipc": 1.0009482268158543,
+          "wall_seconds": 1.28590950600028
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4544,
+          "ipc": 0.9955985915492958,
+          "wall_seconds": 1.020000278000225
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "icache-line-64",
+      "group": "cache",
+      "description": "64-byte I-cache lines",
+      "status": "ok",
+      "overrides": {
+        "ICACHE_LINE_BYTES": 64
+      },
+      "ipc_geomean": 1.0985250070957095,
+      "delta_ipc_percent": -0.1523686072188002,
+      "total_cycles": 288976,
+      "delta_cycles_percent": 0.04466032190051372,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8627,
+          "ipc": 0.8068853599165411,
+          "wall_seconds": 2.1858587550000266
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16714,
+          "ipc": 1.2996290534880939,
+          "wall_seconds": 4.171656931999678
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132410,
+          "ipc": 1.056566724567631,
+          "wall_seconds": 28.917468047000057
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121335,
+          "ipc": 1.6130465240862075,
+          "wall_seconds": 26.991835177000212
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5357,
+          "ipc": 0.9852529400784021,
+          "wall_seconds": 1.325868265000281
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4533,
+          "ipc": 0.9980145598941098,
+          "wall_seconds": 1.0858288909998919
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "dcache-1way",
+      "group": "cache",
+      "description": "direct-mapped D-cache",
+      "status": "ok",
+      "overrides": {
+        "DCACHE_WAYS": 1
+      },
+      "ipc_geomean": 1.100201368597644,
+      "delta_ipc_percent": 0.0,
+      "total_cycles": 288847,
+      "delta_cycles_percent": 0.0,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768,
+          "wall_seconds": 2.0698682590000317
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132,
+          "wall_seconds": 4.135371046999808
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485,
+          "wall_seconds": 28.27959718200009
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041,
+          "wall_seconds": 23.04232307700022
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166,
+          "wall_seconds": 1.0823600880003141
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688,
+          "wall_seconds": 0.9764922180002031
+        }
+      ],
+      "synth": null,
+      "error": null
+    },
+    {
+      "name": "write-through",
+      "group": "cache",
+      "description": "write-through, write-no-allocate D-cache",
+      "status": "ok",
+      "overrides": {
+        "DCACHE_WRITE_BACK": 0,
+        "DCACHE_WAYS": 1
+      },
+      "ipc_geomean": 0.3830147854353831,
+      "delta_ipc_percent": -65.18684702932269,
+      "total_cycles": 1158605,
+      "delta_cycles_percent": 301.1137384151471,
+      "area_um2": null,
+      "delta_area_percent": null,
+      "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 18177,
+          "ipc": 0.38295648346811906,
+          "wall_seconds": 3.210403334000148
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 18159,
+          "ipc": 1.1962112451126163,
+          "wall_seconds": 4.086019658000168
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 474694,
+          "ipc": 0.29471617505171754,
+          "wall_seconds": 75.77712600199993
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 604818,
+          "ipc": 0.3235998267247337,
+          "wall_seconds": 73.63843008899994
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 32631,
+          "ipc": 0.16174803101345347,
+          "wall_seconds": 3.2337574630000745
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 10126,
+          "ipc": 0.4467706893146356,
+          "wall_seconds": 1.1585408659998393
+        }
+      ],
+      "synth": null,
+      "error": null
+    }
+  ]
+}

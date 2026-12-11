@@ -1,0 +1,137 @@
+{
+  "name": "width-scalar",
+  "group": "width",
+  "description": "all four pipeline widths forced to 1",
+  "overrides": {
+    "FETCH_WIDTH": 1,
+    "RENAME_WIDTH": 1,
+    "ISSUE_WIDTH": 1,
+    "COMMIT_WIDTH": 1
+  },
+  "effective": {
+    "ROB_DEPTH": 32,
+    "PRF_SIZE": 64,
+    "IQ_DEPTH": 12,
+    "LSQ_DEPTH": 16,
+    "MEM_QUEUE_DEPTH": 16,
+    "ICACHE_BYTES": 2048,
+    "DCACHE_BYTES": 32768,
+    "CACHE_LINE_BYTES": 128,
+    "ICACHE_LINE_BYTES": 128,
+    "DCACHE_LINE_BYTES": 256,
+    "ICACHE_WAYS": 1,
+    "DCACHE_WAYS": 4,
+    "DCACHE_WRITE_BACK": 1,
+    "FAST_HIT_RESPONSE": 1,
+    "PIPELINED_STORE_HITS": 1,
+    "FAST_INSTRUCTION_RESPONSE": 1,
+    "FETCH_WIDTH": 1,
+    "ISSUE_WIDTH": 1,
+    "RENAME_WIDTH": 1,
+    "COMMIT_WIDTH": 1,
+    "FETCH_QUEUE_DEPTH": 16,
+    "FETCH_OUTSTANDING": 4,
+    "BTB_ENTRIES": 64,
+    "BTB_INDEX_XOR": 1,
+    "LOCAL_HISTORY_BITS": 1,
+    "REDIRECT_OVERLAP": 1,
+    "RESPONSE_BYPASS": 1,
+    "REDIRECT_REQUEST": 1,
+    "RAS_DEPTH": 0,
+    "SELECT_LOAD": 1,
+    "EXECUTE_REDIRECT": 1,
+    "EARLY_FETCH": 1,
+    "EARLY_RECOVERY": 1,
+    "PARALLEL_COMPLETION": 1,
+    "BRANCH_CHECKPOINTS": 8,
+    "TRAIN_EXECUTE": 0,
+    "LOAD_REQUEST_BYPASS": 1,
+    "PARALLEL_STORE_ENQUEUE": 1,
+    "PREDICT_ENABLE": 1,
+    "TRACE": 0
+  },
+  "status": "ok",
+  "error": null,
+  "perf": {
+    "benchmarks": [
+      {
+        "name": "perf_median",
+        "instructions": 6961,
+        "cycles": 10459,
+        "ipc": 0.6655511999235109,
+        "wall_seconds": 1.6595050380000202
+      },
+      {
+        "name": "perf_multiply",
+        "instructions": 21722,
+        "cycles": 24604,
+        "ipc": 0.8828645748658754,
+        "wall_seconds": 4.548990059000062
+      },
+      {
+        "name": "perf_qsort",
+        "instructions": 139900,
+        "cycles": 182805,
+        "ipc": 0.7652963540384563,
+        "wall_seconds": 30.891679172999943
+      },
+      {
+        "name": "perf_rsort",
+        "instructions": 195719,
+        "cycles": 206997,
+        "ipc": 0.9455161185910906,
+        "wall_seconds": 35.98157203400012
+      },
+      {
+        "name": "perf_towers",
+        "instructions": 5278,
+        "cycles": 6496,
+        "ipc": 0.8125,
+        "wall_seconds": 1.3070088740000756
+      },
+      {
+        "name": "perf_vvadd",
+        "instructions": 4524,
+        "cycles": 6306,
+        "ipc": 0.7174119885823026,
+        "wall_seconds": 1.2284556029999294
+      }
+    ],
+    "ipc_geomean": 0.7925518615829138,
+    "total_cycles": 437667,
+    "total_wall_seconds": 75.61721078100015,
+    "latency": 10,
+    "max_cycles": 100000000
+  },
+  "synth": null,
+  "correctness": null,
+  "build": {
+    "parameters": {
+      "TRACE": "0",
+      "FETCH_WIDTH": "1",
+      "RENAME_WIDTH": "1",
+      "ISSUE_WIDTH": "1",
+      "COMMIT_WIDTH": "1"
+    },
+    "source_sha256": {
+      "scripts/ram/sram_fakeram.sv": "d075505f3bb78fdab075fd73b6ee6afc1c8edfaa32cef8feb9f9e0901ee1977a",
+      "verilog/common/zero_one_tree.sv": "e7b7d1ddd669e8214020bb1149d50bf68d0ff49915598002daf065b7d84bb94a",
+      "verilog/common/address_adder.sv": "6467b926ae1a3f2871551300fa2ccfa2df0d30887eb36f268da134f25bda787b",
+      "verilog/common/youngest_match.sv": "a70b59333909a9e975d39788913e9008464261106b268aca853e13595e3f5bd0",
+      "verilog/common/store_byte_align.sv": "7b22d5ce6dd786c72e9172f9cf6df64f6b890adcb909181d80016a4c4116685a",
+      "verilog/execute/decoder.sv": "cd46a2fe169774089085a5f7811699c9e8e3e77dbda19989789ffd556e34cb44",
+      "verilog/execute/alu.sv": "ff73be0d2dd8476e4a9018b90324db88a0138bf2dee6f46b189f91befaf4a23a",
+      "verilog/execute/muldiv_unit.sv": "9d08c940974865196f791b8ea3fb1e24304134332d461f5cb75848eae10d49b2",
+      "verilog/bus/axi_lite_bridge.sv": "1ea09bec3a406cbad065258a5fa27b78902b3a4957c972db860be3ece1d738d5",
+      "verilog/memory/blocking_cache.sv": "8980ce8d15c17c6bbe5fe4f7957577739f94a8317da0402ef2fd93b5e9dec293",
+      "verilog/memory/icache_pipeline.sv": "1a4e5202839956a32f86126723d5d3f8a52cf78fb3e019ce7fea56c569f8b234",
+      "verilog/memory/dcache_writeback.sv": "07b0cfaf6bc0fcff815e0f4567407bcc52b29b927010db81bfdab16bc6ce162d",
+      "verilog/memory/memory_system.sv": "d88db665d85fa798d1939f8436188e005c46b7de1236d626e7c6852d9d93eab1",
+      "verilog/frontend/fetch_frontend.sv": "5930ab84c3cf9a9278401abbc20e88208c351bf12a10c5447155273b15c2a377",
+      "verilog/cpu_core.sv": "d80ba9918e108642ec6f30db13332c851cfade6db4c9c8a5cada10106f591f67",
+      "verilog/student_top.sv": "2fb630d3a6e0dbac5b2fc969adea1c57b5e072e4d5e7d9c3292e677f329dda8c",
+      "scripts/sim.cpp": "34804fb9eadcaabba9ec08fa1e518779012452c6d5da0e29d0cd0b43f8520376"
+    },
+    "log": "/home/gifbmp/RISC-V-CPU-2026/ablation/width-scalar/build.log"
+  }
+}

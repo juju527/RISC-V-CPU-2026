@@ -1,0 +1,861 @@
+{
+  "schema_version": 1,
+  "source": "verification/runners/run_ablation.py smoke run",
+  "baseline": "baseline",
+  "latency": 10,
+  "max_cycles": 100000000,
+  "synthesis": "not run (Yosys/OpenSTA unavailable in the local environment)",
+  "matrix_sha256": "b69a069d69574c20b42b7713d90dfe5efe6f57455736af90705b23b9632bef27",
+  "experiments": [
+    {
+      "name": "baseline",
+      "group": "baseline",
+      "overrides": {},
+      "status": "ok",
+      "ipc_geomean": 1.100201368597644,
+      "delta_ipc_percent": 0.0,
+      "total_cycles": 288847,
+      "delta_cycles_percent": 0.0,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "width-scalar",
+      "group": "width",
+      "overrides": {
+        "FETCH_WIDTH": 1,
+        "RENAME_WIDTH": 1,
+        "ISSUE_WIDTH": 1,
+        "COMMIT_WIDTH": 1
+      },
+      "status": "ok",
+      "ipc_geomean": 0.7925518615829138,
+      "delta_ipc_percent": -27.963018025224894,
+      "total_cycles": 437667,
+      "delta_cycles_percent": 51.522086087098,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 10459,
+          "ipc": 0.6655511999235109
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 24604,
+          "ipc": 0.8828645748658754
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 182805,
+          "ipc": 0.7652963540384563
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 206997,
+          "ipc": 0.9455161185910906
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 6496,
+          "ipc": 0.8125
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 6306,
+          "ipc": 0.7174119885823026
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "issue-width-1",
+      "group": "width",
+      "overrides": {
+        "ISSUE_WIDTH": 1
+      },
+      "status": "ok",
+      "ipc_geomean": 0.7951853152119487,
+      "delta_ipc_percent": -27.723656967858503,
+      "total_cycles": 435501,
+      "delta_cycles_percent": 50.77220812402415,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 10548,
+          "ipc": 0.659935532802427
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 24749,
+          "ipc": 0.8776920279607257
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 180967,
+          "ipc": 0.7730691230997917
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 206577,
+          "ipc": 0.9474384854073784
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 6364,
+          "ipc": 0.8293526084223759
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 6296,
+          "ipc": 0.7185514612452351
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "rename-width-1",
+      "group": "width",
+      "overrides": {
+        "RENAME_WIDTH": 1
+      },
+      "status": "ok",
+      "ipc_geomean": 0.7972340817902082,
+      "delta_ipc_percent": -27.53743955014424,
+      "total_cycles": 435016,
+      "delta_cycles_percent": 50.60429916184002,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 10530,
+          "ipc": 0.6610636277302944
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 24746,
+          "ipc": 0.8777984320698294
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 180988,
+          "ipc": 0.7729794240502132
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 206166,
+          "ipc": 0.9493272411551856
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 6332,
+          "ipc": 0.8335439039797852
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 6254,
+          "ipc": 0.7233770386952351
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "commit-width-1",
+      "group": "width",
+      "overrides": {
+        "COMMIT_WIDTH": 1
+      },
+      "status": "ok",
+      "ipc_geomean": 0.8367493703079707,
+      "delta_ipc_percent": -23.945798088351644,
+      "total_cycles": 408909,
+      "delta_cycles_percent": 41.56595013969333,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 9691,
+          "ipc": 0.7182953255597978
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 23280,
+          "ipc": 0.9330756013745705
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 157223,
+          "ipc": 0.8898189196237192
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 206163,
+          "ipc": 0.9493410553785112
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 6261,
+          "ipc": 0.8429963264654209
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 6291,
+          "ipc": 0.7191225560324273
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "rob-64",
+      "group": "capacity",
+      "overrides": {
+        "ROB_DEPTH": 64
+      },
+      "status": "ok",
+      "ipc_geomean": 1.1002050340626794,
+      "delta_ipc_percent": 0.00033316310450448583,
+      "total_cycles": 288849,
+      "delta_cycles_percent": 0.000692408091484964,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5331,
+          "ipc": 0.9900581504408179
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4523,
+          "ipc": 1.0002210921954455
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "prf-48",
+      "group": "capacity",
+      "overrides": {
+        "PRF_SIZE": 48
+      },
+      "status": "ok",
+      "ipc_geomean": 1.077234671299969,
+      "delta_ipc_percent": -2.0874994299406424,
+      "total_cycles": 299568,
+      "delta_cycles_percent": 3.7116535743836776,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8648,
+          "ipc": 0.8049259944495837
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16698,
+          "ipc": 1.3008743562103247
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132676,
+          "ipc": 1.0544484307636648
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 131491,
+          "ipc": 1.4884592861868873
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5432,
+          "ipc": 0.9716494845360825
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4623,
+          "ipc": 0.9785853341985724
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "lsq-32",
+      "group": "capacity",
+      "overrides": {
+        "LSQ_DEPTH": 32
+      },
+      "status": "ok",
+      "ipc_geomean": 1.0998912925141673,
+      "delta_ipc_percent": -0.028183575509621583,
+      "total_cycles": 288856,
+      "delta_cycles_percent": 0.0031158364116601334,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5326,
+          "ipc": 0.9909876079609463
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "checkpoints-16",
+      "group": "capacity",
+      "overrides": {
+        "BRANCH_CHECKPOINTS": 16
+      },
+      "status": "ok",
+      "ipc_geomean": 1.1013605405549227,
+      "delta_ipc_percent": 0.10535998139651337,
+      "total_cycles": 288431,
+      "delta_cycles_percent": -0.14402088302803984,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8614,
+          "ipc": 0.8081030879962852
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16692,
+          "ipc": 1.301341960220465
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132398,
+          "ipc": 1.0566624873487516
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 120883,
+          "ipc": 1.6190779514075593
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4527,
+          "ipc": 0.9993373094764745
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "no-select-load",
+      "group": "feature",
+      "overrides": {
+        "SELECT_LOAD": 0
+      },
+      "status": "ok",
+      "ipc_geomean": 1.0806723846913446,
+      "delta_ipc_percent": -1.775037230792731,
+      "total_cycles": 298350,
+      "delta_cycles_percent": 3.289977046671777,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8806,
+          "ipc": 0.7904837610719964
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16742,
+          "ipc": 1.2974555011348703
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 139616,
+          "ipc": 1.0020341508136603
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 123258,
+          "ipc": 1.5878807055120154
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5386,
+          "ipc": 0.9799480133679911
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4542,
+          "ipc": 0.9960369881109643
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "no-early-recovery",
+      "group": "feature",
+      "overrides": {
+        "EARLY_RECOVERY": 0
+      },
+      "status": "ok",
+      "ipc_geomean": 1.0404848985367476,
+      "delta_ipc_percent": -5.427776383973515,
+      "total_cycles": 308144,
+      "delta_cycles_percent": 6.680699470654017,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 9353,
+          "ipc": 0.744253180797605
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 17310,
+          "ipc": 1.2548815713460428
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 150012,
+          "ipc": 0.9325920593019225
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121116,
+          "ipc": 1.6159632088245979
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5733,
+          "ipc": 0.9206349206349206
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4620,
+          "ipc": 0.9792207792207792
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "no-parallel-completion",
+      "group": "feature",
+      "overrides": {
+        "PARALLEL_COMPLETION": 0
+      },
+      "status": "ok",
+      "ipc_geomean": 1.0935499015647723,
+      "delta_ipc_percent": -0.6045681474973863,
+      "total_cycles": 293115,
+      "delta_cycles_percent": 1.4775988672203644,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8646,
+          "ipc": 0.8051121906083738
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 133180,
+          "ipc": 1.0504580267307404
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 124744,
+          "ipc": 1.5689652408131853
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4534,
+          "ipc": 0.9977944419938244
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "train-execute",
+      "group": "feature",
+      "overrides": {
+        "TRAIN_EXECUTE": 1
+      },
+      "status": "ok",
+      "ipc_geomean": 1.1028801292625752,
+      "delta_ipc_percent": 0.24347912494833146,
+      "total_cycles": 288442,
+      "delta_cycles_percent": -0.14021263852489474,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16590,
+          "ipc": 1.3093429776974082
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132134,
+          "ipc": 1.0587736691540406
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121277,
+          "ipc": 1.6138179539401536
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5273,
+          "ipc": 1.0009482268158543
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4544,
+          "ipc": 0.9955985915492958
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "icache-line-64",
+      "group": "cache",
+      "overrides": {
+        "ICACHE_LINE_BYTES": 64
+      },
+      "status": "ok",
+      "ipc_geomean": 1.0985250070957095,
+      "delta_ipc_percent": -0.1523686072188002,
+      "total_cycles": 288976,
+      "delta_cycles_percent": 0.04466032190051372,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8627,
+          "ipc": 0.8068853599165411
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16714,
+          "ipc": 1.2996290534880939
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132410,
+          "ipc": 1.056566724567631
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121335,
+          "ipc": 1.6130465240862075
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5357,
+          "ipc": 0.9852529400784021
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4533,
+          "ipc": 0.9980145598941098
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "dcache-1way",
+      "group": "cache",
+      "overrides": {
+        "DCACHE_WAYS": 1
+      },
+      "status": "ok",
+      "ipc_geomean": 1.100201368597644,
+      "delta_ipc_percent": 0.0,
+      "total_cycles": 288847,
+      "delta_cycles_percent": 0.0,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "write-through",
+      "group": "cache",
+      "overrides": {
+        "DCACHE_WRITE_BACK": 0,
+        "DCACHE_WAYS": 1
+      },
+      "status": "ok",
+      "ipc_geomean": 0.3830147854353831,
+      "delta_ipc_percent": -65.18684702932269,
+      "total_cycles": 1158605,
+      "delta_cycles_percent": 301.1137384151471,
+      "area_um2": null,
+      "estimated_fmax_mhz": null,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 18177,
+          "ipc": 0.38295648346811906
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 18159,
+          "ipc": 1.1962112451126163
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 474694,
+          "ipc": 0.29471617505171754
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 604818,
+          "ipc": 0.3235998267247337
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 32631,
+          "ipc": 0.16174803101345347
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 10126,
+          "ipc": 0.4467706893146356
+        }
+      ],
+      "error": null
+    }
+  ]
+}
