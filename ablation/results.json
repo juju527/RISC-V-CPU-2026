@@ -4,7 +4,7 @@
   "baseline": "baseline",
   "latency": 10,
   "max_cycles": 100000000,
-  "synthesis": "not run (Yosys/OpenSTA unavailable in the local environment)",
+  "synthesis": "baseline, width-scalar, issue-width-1 completed with local Yosys 0.63 + ABC master + OpenSTA 3.1.0 + ASAP7 RVT TT",
   "matrix_sha256": "b69a069d69574c20b42b7713d90dfe5efe6f57455736af90705b23b9632bef27",
   "experiments": [
     {
@@ -16,8 +16,22 @@
       "delta_ipc_percent": 0.0,
       "total_cycles": 288847,
       "delta_cycles_percent": 0.0,
-      "area_um2": null,
-      "estimated_fmax_mhz": null,
+      "area_um2": 33985.03930400453,
+      "delta_area_percent": 0.0,
+      "estimated_fmax_mhz": 468.0073126142596,
+      "delta_fmax_percent": 0.0,
+      "synth": {
+        "report": "/home/gifbmp/RISC-V-CPU-2026/build/ablation/synth-run/baseline/synth/opt/report.json",
+        "log": "/home/gifbmp/RISC-V-CPU-2026/build/ablation/synth-run/baseline/synth.log",
+        "area_um2": 33985.03930400453,
+        "logic_area_um2": 22173.307740004537,
+        "combinational_area_um2": 14854.439340004537,
+        "sequential_area_um2": 7318.8684,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 468.0073126142596,
+        "minimum_period_ns": 2.13671875,
+        "worst_setup_slack_ns": -0.136085
+      },
       "benchmarks": [
         {
           "name": "perf_median",
@@ -72,8 +86,22 @@
       "delta_ipc_percent": -27.963018025224894,
       "total_cycles": 437667,
       "delta_cycles_percent": 51.522086087098,
-      "area_um2": null,
-      "estimated_fmax_mhz": null,
+      "area_um2": 31264.338402007597,
+      "delta_area_percent": -8.005584097342345,
+      "estimated_fmax_mhz": 473.85469689958353,
+      "delta_fmax_percent": 1.2494215640906914,
+      "synth": {
+        "report": "/home/gifbmp/RISC-V-CPU-2026/build/ablation/synth-run/width-scalar/synth/opt/report.json",
+        "log": "/home/gifbmp/RISC-V-CPU-2026/build/ablation/synth-run/width-scalar/synth.log",
+        "area_um2": 31264.338402007597,
+        "logic_area_um2": 19452.6068400076,
+        "combinational_area_um2": 12243.6716400076,
+        "sequential_area_um2": 7208.9352,
+        "sram_area_um2": 11811.731561999997,
+        "estimated_fmax_mhz": 473.85469689958353,
+        "minimum_period_ns": 2.1103515625,
+        "worst_setup_slack_ns": -0.109945
+      },
       "benchmarks": [
         {
           "name": "perf_median",
@@ -125,8 +153,22 @@
       "delta_ipc_percent": -27.723656967858503,
       "total_cycles": 435501,
       "delta_cycles_percent": 50.77220812402415,
-      "area_um2": null,
-      "estimated_fmax_mhz": null,
+      "area_um2": 32590.50604400786,
+      "delta_area_percent": -4.103373980304181,
+      "estimated_fmax_mhz": 469.2942254812099,
+      "delta_fmax_percent": 0.274977085242889,
+      "synth": {
+        "report": "/home/gifbmp/RISC-V-CPU-2026/build/ablation/synth-run/issue-width-1/synth/opt/report.json",
+        "log": "/home/gifbmp/RISC-V-CPU-2026/build/ablation/synth-run/issue-width-1/synth.log",
+        "area_um2": 32590.50604400786,
+        "logic_area_um2": 20778.774480007865,
+        "combinational_area_um2": 13513.268880007865,
+        "sequential_area_um2": 7265.5056,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 469.2942254812099,
+        "minimum_period_ns": 2.130859375,
+        "worst_setup_slack_ns": -0.130831
+      },
       "benchmarks": [
         {
           "name": "perf_median",
@@ -179,7 +221,10 @@
       "total_cycles": 435016,
       "delta_cycles_percent": 50.60429916184002,
       "area_um2": null,
+      "delta_area_percent": null,
       "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "synth": null,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -232,7 +277,10 @@
       "total_cycles": 408909,
       "delta_cycles_percent": 41.56595013969333,
       "area_um2": null,
+      "delta_area_percent": null,
       "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "synth": null,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -285,7 +333,10 @@
       "total_cycles": 288849,
       "delta_cycles_percent": 0.000692408091484964,
       "area_um2": null,
+      "delta_area_percent": null,
       "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "synth": null,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -338,7 +389,10 @@
       "total_cycles": 299568,
       "delta_cycles_percent": 3.7116535743836776,
       "area_um2": null,
+      "delta_area_percent": null,
       "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "synth": null,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -391,7 +445,10 @@
       "total_cycles": 288856,
       "delta_cycles_percent": 0.0031158364116601334,
       "area_um2": null,
+      "delta_area_percent": null,
       "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "synth": null,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -444,7 +501,10 @@
       "total_cycles": 288431,
       "delta_cycles_percent": -0.14402088302803984,
       "area_um2": null,
+      "delta_area_percent": null,
       "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "synth": null,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -497,7 +557,10 @@
       "total_cycles": 298350,
       "delta_cycles_percent": 3.289977046671777,
       "area_um2": null,
+      "delta_area_percent": null,
       "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "synth": null,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -550,7 +613,10 @@
       "total_cycles": 308144,
       "delta_cycles_percent": 6.680699470654017,
       "area_um2": null,
+      "delta_area_percent": null,
       "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "synth": null,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -603,7 +669,10 @@
       "total_cycles": 293115,
       "delta_cycles_percent": 1.4775988672203644,
       "area_um2": null,
+      "delta_area_percent": null,
       "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "synth": null,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -656,7 +725,10 @@
       "total_cycles": 288442,
       "delta_cycles_percent": -0.14021263852489474,
       "area_um2": null,
+      "delta_area_percent": null,
       "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "synth": null,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -709,7 +781,10 @@
       "total_cycles": 288976,
       "delta_cycles_percent": 0.04466032190051372,
       "area_um2": null,
+      "delta_area_percent": null,
       "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "synth": null,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -762,7 +837,10 @@
       "total_cycles": 288847,
       "delta_cycles_percent": 0.0,
       "area_um2": null,
+      "delta_area_percent": null,
       "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "synth": null,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -816,7 +894,10 @@
       "total_cycles": 1158605,
       "delta_cycles_percent": 301.1137384151471,
       "area_um2": null,
+      "delta_area_percent": null,
       "estimated_fmax_mhz": null,
+      "delta_fmax_percent": null,
+      "synth": null,
       "benchmarks": [
         {
           "name": "perf_median",

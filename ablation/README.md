@@ -60,6 +60,15 @@ python3 verification/runners/run_ablation.py --out build/ablation/full --resume
 `cpu2026-tools-x86_64.AppImage` 下运行。脚本也支持 `--appimage`、
 `--verilator`、`--yosys`、`--abc`、`--sta`、`--asap7-lib` 显式指定工具路径。
 
+本轮已在项目内准备 rootless 工具链，位于 `build/toolchain/`：
+
+```sh
+source build/toolchain/env.sh
+```
+
+包含 Yosys 0.63、ABC 1.01（master）、OpenSTA 3.1.0、ASAP7 7.5-track RVT TT。
+详细说明见 `build/toolchain/README.md`。
+
 ## 实验矩阵
 
 完整矩阵共 53 项，分为：
@@ -72,9 +81,15 @@ python3 verification/runners/run_ablation.py --out build/ablation/full --resume
 
 ## 本轮结果摘要
 
-本轮实际测量 16 个配置（baseline + 15 个代表点），六项 perf 全部通过；本机缺少
-Yosys/OpenSTA，因此未测面积和频率。baseline 为 IPC 1.100201、总周期 288,847，
-与仓库既有记录一致。
+本轮实际测量 16 个配置（baseline + 15 个代表点），六项 perf 全部通过。baseline
+为 IPC 1.100201、总周期 288,847，与仓库既有记录一致。其中 3 个配置已完成综合；
+其余配置只跑了 perf。
+
+| 配置 | 面积 μm² | 组合逻辑 μm² | 时序逻辑 μm² | SRAM μm² | 最小周期 ns | 估算频率 MHz | 最差 setup ns |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| baseline | 33,985.039 | 14,854.439 | 7,318.868 | 11,811.732 | 2.136719 | 468.01 | -0.136085 |
+| width-scalar | 31,264.338 | 12,243.672 | 7,208.935 | 11,811.732 | 2.110352 | 473.85 | -0.109945 |
+| issue-width-1 | 32,590.506 | 13,513.269 | 7,265.506 | 11,811.732 | 2.130859 | 469.29 | -0.130831 |
 
 | 观察 | 结果 |
 | --- | --- |
@@ -88,12 +103,13 @@ Yosys/OpenSTA，因此未测面积和频率。baseline 为 IPC 1.100201、总周
 | 额外检查点 | `BRANCH_CHECKPOINTS=16` 时 +0.11% |
 | 执行期训练 | `TRAIN_EXECUTE=1` 时 +0.24%，但未进入生产默认 |
 
-完整数字、参数覆盖和各基准周期见 [`results.md`](results.md)。
+完整数字、参数覆盖、各基准周期和综合报告见 [`results.md`](results.md)。
 
 ## 解释边界
 
 - 本轮只测 16 个配置，不代表完整 53 项矩阵的最终结论。
 - 性能数字使用官方六项 `perf_*`，`LATENCY=10`，周期上限 100,000,000。
-- 面积/频率为空是因为本机没有 Yosys/OpenSTA；不能据此判断 500 MHz 或面积门槛。
+- 综合只完成 baseline、width-scalar、issue-width-1 三项；其余 13 项面积为空。
+- 本地 ABC 为 master，课程 AppImage 使用 Yosys 固定子模块；因此 baseline 的 468.01 MHz、33,985.039 μm² 与文档记录的 506.429 MHz、34,170.191 μm² 有差异，不能直接当作 OJ 验收值。
 - 功能开关配置只验证了 perf 输出，未额外运行完整 correctness 回归；需要时加 `--correctness`。
 - `rob-64`、`lsq-32` 等大容量配置没有收益，说明当前基准的工作集未触及这些容量上限，不能推断所有程序都如此。

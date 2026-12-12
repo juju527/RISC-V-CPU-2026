@@ -103,7 +103,20 @@
     "latency": 10,
     "max_cycles": 100000000
   },
-  "synth": null,
+  "synth": {
+    "report": "ablation/results/width-scalar/synth/report.json",
+    "log": "ablation/results/width-scalar/synth/synth.log",
+    "area_um2": 31264.338402007597,
+    "logic_area_um2": 19452.6068400076,
+    "combinational_area_um2": 12243.6716400076,
+    "sequential_area_um2": 7208.9352,
+    "sram_area_um2": 11811.731561999997,
+    "estimated_fmax_mhz": 473.85469689958353,
+    "minimum_period_ns": 2.1103515625,
+    "worst_setup_slack_ns": -0.109945,
+    "timing_report": "ablation/results/width-scalar/synth/timing.rpt",
+    "critical_paths": "ablation/results/width-scalar/synth/critical_paths.json"
+  },
   "correctness": null,
   "build": {
     "parameters": {
