@@ -8,9 +8,9 @@
 
 | experiment | group | overrides | status | IPC geo | dIPC | cycles | dCycles | area um^2 | dArea | MHz | dMHz |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| baseline | baseline | default | ok | 1.100201 | +0.00% | 288,847 | +0.00% | - | - | - | - |
-| width-scalar | width | FETCH_WIDTH=1, RENAME_WIDTH=1, ISSUE_WIDTH=1, COMMIT_WIDTH=1 | ok | 0.792552 | -27.96% | 437,667 | +51.52% | - | - | - | - |
-| issue-width-1 | width | ISSUE_WIDTH=1 | ok | 0.795185 | -27.72% | 435,501 | +50.77% | - | - | - | - |
+| baseline | baseline | default | ok | 1.100201 | +0.00% | 288,847 | +0.00% | 33,985.039 | +0.00% | 468.01 | +0.00% |
+| width-scalar | width | FETCH_WIDTH=1, RENAME_WIDTH=1, ISSUE_WIDTH=1, COMMIT_WIDTH=1 | ok | 0.792552 | -27.96% | 437,667 | +51.52% | 31,264.338 | -8.01% | 473.85 | +1.25% |
+| issue-width-1 | width | ISSUE_WIDTH=1 | ok | 0.795185 | -27.72% | 435,501 | +50.77% | 32,590.506 | -4.10% | 469.29 | +0.27% |
 | rename-width-1 | width | RENAME_WIDTH=1 | ok | 0.797234 | -27.54% | 435,016 | +50.60% | - | - | - | - |
 | commit-width-1 | width | COMMIT_WIDTH=1 | ok | 0.836749 | -23.95% | 408,909 | +41.57% | - | - | - | - |
 | rob-64 | capacity | ROB_DEPTH=64 | ok | 1.100205 | +0.00% | 288,849 | +0.00% | - | - | - | - |

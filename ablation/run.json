@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "matrix_sha256": "b69a069d69574c20b42b7713d90dfe5efe6f57455736af90705b23b9632bef27",
-  "started_at": "2026-12-11T13:18:24.193529+00:00",
+  "started_at": "2026-12-12T02:32:09.122636+00:00",
   "arguments": {
-    "out": "/home/gifbmp/RISC-V-CPU-2026/ablation",
+    "out": "build/ablation/synth-run",
     "matrix": null,
     "only": [
       "width-scalar,issue-width-1,rename-width-1,commit-width-1,no-select-load,no-early-recovery,no-parallel-completion,train-execute,write-through,dcache-1way,prf-48,rob-64,lsq-32,checkpoints-16,icache-line-64"
@@ -16,7 +16,7 @@
     "resume": true,
     "overwrite": false,
     "keep_going": true,
-    "synth": "none",
+    "synth": "all (3 of 16 completed in this session)",
     "testcases": "/home/gifbmp/RISC-V-CPU-2026/testcases",
     "latency": 10,
     "max_cycles": 100000000,
@@ -29,11 +29,11 @@
     "abc_driving_cell": "BUFx2_ASAP7_75t_R",
     "abc_load_ff": 1.0,
     "appimage": "/home/gifbmp/RISC-V-CPU-2026/cpu2026-tools-x86_64.AppImage",
-    "verilator": "verilator (local extracted build)",
-    "yosys": null,
-    "abc": null,
-    "sta": null,
-    "asap7_lib": null,
+    "verilator": "not used (synthesis-only resume)",
+    "yosys": "build/toolchain/yosys/bin/yosys",
+    "abc": "build/toolchain/abc/bin/abc",
+    "sta": "build/toolchain/opensta/bin/sta",
+    "asap7_lib": "build/toolchain/asap7/lib",
     "cxx": "g++",
     "make": "make",
     "ar": "ar"
@@ -42,12 +42,14 @@
     "python": "3.12.3",
     "system": "Linux",
     "machine": "x86_64",
-    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-    "yosys": null,
-    "sta": null,
+    "verilator": null,
+    "yosys": "Yosys 0.63 (git sha1 70a11c6bf0e8dd669f56c7da3587f78b405138e2, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3) [gifbmp/risc-v-cpu-2026]",
+    "sta": "3.1.0",
     "git": "git version 2.43.0",
-    "git_commit": "bb308172ec20725fc5cb1b84daeb13cac396a11d",
-    "git_dirty": true
+    "git_commit": "4ad9a54af0c92dc215b2ee2ed67326ba2f094294",
+    "git_dirty": true,
+    "abc": "UC Berkeley, ABC 1.01 (compiled Dec 12 2026 09:16:53)",
+    "asap7": "ASAP7 7.5-track RVT TT NLDM (5 Liberty files)"
   },
   "perf_cases": [
     "perf_median",
