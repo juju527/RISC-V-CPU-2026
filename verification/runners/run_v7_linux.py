@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce V7 release qualification inside the course Linux container."""
+"""Qualify the current CPU in Linux; v7/v7-500 are legacy profile names."""
 import argparse
 from datetime import datetime, timezone
 import hashlib
@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import platform
 import subprocess
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
 PROFILES = {
@@ -23,7 +24,7 @@ PROFILES = {
 
 def source_hashes():
     paths = [p for folder in ("verilog", "verification", "scripts") for p in (ROOT / folder).rglob("*")
-             if p.suffix in (".sv", ".f", ".py", ".sh", ".cpp")]
+             if p.suffix in (".sv", ".svh", ".f", ".py", ".sh", ".cpp")]
     paths += list(ROOT.glob("config*.mk")) + [ROOT / "Makefile"]
     paths += [p for p in (ROOT / "testcases").rglob("*") if p.is_file()
               and p.name in ("program.data", "expected.txt", "metrics.json")]
@@ -48,10 +49,10 @@ def main():
     (out / "source-sha256.json").write_text(json.dumps(frozen, indent=2) + "\n")
     steps = []
 
-    def run(name, command, environment=None):
+    def run(name, command, environment=None, cwd=ROOT):
         print(name, flush=True)
         with (out / (name + ".log")).open("w") as log:
-            completed = subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=environment)
+            completed = subprocess.run(command, cwd=cwd, stdout=log, stderr=subprocess.STDOUT, env=environment)
         steps.append({"name": name, "command": command, "returncode": completed.returncode})
         (out / "steps.json").write_text(json.dumps(steps, indent=2) + "\n")
         if completed.returncode:
@@ -74,15 +75,17 @@ def main():
 
     def check_combinational_loops(name, parameters):
         manifest = json.loads((out / name / "build.json").read_text())
-        commands = ["read_verilog -sv -D SYNTHESIS " + json.dumps(str(ROOT / path))
-                    for path in manifest["source_sha256"] if Path(path).suffix in (".v", ".sv")]
+        sources = [ROOT / path for path in manifest["rtl_sources"]]
+        commands = ["read_verilog -sv -D SYNTHESIS -I" + str(path.parent)
+                    + " " + json.dumps(str(path)) for path in sources]
         for parameter in parameters:
             key, value = parameter.split("=", 1)
             commands.append(f"chparam -set {key} {value} student_top")
         commands += ["hierarchy -check -top student_top", "proc", "flatten", "opt", "scc -expect 0", "check -assert"]
         script = out / (name + "-scc.ys")
         script.write_text("\n".join(commands) + "\n")
-        run(name + "-scc", ["yosys", "-s", str(script)])
+        with TemporaryDirectory(prefix=".compile-", dir=out) as work:
+            run(name + "-scc", ["yosys", "-s", str(script)], cwd=work)
 
     run("official-build", ["make", "CONFIG=config.linux.mk", "build", f"BUILD={out / 'official'}", f"JOBS={args.jobs}"])
     run("official-regression", ["make", "CONFIG=config.linux.mk", "test", "perf", f"BUILD={out / 'official'}",
@@ -126,7 +129,7 @@ def main():
         raise RuntimeError("sources changed during qualification; results are not one frozen release")
     run("acceptance", ["python3", "verification/runners/collect_v7_results.py", "--runs", str(out),
                        "--out", str(out / "results.json"), "--target", args.target])
-    print(f"V7 qualification passed: {out / 'results.json'}", flush=True)
+    print(f"CPU qualification passed: {out / 'results.json'}", flush=True)
 
 
 if __name__ == "__main__":

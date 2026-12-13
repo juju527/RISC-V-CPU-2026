@@ -7,9 +7,11 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 from toolchain import DEFAULT_APPIMAGE, enter_appimage, executable, packaged_tool
 from fakeram import with_ram_source
+from source_deps import verilator_includes
 
 
 def read_sources(filelist):
@@ -66,15 +68,19 @@ def build_simulator(sources, out, args):
         "CXX": executable(args.cxx), "LINK": executable(args.cxx),
         "AR": executable(args.ar), "PYTHON3": sys.executable,
     }.items())
-    subprocess.run([
+    sources = with_ram_source(sources)
+    command = [
         verilator, "--cc", "--exe", "--build", "--trace", "--assert",
         "-Wall", "-Wno-fatal", "--top-module", "student_top",
         "--Mdir", str(objects), "-o", str(binary), "-j", str(args.jobs),
         "-MAKEFLAGS", make_flags,
         "-CFLAGS", "-std=c++17",
-        *[str(path) for path in with_ram_source(sources)],
+        *verilator_includes(sources),
+        *[str(path) for path in sources],
         str(Path(__file__).resolve().with_name("sim.cpp")),
-    ], check=True, env=environment)
+    ]
+    with TemporaryDirectory(prefix=".compile-", dir=out) as work:
+        subprocess.run(command, cwd=work, check=True, env=environment)
     return binary
 
 

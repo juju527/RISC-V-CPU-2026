@@ -150,8 +150,10 @@ def main():
     assert not re.search(r"(?:^|\s)(?:%?Error|ERROR|FATAL)(?::|\s)", frontend)
     tests["execute_frontend_units"] = {"passed":32, "total":32, "log": artifact(runs / "execute-frontend-units.log")}
     unit_text = (runs / "python-checks.log").read_text()
-    assert re.search(r"Ran 46 tests", unit_text) and re.search(r"^OK$", unit_text, re.M)
-    tests["checkers"] = {"passed":46, "total":46, "log": artifact(runs / "python-checks.log")}
+    unit_count = re.search(r"Ran (\d+) tests", unit_text)
+    assert unit_count and int(unit_count[1]) >= 51 and re.search(r"^OK$", unit_text, re.M)
+    tests["checkers"] = {"passed":int(unit_count[1]), "total":int(unit_count[1]),
+                         "log": artifact(runs / "python-checks.log")}
     assert "SUCCESS!" in (runs / "formal.log").read_text()
     tests["carry_select_equivalence"] = {"passed":True, "scope":"Production 32-bit modular adder for all two-input values and carry-in",
                                          "log":artifact(runs / "formal.log")}

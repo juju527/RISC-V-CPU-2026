@@ -1,0 +1,24 @@
+diff --git a/verilog/core/memory_interface.svh b/verilog/core/memory_interface.svh
+--- a/verilog/core/memory_interface.svh
++++ b/verilog/core/memory_interface.svh
+@@ -16,7 +16,7 @@
+         // RAM-or-no-older-Store condition in execute_resources_ready. Derive
+         // it directly instead of traversing that shared, wide payload select.
+         load_request_bypass = LOAD_REQUEST_BYPASS != 0 && mq_unsent == 0
+-                            && load_available && !forward_accept && mem_space && !reset && !halted && !flush
++                            && load_available && mem_space && !reset && !halted && !flush
+                             && load_address[31:28] == 0;
+         d_req_valid = load_request_bypass || (!reset && mq_unsent != 0
+             && (mq_addr[mq_send][31:28] == 0 || (mq_count == mq_unsent && !halted)));
+diff --git a/verilog/core/operand_prepare.svh b/verilog/core/operand_prepare.svh
+--- a/verilog/core/operand_prepare.svh
++++ b/verilog/core/operand_prepare.svh
+@@ -132,7 +132,7 @@
+     // forwarded Load. Late EX Loads and the single-WB profile keep the MQ path.
+     wire load_accept = load_available && !reset && !halted && !flush;
+     wire forward_accept = FORWARD_LOAD != 0 && PARALLEL_COMPLETION != 0
+-                       && early_load && primary_funct3 == 3'b010 && (&forward_mask);
++                       && early_load && primary_funct3 == 3'b010 && (&forward_mask) && mq_unsent != 0;
+     assign load_enqueue = load_accept && !forward_accept;
+     assign mem_enqueue = load_enqueue || store_start;
+     assign mem_enqueue_count = {1'b0, load_enqueue} + {1'b0, store_start};

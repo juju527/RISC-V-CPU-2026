@@ -1,30 +1,36 @@
 #!/usr/bin/env python3
 """Report optimized or hierarchical ASIC area and frequency with Yosys/OpenSTA."""
 import argparse
-import hashlib
 import json
 import math
 import os
 import re
 from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 
 from build import read_sources
 from fakeram import MODEL, RAM_SOURCE, prepare_memories
 from toolchain import DEFAULT_APPIMAGE, enter_appimage, executable, packaged_tool
 from synth_report import area_report, format_report
 from timing import analyze
+from source_deps import identities, read_dependencies
 
 
 def quote(value):
     return '"' + str(value).replace('\\', '\\\\').replace('"', '\\"') + '"'
 
 
-def run_yosys(yosys, out, name, commands):
+def run_yosys(yosys, out, name, commands, record_inputs=False):
     script = out / f"{name}.ys"
     script.write_text("\n".join(commands) + "\n")
-    subprocess.run([yosys, "-Q", "-T", "-q", "-l", str(out / f"{name}.log"),
-                    "-s", str(script)], check=True)
+    dependencies = out / f"{name}.d"
+    with TemporaryDirectory(prefix=".compile-", dir=out) as work:
+        subprocess.run([yosys, "-Q", "-T", "-q", "-l", str(out / f"{name}.log"),
+                        *(["-E", str(dependencies)] if record_inputs else []),
+                        "-s", str(script)], cwd=work, check=True)
+        if record_inputs:
+            return [path for path in read_dependencies(dependencies, Path(work)) if path != script]
 
 
 def main():
@@ -86,14 +92,18 @@ def main():
     # Elaborate the framework's empty SRAM interface as a normal module so
     # Yosys resolves parameter expressions, defaults, hierarchy and generates.
     # No RAM array is lowered to flops in this stage.
-    run_yosys(yosys, out, "elaborate", [
-        *["read_verilog -sv -D SYNTHESIS " + quote(path) for path in sources if path != RAM_SOURCE],
-        "read_verilog -sv -noblackbox -D SYNTHESIS " + quote(RAM_SOURCE),
+    input_paths = run_yosys(yosys, out, "elaborate", [
+        *["read_verilog -sv -D SYNTHESIS -I" + str(path.parent) + " " + quote(path)
+          for path in sources if path != RAM_SOURCE],
+        "read_verilog -sv -noblackbox -D SYNTHESIS -I" + str(RAM_SOURCE.parent) + " " + quote(RAM_SOURCE),
         "hierarchy -top student_top",
         "proc",
         "memory_collect",
         "write_json " + quote(out / "elaborated.json"),
-    ])
+    ], record_inputs=True)
+    # Capture the inputs actually opened by Yosys, including nested/conditional
+    # includes. Logical `line locations do not replace physical dependencies.
+    input_identities = identities(input_paths)
     try:
         elaborated = json.loads((out / "elaborated.json").read_text())
         clock = elaborated["modules"]["student_top"].get("ports", {}).get(args.clock_port, {})
@@ -141,12 +151,12 @@ def main():
         timing = analyze(sta, out, [*libs, *ram_libs], args.clock_period, args.clock_port)
     except (ValueError, OSError) as error:
         parser.error(str(error))
-    def identities(paths):
-        return [{"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()} for path in paths]
+    if identities(input_paths) != input_identities:
+        parser.error("RTL inputs changed during synthesis; rebuild before using the report")
     report = {"schema_version": 1, "mode": args.mode, "output_directory": str(out),
               "abc_constraints": {"driving_cell": args.abc_driving_cell, "output_load_ff": args.abc_load_ff},
               "area": area, "timing": timing,
-              "inputs": identities([*sources, RAM_SOURCE]), "libraries": identities([*libs, *ram_libs]),
+              "inputs": input_identities, "libraries": identities([*libs, *ram_libs]),
               "sram_model": MODEL,
               "tools": {"yosys": subprocess.check_output([yosys, "-V"], text=True).strip(),
                         "opensta": subprocess.check_output([sta, "-version"], text=True).strip()}}

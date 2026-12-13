@@ -124,14 +124,14 @@ flowchart TB
     AXI <--> RAM["外部 RAM / MMIO"]
 ```
 
-图中表示逻辑职责。实际 RTL 没有独立的 `rename.sv`、`rob.sv`、`lsq.sv` 或 `store_buffer.sv`；这些状态集中在 `cpu_core.sv` 中，以字段数组和逐项更新逻辑实现。`student_top` 的两个主要实例是 `core` 与 `memory`，Cache 不位于 `cpu_core` 内部。
+图中表示逻辑职责。重命名、ROB、IQ 和访存调度仍共享同一个 `cpu_core` 模块的作用域，以字段数组和逐项更新逻辑实现；源码按功能拆在 `verilog/core/*.svh`，由 `cpu_core.sv` 按原顺序包含。文件拆分没有增加模块层次、端口或流水线寄存器。`student_top` 的两个主要实例是 `core` 与 `memory`，Cache 不位于 `cpu_core` 内部。
 
 ### 2.2 实际文件与模块职责
 
 | 源文件 | 主要职责 |
 | --- | --- |
 | [student_top.sv](../verilog/student_top.sv) | 整机参数、有效取指宽度计算、核心与存储系统连接、课程端口 |
-| [cpu_core.sv](../verilog/cpu_core.sv) | 双译码实例、RAT/RRAT、PRF、ROB、IQ、检查点、执行通路、访存排序与提交 |
+| [cpu_core.sv](../verilog/cpu_core.sv) | 核心参数、端口、参数检查及后端源码包含顺序；各功能片段见下方阅读导航 |
 | [frontend/fetch_frontend.sv](../verilog/frontend/fetch_frontend.sv) | PC 推进、双字取指、BTB/方向预测、请求身份、指令 FIFO、重定向取消 |
 | [execute/decoder.sv](../verilog/execute/decoder.sv) | RV32IM 合法性、操作分类、源/目的寄存器属性及立即数 |
 | [execute/alu.sv](../verilog/execute/alu.sv) | 整数 ALU；核心实例化两份 |
@@ -147,6 +147,41 @@ flowchart TB
 | [bus/axi_lite_bridge.sv](../verilog/bus/axi_lite_bridge.sv) | I/D 读仲裁、响应归属、独立 AW/W 推进、读写信用 |
 
 [verilog/filelist.f](../verilog/filelist.f) 是真实编译清单，公共模块在使用者之前列出。框架自动引入 [sram_fakeram.sv](../scripts/ram/sram_fakeram.sv)，不在清单中重复列出。验证平台位于 `verification/`，不改变官方顶层端口。
+
+<a id="core-source-layout"></a>
+
+### 后端源码拆分与阅读导航
+
+`cpu_core.sv` 使用标准 SystemVerilog 文本包含，将以下片段放回同一个模块。每个片段保留原有语句、声明、`generate` 顺序和时序边界；拆分只改变源文件位置。`.svh` 不是独立模块，不要把它们加入 `filelist.f` 或单独编译。包含名为 `core/xxx.svh`，构建入口根据所选源文件设置包含目录，并在临时空目录运行编译器；使用其他源码副本的清单时，不依赖调用目录中的头文件。各片段读取、产生和维护的主要信号见[源码依赖说明](../verilog/core/README.md)。
+
+| 文件 | 阅读内容 |
+| --- | --- |
+| [state_and_decode.svh](../verilog/core/state_and_decode.svh) | 共享参数与信号、ROB 队首读取、整数年龄判定树、双译码实例 |
+| [frontend.svh](../verilog/core/frontend.svh) | 前端实例、重定向选择、提交时的预测器训练接口 |
+| [branch_recovery.svh](../verilog/core/branch_recovery.svh) | 分支检查点、保留/取消集合、寄存器映射恢复和提前重定向 |
+| [operand_prepare.svh](../verilog/core/operand_prepare.svh) | MQ 响应归属、操作数旁路、Load 地址预计算和提前准入 |
+| [dispatch_commit.svh](../verilog/core/dispatch_commit.svh) | Store 授权、双提交条件、空闲资源选择、双重命名准入 |
+| [memory_interface.svh](../verilog/core/memory_interface.svh) | D Cache 请求/响应握手、Load 转发合并、字节选择和扩展 |
+| [issue_select.svh](../verilog/core/issue_select.svh) | IQ 唤醒、年龄比较、A 通路选择和候选载荷读取 |
+| [execute.svh](../verilog/core/execute.svh) | A/B 执行寄存器、B 通路选择、整数运算、分支判断、地址计算 |
+| [store_forward.svh](../verilog/core/store_forward.svh) | 旧 Store 数据冲突、逐字节最年轻匹配者转发 |
+| [completion.svh](../verilog/core/completion.svh) | MDU 接线、Load/MDU 仲裁及 A 通路独立完成信号 |
+| [rename_registers.svh](../verilog/core/rename_registers.svh) | RAT/RRAT、PRF、就绪位、空闲位图的逐项时序更新 |
+| [rob_entries.svh](../verilog/core/rob_entries.svh) | ROB 项的分配、完成、Store 地址/数据和选择性取消 |
+| [iq_entries.svh](../verilog/core/iq_entries.svh) | IQ 项的分配、唤醒、年龄关系、Load 地址保存与释放 |
+| [retire_control.svh](../verilog/core/retire_control.svh) | ROB/LSQ 计数、首尾指针、恢复状态、停止状态和 MDU 身份 |
+| [memory_queue.svh](../verilog/core/memory_queue.svh) | MQ 请求描述符、容量计数、入队/发送/响应指针和取消标记 |
+| [trace_assertions.svh](../verilog/core/trace_assertions.svh) | `ifndef SYNTHESIS` 内的逐指令轨迹和一致性断言 |
+
+初读时建议先看 `state_and_decode` 的信号名称，再按 `frontend → dispatch_commit → issue_select → execute → completion → rename_registers/rob_entries/iq_entries` 跟踪指令。访存从 `operand_prepare → store_forward → memory_interface → memory_queue` 跟踪；分支错误路径从 `branch_recovery → retire_control` 跟踪。`rename_registers`、`rob_entries` 和 `iq_entries` 保留在入口文件原有的同一个 `generate` 区域中。
+
+独立编译单元仍以 `filelist.f` 为准。构建与综合入口现已补充包含目录隔离及实际依赖记录；综合报告 `inputs`、trace 构建 `source_sha256` 和发布源码冻结摘要均覆盖 `.svh`。综合依赖来自 Yosys 的 `elaborate.d`，trace 依赖来自 Verilator 的依赖清单，不通过扫描当前工作树猜测。验证命令与结果位置见[验证入口](../verification/README.md)。
+
+每段代码前的 `ifdef SYNTHESIS` / `line` 只为综合保留拆分前的逻辑文件名和行号，片段头部注释给出对应的原始行号范围。Yosys 会把源码位置编码进内部单元名称，位置变化可能改变优化顺序；因此，仅有预处理 token 相同不足以保证完全相同的面积和时序。保留这些映射可在拆分源码时保持原有优化顺序，不增加硬件逻辑。普通仿真不启用这些映射，诊断仍指向实际 `.svh` 文件；综合诊断中的 `cpu_core.sv` 行号是拆分前的逻辑位置，应按片段头部的范围查找。
+
+2026-11-01 拆分对照中，仿真和综合两种模式的预处理 token 均与原版一致；189 次定向测试（63 个程序 × 3 种内存延迟）和六项性能程序的完整仿真日志逐字节一致，官方 19 项正确性测试全部通过。使用相同课程 Linux 综合配置，最终 `mapped.v` 也与原版逐字节一致；两版总面积均为 **34,170.190724 μm²**、估算最高频率均为 **506.429278 MHz**、最小周期均为 **1.974609375 ns**。本地对照产物保存在 `build/core-source-split/`，汇总为 `verification.json`。这次改动属于源码组织调整，架构仍为 V10。
+
+同日补充修复包含路径和依赖记录后，再次完成上述 19 项官方正确性、189 次定向/随机及六项性能对照，周期与完整轨迹保持一致，映射网表与面积/时序也保持一致。综合报告现记录 **32 个实际 RTL 输入，其中 16 个为 `.svh`**，逐项 SHA-256 已核对；外部副本构建、异地启动、完整 CPU 副本综合展开、Linux 51 项 Python 检查及两组单完成口配置的组合环路检查均通过。本轮为源码组织回归，未重新运行全部发布矩阵；完整入口见[验证说明](../verification/README.md)。本地证据汇总为 `build/source-layout-followup/verification.json`。
 
 ### 2.3 模块间接口与握手
 

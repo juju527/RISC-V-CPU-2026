@@ -1,0 +1,12 @@
+diff --git a/verilog/core/operand_prepare.svh b/verilog/core/operand_prepare.svh
+--- a/verilog/core/operand_prepare.svh
++++ b/verilog/core/operand_prepare.svh
+@@ -132,7 +132,7 @@
+     // forwarded Load. Late EX Loads and the single-WB profile keep the MQ path.
+     wire load_accept = load_available && !reset && !halted && !flush;
+     wire forward_accept = FORWARD_LOAD != 0 && PARALLEL_COMPLETION != 0
+-                       && early_load && primary_funct3 == 3'b010 && (&forward_mask) && mq_unsent != 0;
++                       && early_load && primary_funct3 == 3'b010 && (&forward_mask) && (mq_unsent > MCW'(1));
+     assign load_enqueue = load_accept && !forward_accept;
+     assign mem_enqueue = load_enqueue || store_start;
+     assign mem_enqueue_count = {1'b0, load_enqueue} + {1'b0, store_start};

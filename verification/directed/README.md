@@ -1,6 +1,6 @@
 # 全 CPU 定向与随机验证
 
-这些测试是开发用补充测试，不修改官方 `scripts/` 或 `testcases/`。生成器、RV32IM 参考模型和回归运行器只依赖 Python 标准库。生成文件放在 `build/verification/`，失败镜像会复制到该次运行的日志目录，后续重新生成测试不会覆盖失败证据。
+这些测试是开发用补充测试，独立于课程官方 `testcases/`；运行测试不会修改框架脚本或官方程序。生成器、RV32IM 参考模型和回归运行器只依赖 Python 标准库。生成文件放在 `build/verification/`，失败镜像会复制到该次运行的日志目录，后续重新生成测试不会覆盖失败证据。
 
 ```sh
 python3 verification/directed/generate.py
@@ -17,9 +17,9 @@ python3 verification/runners/audit_cases.py \
 
 每组生成 `program.data`、可审阅的 `program.S`、逐字编码 `program.words`、`expected.txt`、`metrics.json`、逐条架构提交 `reference.jsonl` 和 `meta.json`。`program.S` 包含指令部分；初始化数据以 `program.data` 为准。期望结果由独立的按序功能模型执行机器码得到，而不是根据测试名称指定。
 
-## 当前 V7 验收配置
+## 当前 V10 使用的验收配置（接口名 v7）
 
-生成器默认 `--recovery-mode v7`，对应生产目录 `verilog/`。共 **63 个程序：55 组定向、8 个随机种子**，外存延迟 1/10/31 下共 **189 次**严格验收。正式 Linux 结果与性能、面积、频率见 [V7 实施记录](../../docs/experiments/v7.md)。
+生成器默认 `--recovery-mode v7`，对应当前生产目录 `verilog/`，V8～V10 继续沿用这一工具接口。共 **63 个程序：55 组定向、8 个随机种子**，外存延迟 1/10/31 下共 **189 次**严格验收。当前结果见 [V10 实施记录](../../docs/experiments/v10.md)，测试演进保留于 [V7 实施记录](../../docs/experiments/v7.md)；统一命令入口见[验证说明](../README.md)。
 
 ```sh
 python3 verification/directed/generate.py --out build/verification/v7-cases --recovery-mode v7
@@ -48,7 +48,7 @@ V7 保留之前各类覆盖义务，并按双选择、8 个检查点、32 KiB D 
 在课程 Linux 容器的 `/work` 中，一次运行全部官方、定向、兼容参数、故障、单元、形式等价及综合检查：
 
 ```sh
-python3 verification/runners/run_v7_linux.py --jobs 3
+python3 verification/runners/run_v7_linux.py --target v7-500 --jobs 3
 ```
 
 该入口创建独立时间戳输出目录并检查运行前后的源码摘要；任意步骤失败立即退出。`collect_v7_results.py` 核对完整矩阵、源码、镜像摘要、性能周期以及三项门槛后生成结果 JSON。

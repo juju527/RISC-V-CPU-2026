@@ -13,5 +13,6 @@ memory/icache_pipeline.sv
 memory/dcache_writeback.sv
 memory/memory_system.sv
 frontend/fetch_frontend.sv
+# cpu_core includes core/*.svh via its source directory; do not list fragments here.
 cpu_core.sv
 student_top.sv

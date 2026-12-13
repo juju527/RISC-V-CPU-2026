@@ -1,0 +1,34 @@
+diff --git a/verification/directed/selective_cases.py b/verification/directed/selective_cases.py
+--- a/verification/directed/selective_cases.py
++++ b/verification/directed/selective_cases.py
+@@ -70,8 +70,14 @@
+     for source, delays in ((1, [(d, 0) for d in range(6)]),
+                            (2, [(d, f) for d in range(4, 15) for f in range(4)] if wide
+                             else [(5, 0), (5, 1), (5, 2), (8, 0), (8, 1)])):
+-        for delay, fine in delays:
++        # Retain the aliasing sequence. A second sweep writes the adjacent
++        # word in the same line to exercise a real D-cache response even
++        # when a fully forwarded Load bypasses the memory queue.
++        offsets = (0, 4) if v7 else (0,)
++        for offset, delay, fine in ((o, d, f) for o in offsets for d, f in delays):
+             prefix = f"source{source}_delay{delay}_fine{fine}"
++            if offset:
++                prefix += "_adjacent"
+             p.i("addi", 8, 0, 1)
+             p.r("add", 4, 6, 0)
+             # Each collision sweep needs a real 32-step division. Change the
+@@ -86,11 +92,10 @@
+                 p.i("addi", 0, 0, 0)
+             p.label(prefix + "_entry")
+             if source in (1, 2):
+-                # A hit Store occupies the single data port and forces this
+-                # older Load through the ordered queue even with direct Load
+-                # request bypass, creating a real response/recovery collision.
++                # Store hits occupy the shared data port. The adjacent case
++                # still uses the ordered memory path when forwarding is on.
+                 for _ in range(3):
+-                    p.store("sw", 6, 6)
++                    p.store("sw", 6, 6, offset)
+             p.label(prefix + "_old")
+             old_sites[source].append(prefix + "_old")
+             if source == 1:

@@ -1,0 +1,201 @@
+diff --git a/verilog/core/completion.svh b/verilog/core/completion.svh
+--- a/verilog/core/completion.svh
++++ b/verilog/core/completion.svh
+@@ -40,7 +40,7 @@
+         // Parallel mode gives ordinary EX a dedicated completion port. Its
+         // wakeup and data no longer depend on the memory/MDU arbiter at all.
+         // Distinct live destinations cannot alias in the renamed PRF.
+-        ex_wb_available = PARALLEL_COMPLETION != 0 && ex_valid && issue_simple;
++        ex_wb_available = PARALLEL_COMPLETION != 0 && ((ex_valid && issue_simple) || ex_forward);
+         ex_wb_valid = ex_wb_available && !reset && !halted && !flush;
+         wb_valid = wb_available && !reset && !halted && !flush;
+     end
+diff --git a/verilog/core/dispatch_commit.svh b/verilog/core/dispatch_commit.svh
+--- a/verilog/core/dispatch_commit.svh
++++ b/verilog/core/dispatch_commit.svh
+@@ -22,7 +22,7 @@
+     assign store_bufferable = selected_store_addr[31:28] == 0;
+     always_comb begin
+         store_start = !reset && !halted && !flush && mem_space
+-                   && (!load_enqueue || (PARALLEL_STORE_ENQUEUE != 0 && store_bufferable
++                   && (!load_accept || (PARALLEL_STORE_ENQUEUE != 0 && store_bufferable
+                        && mq_count < MCW'(MEM_QUEUE_DEPTH-1))) && rob_count != 0
+                    && selected_store_valid && selected_store_done
+                    && !selected_store_sent && selected_store_fault == FAULT_NONE;
+diff --git a/verilog/core/execute.svh b/verilog/core/execute.svh
+--- a/verilog/core/execute.svh
++++ b/verilog/core/execute.svh
+@@ -6,6 +6,16 @@
+ `ifdef SYNTHESIS
+ `line 898 "cpu_core.sv" 0
+ `endif
++    // A forwarded Load was already issued at select. Keep its result until
++    // writeback, preserving it on a selective flush only if its ROB tag survives.
++    logic ex_forward;
++    logic [31:0] ex_forward_word;
++    always_ff @(posedge clock) begin
++        if (reset || (flush && (EARLY_RECOVERY == 0 || recovery_kill[issue_rob])))
++            ex_forward <= 1'b0;
++        else if (!flush) ex_forward <= forward_accept;
++        if (!flush) ex_forward_word <= forward_data;
++    end
+     // Register operands and execution metadata to separate scheduling/PRF reads
+     // from address calculation, ALU, completion arbitration and PRF writes.
+     always_ff @(posedge clock) begin
+@@ -141,7 +151,8 @@
+         issue_branch_dest = (issue_op == OP_JALR)
+                           ? issue_address & 32'hffff_fffe : issue_pc_relative;
+         issue_redirect = issue_target != issue_predicted;
+-        issue_value = (issue_op == OP_JAL || issue_op == OP_JALR)
++        issue_value = ex_forward ? ex_forward_word
++                    : (issue_op == OP_JAL || issue_op == OP_JALR)
+                     ? issue_pc_next : alu_result;
+         issue_fault = issue_initial_fault;
+         if (issue_fault == FAULT_NONE) begin
+diff --git a/verilog/core/iq_entries.svh b/verilog/core/iq_entries.svh
+--- a/verilog/core/iq_entries.svh
++++ b/verilog/core/iq_entries.svh
+@@ -14,7 +14,7 @@
+                 if (reset || (flush && (EARLY_RECOVERY == 0 || recovery_kill[iq_rob[q]]))) iq_valid[q] <= 1'b0;
+                 else begin
+                     if (select_fire && issue_index == QW'(q) && selected_op != OP_LOAD) iq_valid[q] <= 1'b0;
+-                    if (iq_valid[q] && load_enqueue && load_rob == iq_rob[q]) iq_valid[q] <= 0;
++                    if (iq_valid[q] && load_accept && load_rob == iq_rob[q]) iq_valid[q] <= 0;
+                     if (iq_valid[q] && issue_valid && issue_op == OP_LOAD && issue_fault != FAULT_NONE
+                         && issue_rob == iq_rob[q]) iq_valid[q] <= 0;
+                     if (second_select && second_grant[q]) iq_valid[q] <= 1'b0;
+diff --git a/verilog/core/memory_interface.svh b/verilog/core/memory_interface.svh
+--- a/verilog/core/memory_interface.svh
++++ b/verilog/core/memory_interface.svh
+@@ -16,7 +16,7 @@
+         // RAM-or-no-older-Store condition in execute_resources_ready. Derive
+         // it directly instead of traversing that shared, wide payload select.
+         load_request_bypass = LOAD_REQUEST_BYPASS != 0 && mq_unsent == 0
+-                            && load_available && mem_space && !reset && !halted && !flush
++                            && load_available && !forward_accept && mem_space && !reset && !halted && !flush
+                             && load_address[31:28] == 0;
+         d_req_valid = load_request_bypass || (!reset && mq_unsent != 0
+             && (mq_addr[mq_send][31:28] == 0 || (mq_count == mq_unsent && !halted)));
+diff --git a/verilog/core/memory_queue.svh b/verilog/core/memory_queue.svh
+--- a/verilog/core/memory_queue.svh
++++ b/verilog/core/memory_queue.svh
+@@ -80,8 +80,8 @@
+                 // mem_enqueue sets valid; occupied descriptors never change.
+                 // Raw Load selection keeps recovery off the wide data mux.
+                 if (mem_space && mq_tail == MW'(m)) begin
+-                    mq_write[m] <= !load_available;
+-                    mq_committed[m] <= !load_available && store_bufferable;
++                    mq_write[m] <= !load_available || forward_accept;
++                    mq_committed[m] <= (!load_available || forward_accept) && store_bufferable;
+                     mq_load_addr[m] <= {load_address[31:2], 2'b0};
+                     mq_store_addr[m] <= selected_store_addr;
+                     mq_data[m] <= selected_store_data;
+diff --git a/verilog/core/operand_prepare.svh b/verilog/core/operand_prepare.svh
+--- a/verilog/core/operand_prepare.svh
++++ b/verilog/core/operand_prepare.svh
+@@ -127,7 +127,13 @@
+     assign load_dst = load_payload_early ? primary_dst : issue_dst;
+     assign load_funct3 = load_payload_early ? primary_funct3 : issue_funct3;
+     assign load_stores = load_payload_early ? primary_stores : issue_stores;
+-    assign load_enqueue = load_available && !reset && !halted && !flush;
++    // A select-stage RAM Load normally leaves the next A execution slot idle.
++    // Use its registered metadata and existing ALU completion bus for a fully
++    // forwarded Load. Late EX Loads and the single-WB profile keep the MQ path.
++    wire load_accept = load_available && !reset && !halted && !flush;
++    wire forward_accept = FORWARD_LOAD != 0 && PARALLEL_COMPLETION != 0
++                       && early_load && primary_funct3 == 3'b010 && (&forward_mask);
++    assign load_enqueue = load_accept && !forward_accept;
+     assign mem_enqueue = load_enqueue || store_start;
+     assign mem_enqueue_count = {1'b0, load_enqueue} + {1'b0, store_start};
+     assign mq_store_tail = load_enqueue ? next_mem(mq_tail) : mq_tail;
+diff --git a/verilog/core/store_forward.svh b/verilog/core/store_forward.svh
+--- a/verilog/core/store_forward.svh
++++ b/verilog/core/store_forward.svh
+@@ -19,7 +19,7 @@
+         end
+     end
+ `ifndef SYNTHESIS
+-    always @(posedge clock) if (!reset && load_enqueue) begin
++    always @(posedge clock) if (!reset && load_accept) begin
+         for (integer r = 0; r < ROB_DEPTH; r = r + 1) begin
+             assert (primary_store_word_match[r] == (primary_stores[r]
+                 && rob_addr[r][27:2] == selected_address[27:2]));
+diff --git a/verilog/core/trace_assertions.svh b/verilog/core/trace_assertions.svh
+--- a/verilog/core/trace_assertions.svh
++++ b/verilog/core/trace_assertions.svh
+@@ -136,6 +136,10 @@
+                          trace_id[issue_rob], trace_cycle, issue_pc, trace_id[wb_rob], trace_id[issue_rob],
+                          mem_response && !mem_write && !mem_killed);
+             end
++            if (TRACE != 0 && forward_accept)
++                $display("CPU_TRACE LOAD_QUEUE id=%0d cycle=%0d pc=%08x mask=%01x depth=%0d addr=%08x data=%08x fast=1 local=1",
++                         trace_id[load_rob], trace_cycle, rob_pc[load_rob], forward_mask, mq_count,
++                         {load_address[31:2], 2'b0}, forward_data);
+             if (mem_enqueue) begin
+                 trace_mq_id[mq_tail] <= trace_id[load_enqueue ? load_rob : selected_store_rob];
+                 trace_mq_pc[mq_tail] <= rob_pc[load_enqueue ? load_rob : selected_store_rob];
+@@ -259,7 +263,7 @@
+                     assert (!load_payload_early && !early_load);
+                     assert (load_rob == issue_rob && load_address == issue_address);
+                 end
+-                if (load_enqueue) begin
++                if (load_accept) begin
+                     // Early Loads are RAM-only. An uncached EX Load waits
+                     // for every older Store to retire, so it cannot forward.
+                     // Store RAM classification is stable before the AGU; the
+@@ -295,7 +299,18 @@
+                     assert (!d_req_write && load_address[31:28] == 0);
+                     assert (load_request_payload && d_req_addr == {load_address[31:2],2'b0});
+                 end
+-                if (mem_enqueue) assert (load_available == load_enqueue);
++                if (mem_enqueue) assert (load_available == load_accept);
++                if (forward_accept) begin
++                    assert (early_load && load_accept && !load_enqueue && !load_request_bypass);
++                    assert (load_address[31:28] == 0 && !selected_misaligned && !selected_load_hazard);
++                    assert (load_funct3 == 3'b010 && forward_mask == 4'hf);
++                    assert (selected_rob == load_rob && selected_dst == load_dst);
++                end
++                if (ex_forward) begin
++                    assert (!ex_valid && issue_op == OP_LOAD && issue_fault == FAULT_NONE);
++                    assert (rob_valid[issue_rob] && !rob_done[issue_rob] && rob_is_load[issue_rob]);
++                    assert (ex_wb_valid == !flush);
++                end
+                 if (mem_space) assert (!mq_valid[mq_tail]);
+                 assert (mq_count <= MCW'(MEM_QUEUE_DEPTH) && mq_unsent <= mq_count);
+                 assert (mq_head_onehot == ({{(MEM_QUEUE_DEPTH-1){1'b0}}, 1'b1} << mq_head));
+diff --git a/verilog/cpu_core.sv b/verilog/cpu_core.sv
+--- a/verilog/cpu_core.sv
++++ b/verilog/cpu_core.sv
+@@ -34,7 +34,8 @@
+     parameter integer LOAD_REQUEST_BYPASS = 0,
+     parameter integer PARALLEL_STORE_ENQUEUE = 1,
+     parameter integer PREDICT_ENABLE = 1,
+-    parameter integer TRACE = 0
++    parameter integer TRACE = 0,
++    parameter integer FORWARD_LOAD = 1
+ ) (
+     input logic clock, reset,
+     output logic i_req_valid,
+diff --git a/verilog/student_top.sv b/verilog/student_top.sv
+--- a/verilog/student_top.sv
++++ b/verilog/student_top.sv
+@@ -39,7 +39,8 @@
+     parameter integer LOAD_REQUEST_BYPASS = 1,
+     parameter integer PARALLEL_STORE_ENQUEUE = 1,
+     parameter integer PREDICT_ENABLE = 1,
+-    parameter integer TRACE = 0
++    parameter integer TRACE = 0,
++    parameter integer FORWARD_LOAD = 1
+ ) (
+     input  logic clock,
+     input  logic reset,
+@@ -79,7 +80,8 @@
+         .REDIRECT_OVERLAP(REDIRECT_OVERLAP), .RESPONSE_BYPASS(RESPONSE_BYPASS), .REDIRECT_REQUEST(REDIRECT_REQUEST), .EARLY_RECOVERY(EARLY_RECOVERY),
+         .BRANCH_CHECKPOINTS(BRANCH_CHECKPOINTS), .PARALLEL_COMPLETION(PARALLEL_COMPLETION),
+         .SELECT_LOAD(SELECT_LOAD), .EXECUTE_REDIRECT(EXECUTE_REDIRECT), .EARLY_FETCH(EARLY_FETCH), .TRAIN_EXECUTE(TRAIN_EXECUTE), .LOAD_REQUEST_BYPASS(LOAD_REQUEST_BYPASS),
+-        .PARALLEL_STORE_ENQUEUE(PARALLEL_STORE_ENQUEUE), .RAS_DEPTH(RAS_DEPTH), .PREDICT_ENABLE(PREDICT_ENABLE)
++        .PARALLEL_STORE_ENQUEUE(PARALLEL_STORE_ENQUEUE), .RAS_DEPTH(RAS_DEPTH), .PREDICT_ENABLE(PREDICT_ENABLE),
++        .FORWARD_LOAD(FORWARD_LOAD)
+     ) core (
+         .clock(clock), .reset(reset),
+         .i_req_valid(i_req_valid), .i_req_ready(i_req_ready), .i_req_addr(i_req_addr),

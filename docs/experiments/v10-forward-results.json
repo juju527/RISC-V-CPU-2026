@@ -1,0 +1,850 @@
+{
+  "course": {
+    "min_ipc": 1.0985,
+    "min_mhz": 500,
+    "max_um2": 36000,
+    "latency": 10,
+    "programs": 19
+  },
+  "tools": {
+    "yosys": "Yosys 0.63 (git sha1 70a11c6bf, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3)",
+    "opensta": "3.1.0",
+    "verilator": "5.052 (macOS)",
+    "mode": "opt"
+  },
+  "constraints": {
+    "driving_cell": "BUFx2_ASAP7_75t_R",
+    "output_load_ff": 1.0,
+    "sta_clock_ns": 2,
+    "sta_load_ff": 5
+  },
+  "base_files_sha256": {
+    "bus/axi_lite_bridge.sv": "1cf95a4a5a8836bb8ffcdc5b67e9496fa2b3b8f8c2a566815f73175f8f0f626f",
+    "common/address_adder.sv": "91ac9935fc5fc28f1116638af409b5413e82052ee5816eac3a23bae2086a2d36",
+    "common/store_byte_align.sv": "e2baa4c9e3f780c1fc26617f2f776625d089d2789c65800371d25a41bd3c8574",
+    "common/youngest_match.sv": "4e55a6d7823a32f467d0d0184efcce1f8f5d61f39364ffecd58e6b72fdeff7eb",
+    "common/zero_one_tree.sv": "641b185f064eb02b87fdc29aa83e553767810bd9dc94320f2af3041d92fb0a65",
+    "core/branch_recovery.svh": "80f266804eadf5a5018afd28fe9190936b10c6b27334f28b7e578f8a856817b7",
+    "core/completion.svh": "d489c54b5adf1ec01001ab880557ede230f77c6e313d9b7baff689d46e737bb0",
+    "core/dispatch_commit.svh": "234cd3f06935c381cb643e4ce71866bd77a84aa746e5e4a768dbd6adbe76560a",
+    "core/execute.svh": "5f253c583ee0e58e936182836965e797d86cd182638149d8a4b8beaafa10d1a5",
+    "core/frontend.svh": "4ee1cd20a72c45ac93b009eaaadd770652286cdb451e0807696f8dccdf7a4bf9",
+    "core/iq_entries.svh": "b24fb8392d3307ed2e8fb5ba436dba64a7d105e1d294d969ace658b460576ceb",
+    "core/issue_select.svh": "23eeb3612b44685a66d67ed8cd1c612288f78e708c49759dc3d7577374c6e43a",
+    "core/memory_interface.svh": "a4c60e96d242b09d38ae15494f1eb58c93c2d7368ab321e034f7fa5ec9f94e28",
+    "core/memory_queue.svh": "963a156717cba2a439594cc5707bac96c0929345077777eb4eb9b926bb760738",
+    "core/operand_prepare.svh": "24f6abb62f050e18d74cbf177c86971d76512e091804317e30b75236114a49e3",
+    "core/rename_registers.svh": "c1b981e1bd28cdcac1a1f357732163a0401c70912aca005994ba374c884aec26",
+    "core/retire_control.svh": "0cb860b8b1b789db4032e51198c80e7fa85950b1ae70d28a3e90dc540bb96410",
+    "core/rob_entries.svh": "42d282c7dbc547ff3422230e3633d34ae148d6485aef6e7c3e71828acf2b524e",
+    "core/state_and_decode.svh": "fa8668cc6c417109bc8b888c1c9f69a9238d325eed1d4fcfe91e0996b980c486",
+    "core/store_forward.svh": "b8ba87b533679826189dfbfddfcb0376959d41de3bfb84a5b43eb239f58f9b1f",
+    "core/trace_assertions.svh": "7734215d476f5a56ec52e45635d32570cacf4fb06ac1978e3db3a02cf03850c6",
+    "cpu_core.sv": "9505346e844319e3223eb2c417f0eea9de8052817d2dcd6f7ac0b55fb7e8e53c",
+    "execute/alu.sv": "3b918b01ed2fbb296235494e99e61a6fefafe657b8401ee4fed702e3bd0cb71a",
+    "execute/decoder.sv": "fe9f8c792edc458fbfaa3b37b5133547ebdc9236ea8a9ebce6ce00f68b7db87c",
+    "execute/muldiv_unit.sv": "5a53de1f3f5c412be14b0aa1ead263dfbb2657d457cd2f49581f20d0db00ec7c",
+    "filelist.f": "db5e0634aae5bcb19bc491397a34b179bbacad49f925cb7612890c514417e3ef",
+    "frontend/fetch_frontend.sv": "e3c10ba2c8d523a4767cc0aa9120abfe6e9b857bd1af2bde0e147898e00ce35f",
+    "memory/blocking_cache.sv": "05e7c0e5debda1826b552373d0f61fd0dc68715aac2600529178192acdafd64e",
+    "memory/dcache_writeback.sv": "823e4b5b8abdc3b7d4f5f066dd300e8541813defff137328caf60c68bda0f291",
+    "memory/icache_pipeline.sv": "ccbccbb8dc34ad9b9799b10142f9bf1c921b5cb85fd8ddce1f2dbaf0d07add52",
+    "memory/memory_system.sv": "0b5697c2e19325645bc8c2229d375de00eb2d9fc2c9c115b5f32d62980e6f669",
+    "student_top.sv": "c5a325784c4fa7665abc3f14673d084b7b9730cc47e3834561d6e409ee777702"
+  },
+  "experiment_files_sha256": {
+    "all-to-queued.patch": "4886c9e3ee3bce6152e5c0385fc3caf865adcf53f54c39a138b27854dc2918c0",
+    "all.patch": "d0675d6a7590e1c68db4a56b7736b8892a34db9739dc6b5d056048ab587040e5",
+    "cases.py": "cc474d99c835c381a09aa69c08aba16d6e71050b81bebd779bb786213a6af8d7",
+    "extend-collision.patch": "b7fbe02967319207556506fca56b9ed4cc532f8cb98123d2c7421557998a104e",
+    "queued-to-backlog.patch": "867f69f4e812cbb90573bf5695e101b1771e029bfd636c1686f3d7c392d00a16"
+  },
+  "variants": {
+    "base": {
+      "synthesis": {
+        "area_um2": 34170.19072400413,
+        "fmax_mhz": 506.4292779426311,
+        "setup_slack_ns": 0.02614,
+        "min_period_ns": 1.974609375,
+        "report_sha256": "d7c33a41ccbb799a314dcd0f6c6ff477a8fd7525cf545f7f3570662e5acb6746",
+        "inputs_verified": 32,
+        "critical_path": {
+          "start": {
+            "pin": "memory.instruction_cache.tag_array.lane_0/rd_out[15]",
+            "src": "memory.instruction_cache.tag_array.lane_0/rd_out[15]"
+          },
+          "end": {
+            "pin": "_407885_/D",
+            "src": "cpu_core.sv:1343.13-1402.16"
+          },
+          "slack_ns": 0.02614
+        }
+      },
+      "correctness": {
+        "correctness_add_to_100": 398,
+        "correctness_array_test1": 612,
+        "correctness_array_test2": 631,
+        "correctness_basicopt1": 234140,
+        "correctness_bulgarian": 177753,
+        "correctness_expr": 664,
+        "correctness_gcd": 583,
+        "correctness_hanoi": 4082,
+        "correctness_lvalue2": 529,
+        "correctness_magic": 314158,
+        "correctness_manyarguments": 535,
+        "correctness_multiarray": 1682,
+        "correctness_naive": 524,
+        "correctness_pi": 11839760,
+        "correctness_qsort": 753273,
+        "correctness_queens": 219877,
+        "correctness_statement_test": 1075,
+        "correctness_superloop": 398744,
+        "correctness_tak": 847076
+      },
+      "official_passed": true,
+      "perf": {
+        "perf_median": [
+          6961,
+          8624
+        ],
+        "perf_multiply": [
+          21722,
+          16694
+        ],
+        "perf_qsort": [
+          139900,
+          132395
+        ],
+        "perf_rsort": [
+          195719,
+          121282
+        ],
+        "perf_towers": [
+          5278,
+          5317
+        ],
+        "perf_vvadd": [
+          4524,
+          4535
+        ]
+      },
+      "ipc": 1.100201368597644,
+      "cycles": 288847,
+      "events": {
+        "perf_median": {
+          "accepted": 2085,
+          "retired": 1996
+        },
+        "perf_multiply": {
+          "accepted": 407,
+          "retired": 407
+        },
+        "perf_qsort": {
+          "accepted": 38611,
+          "retired": 31033,
+          "full": 301,
+          "retired_full": 196,
+          "extra_wait": 321,
+          "single_cycle": 29
+        },
+        "perf_rsort": {
+          "accepted": 37906,
+          "retired": 37902,
+          "full": 93,
+          "retired_full": 93,
+          "extra_wait": 67,
+          "single_cycle": 42
+        },
+        "perf_towers": {
+          "accepted": 1553,
+          "retired": 1547,
+          "full": 65,
+          "retired_full": 65,
+          "extra_wait": 215,
+          "single_cycle": 30
+        },
+        "perf_vvadd": {
+          "accepted": 1200,
+          "retired": 1200
+        }
+      },
+      "local": 0,
+      "retired_local": 0,
+      "dcache_reads": 81762,
+      "tests": {
+        "directed": {
+          "passes": 189,
+          "total": 189,
+          "commits": 107499
+        },
+        "extra": {
+          "passes": 24,
+          "total": 24,
+          "commits": 4392
+        },
+        "perf": {
+          "passes": 6,
+          "total": 6,
+          "commits": 374104
+        },
+        "mixed": {
+          "passed": 36,
+          "total": 36,
+          "commits": 30681
+        },
+        "both": {
+          "passed": 3,
+          "total": 3,
+          "commits": 7407
+        },
+        "faults": {
+          "passed": 27,
+          "total": 27
+        }
+      },
+      "ipc_latency1": 1.1261884536181916,
+      "ipc_latency31": 0.9374438362163686,
+      "ipc_gain_pct": 0.0,
+      "breakeven_mhz": 506.4292779426311,
+      "at_fmax_gain_pct": 0.0,
+      "meets_104": true,
+      "score_estimate": 104
+    },
+    "backlog": {
+      "synthesis": {
+        "area_um2": 33981.05896400365,
+        "fmax_mhz": 484.8484848484849,
+        "setup_slack_ns": -0.062402,
+        "min_period_ns": 2.0625,
+        "report_sha256": "edd2884fd94acb9a3fce7f48f5dd8ed34c802a9467e10e97c45794821cb30d2b",
+        "inputs_verified": 32,
+        "critical_path": {
+          "start": {
+            "pin": "_393864_/QN",
+            "src": "memory/dcache_writeback.sv:355.5-534.8"
+          },
+          "end": {
+            "pin": "_396692_/D",
+            "src": "cpu_core.sv:1517.5-1535.8"
+          },
+          "slack_ns": -0.0624
+        }
+      },
+      "correctness": {
+        "correctness_add_to_100": 398,
+        "correctness_array_test1": 612,
+        "correctness_array_test2": 631,
+        "correctness_basicopt1": 234140,
+        "correctness_bulgarian": 177752,
+        "correctness_expr": 664,
+        "correctness_gcd": 583,
+        "correctness_hanoi": 4070,
+        "correctness_lvalue2": 529,
+        "correctness_magic": 314158,
+        "correctness_manyarguments": 535,
+        "correctness_multiarray": 1682,
+        "correctness_naive": 524,
+        "correctness_pi": 11839760,
+        "correctness_qsort": 753273,
+        "correctness_queens": 219877,
+        "correctness_statement_test": 1075,
+        "correctness_superloop": 398744,
+        "correctness_tak": 838933
+      },
+      "official_passed": true,
+      "perf": {
+        "perf_median": [
+          6961,
+          8624
+        ],
+        "perf_multiply": [
+          21722,
+          16694
+        ],
+        "perf_qsort": [
+          139900,
+          132395
+        ],
+        "perf_rsort": [
+          195719,
+          121282
+        ],
+        "perf_towers": [
+          5278,
+          5253
+        ],
+        "perf_vvadd": [
+          4524,
+          4535
+        ]
+      },
+      "ipc": 1.1024241643875101,
+      "cycles": 288783,
+      "events": {
+        "perf_median": {
+          "accepted": 2085,
+          "retired": 1996
+        },
+        "perf_multiply": {
+          "accepted": 407,
+          "retired": 407
+        },
+        "perf_qsort": {
+          "accepted": 38611,
+          "retired": 31033,
+          "full": 301,
+          "retired_full": 196,
+          "extra_wait": 321,
+          "single_cycle": 29
+        },
+        "perf_rsort": {
+          "accepted": 37906,
+          "retired": 37902,
+          "full": 93,
+          "retired_full": 93,
+          "extra_wait": 67,
+          "single_cycle": 42
+        },
+        "perf_towers": {
+          "accepted": 1553,
+          "retired": 1547,
+          "full": 65,
+          "retired_full": 65,
+          "extra_wait": 2,
+          "single_cycle": 64,
+          "local": 34,
+          "retired_local": 34
+        },
+        "perf_vvadd": {
+          "accepted": 1200,
+          "retired": 1200
+        }
+      },
+      "local": 34,
+      "retired_local": 34,
+      "dcache_reads": 81728,
+      "tests": {
+        "directed": {
+          "passes": 189,
+          "total": 189,
+          "commits": 107499
+        },
+        "extra": {
+          "passes": 24,
+          "total": 24,
+          "commits": 4392
+        },
+        "perf": {
+          "passes": 6,
+          "total": 6,
+          "commits": 374104
+        },
+        "mixed": {
+          "passed": 36,
+          "total": 36,
+          "commits": 30681
+        },
+        "both": {
+          "passed": 3,
+          "total": 3,
+          "commits": 7407
+        },
+        "faults": {
+          "passed": 27,
+          "total": 27
+        },
+        "writeback_faults": {
+          "passed": 12,
+          "total": 12
+        },
+        "disabled_traces_identical": 195,
+        "small": {
+          "passed": 189,
+          "total": 189
+        },
+        "scalar": {
+          "passed": 189,
+          "total": 189
+        },
+        "legacy": {
+          "passed": 189,
+          "total": 189
+        },
+        "no-early": {
+          "passed": 189,
+          "total": 189
+        },
+        "single-completion": {
+          "passed": 189,
+          "total": 189
+        }
+      },
+      "ipc_latency1": 1.1285275516572115,
+      "ipc_latency31": 0.9390500074101408,
+      "ipc_gain_pct": 0.20203535946328177,
+      "breakeven_mhz": 505.4081747200786,
+      "at_fmax_gain_pct": -4.067937738241123,
+      "meets_104": false,
+      "changed_files_sha256": {
+        "core/completion.svh": "5c4663f09c7da924cafe1b8c5b9438b611a2620cbae1ef382d3a38d13b35bc65",
+        "core/dispatch_commit.svh": "1452db04b0c3aba057d76ace39d0f5399863674580cfe27da0514dbab21935fb",
+        "core/execute.svh": "f7aee5fa1ee477bb96c701a1e23536242411c37f85ff1e2cf6a7fd2f88cdcb79",
+        "core/iq_entries.svh": "258608b211911b964166aea03f5e5919f0e3536322a413d621002e4abc1db621",
+        "core/memory_queue.svh": "7845fb7960c51b713ad37b907b4005a383d1cb7c135be3b434c90b24e8a4117e",
+        "core/operand_prepare.svh": "2c50a69941708f33ee985696c0b004cd2143629dc0c6f57a0bd8d3bfc507d2d2",
+        "core/store_forward.svh": "5604e74bac97fd84148752893b62237187ddcf9f333c2b8129361076de7babc4",
+        "core/trace_assertions.svh": "727445fc8826e0f9a0e1c90dd59cf443892a4c90e65ff4ad6c2036291dbc08ef",
+        "cpu_core.sv": "0409000c742b2e05a9538483c8ab9ece898e8ba7f9e6e6513d2ba8296b0483b0",
+        "student_top.sv": "25bc1370962d940ad64def452596bd91d366080a3a1db77af893cf63a49d3f00"
+      },
+      "score_estimate": 102
+    },
+    "queued": {
+      "synthesis": {
+        "area_um2": 34151.076344002606,
+        "fmax_mhz": 486.2298195631529,
+        "setup_slack_ns": -0.056541,
+        "min_period_ns": 2.056640625,
+        "report_sha256": "012b14ccea74b08b110cef524c67d4aaf9e3f87732bcdf3b9736357834bf9fe5",
+        "inputs_verified": 32,
+        "critical_path": {
+          "start": {
+            "pin": "_398505_/QN",
+            "src": "cpu_core.sv:911.5-929.8"
+          },
+          "end": {
+            "pin": "_398740_/D",
+            "src": "cpu_core.sv:1517.5-1535.8"
+          },
+          "slack_ns": -0.05654
+        }
+      },
+      "correctness": {
+        "correctness_add_to_100": 398,
+        "correctness_array_test1": 612,
+        "correctness_array_test2": 631,
+        "correctness_basicopt1": 234140,
+        "correctness_bulgarian": 177921,
+        "correctness_expr": 664,
+        "correctness_gcd": 583,
+        "correctness_hanoi": 4061,
+        "correctness_lvalue2": 529,
+        "correctness_magic": 314158,
+        "correctness_manyarguments": 535,
+        "correctness_multiarray": 1682,
+        "correctness_naive": 524,
+        "correctness_pi": 11839760,
+        "correctness_qsort": 753273,
+        "correctness_queens": 219877,
+        "correctness_statement_test": 1075,
+        "correctness_superloop": 398744,
+        "correctness_tak": 828500
+      },
+      "official_passed": true,
+      "perf": {
+        "perf_median": [
+          6961,
+          8624
+        ],
+        "perf_multiply": [
+          21722,
+          16694
+        ],
+        "perf_qsort": [
+          139900,
+          132222
+        ],
+        "perf_rsort": [
+          195719,
+          121282
+        ],
+        "perf_towers": [
+          5278,
+          5251
+        ],
+        "perf_vvadd": [
+          4524,
+          4535
+        ]
+      },
+      "ipc": 1.1027344224180535,
+      "cycles": 288608,
+      "events": {
+        "perf_median": {
+          "accepted": 2085,
+          "retired": 1996
+        },
+        "perf_multiply": {
+          "accepted": 407,
+          "retired": 407
+        },
+        "perf_qsort": {
+          "accepted": 38470,
+          "retired": 31033,
+          "full": 309,
+          "local": 202,
+          "retired_local": 144,
+          "retired_full": 220,
+          "extra_wait": 30,
+          "single_cycle": 192
+        },
+        "perf_rsort": {
+          "accepted": 37906,
+          "retired": 37902,
+          "full": 93,
+          "retired_full": 93,
+          "extra_wait": 40,
+          "single_cycle": 60,
+          "local": 18,
+          "retired_local": 18
+        },
+        "perf_towers": {
+          "accepted": 1553,
+          "retired": 1547,
+          "full": 65,
+          "local": 35,
+          "retired_local": 35,
+          "retired_full": 65,
+          "extra_wait": 0,
+          "single_cycle": 65
+        },
+        "perf_vvadd": {
+          "accepted": 1200,
+          "retired": 1200
+        }
+      },
+      "local": 255,
+      "retired_local": 197,
+      "dcache_reads": 81366,
+      "tests": {
+        "directed": {
+          "passes": 186,
+          "total": 189,
+          "commits": 107499
+        },
+        "extra": {
+          "passes": 24,
+          "total": 24,
+          "commits": 4392
+        },
+        "perf": {
+          "passes": 6,
+          "total": 6,
+          "commits": 374104
+        },
+        "unmet_coverage": [
+          {
+            "case": "selective_response_collision",
+            "latency": 1,
+            "errors": [
+              "no older source 1 response held exactly on selective recovery",
+              "no older source 2 response held exactly on selective recovery"
+            ]
+          },
+          {
+            "case": "selective_response_collision",
+            "latency": 10,
+            "errors": [
+              "no older source 1 response held exactly on selective recovery",
+              "no older source 2 response held exactly on selective recovery"
+            ]
+          },
+          {
+            "case": "selective_response_collision",
+            "latency": 31,
+            "errors": [
+              "no older source 1 response held exactly on selective recovery",
+              "no older source 2 response held exactly on selective recovery"
+            ]
+          }
+        ],
+        "extended_directed": {
+          "passed": 189,
+          "total": 189
+        },
+        "mixed": {
+          "passed": 36,
+          "total": 36,
+          "commits": 30681
+        },
+        "both": {
+          "passed": 3,
+          "total": 3,
+          "commits": 7407
+        },
+        "faults": {
+          "passed": 27,
+          "total": 27
+        },
+        "writeback_faults": {
+          "passed": 12,
+          "total": 12
+        },
+        "disabled_traces_identical": 195,
+        "small": {
+          "passed": 189,
+          "total": 189
+        },
+        "scalar": {
+          "passed": 189,
+          "total": 189
+        },
+        "legacy": {
+          "passed": 189,
+          "total": 189
+        },
+        "no-early": {
+          "passed": 189,
+          "total": 189
+        },
+        "single-completion": {
+          "passed": 189,
+          "total": 189
+        }
+      },
+      "ipc_latency1": 1.128848926633927,
+      "ipc_latency31": 0.9392939146072999,
+      "ipc_gain_pct": 0.2302354725879141,
+      "breakeven_mhz": 505.26597643396235,
+      "at_fmax_gain_pct": -3.7675516972588974,
+      "meets_104": false,
+      "changed_files_sha256": {
+        "core/completion.svh": "5c4663f09c7da924cafe1b8c5b9438b611a2620cbae1ef382d3a38d13b35bc65",
+        "core/dispatch_commit.svh": "1452db04b0c3aba057d76ace39d0f5399863674580cfe27da0514dbab21935fb",
+        "core/execute.svh": "f7aee5fa1ee477bb96c701a1e23536242411c37f85ff1e2cf6a7fd2f88cdcb79",
+        "core/iq_entries.svh": "258608b211911b964166aea03f5e5919f0e3536322a413d621002e4abc1db621",
+        "core/memory_queue.svh": "7845fb7960c51b713ad37b907b4005a383d1cb7c135be3b434c90b24e8a4117e",
+        "core/operand_prepare.svh": "e2e57dcc907897f86ec065b6b580ad6bb54da915d001f51eae15fe622e96b578",
+        "core/store_forward.svh": "5604e74bac97fd84148752893b62237187ddcf9f333c2b8129361076de7babc4",
+        "core/trace_assertions.svh": "727445fc8826e0f9a0e1c90dd59cf443892a4c90e65ff4ad6c2036291dbc08ef",
+        "cpu_core.sv": "0409000c742b2e05a9538483c8ab9ece898e8ba7f9e6e6513d2ba8296b0483b0",
+        "student_top.sv": "25bc1370962d940ad64def452596bd91d366080a3a1db77af893cf63a49d3f00"
+      },
+      "score_estimate": 102
+    },
+    "all": {
+      "synthesis": {
+        "area_um2": 34277.22250400191,
+        "fmax_mhz": 502.9469548133595,
+        "setup_slack_ns": 0.012548,
+        "min_period_ns": 1.98828125,
+        "report_sha256": "f9c87a66ea87130f8486e8c8e902aff45cf262d31100bb60213c9d10768c68e2",
+        "inputs_verified": 32,
+        "critical_path": {
+          "start": {
+            "pin": "_398986_/QN",
+            "src": "memory/dcache_writeback.sv:355.5-534.8"
+          },
+          "end": {
+            "pin": "_401814_/D",
+            "src": "cpu_core.sv:1517.5-1535.8"
+          },
+          "slack_ns": 0.01255
+        }
+      },
+      "correctness": {
+        "correctness_add_to_100": 398,
+        "correctness_array_test1": 612,
+        "correctness_array_test2": 631,
+        "correctness_basicopt1": 234140,
+        "correctness_bulgarian": 177908,
+        "correctness_expr": 664,
+        "correctness_gcd": 583,
+        "correctness_hanoi": 4058,
+        "correctness_lvalue2": 529,
+        "correctness_magic": 314158,
+        "correctness_manyarguments": 535,
+        "correctness_multiarray": 1682,
+        "correctness_naive": 524,
+        "correctness_pi": 11839760,
+        "correctness_qsort": 753273,
+        "correctness_queens": 219877,
+        "correctness_statement_test": 1075,
+        "correctness_superloop": 398744,
+        "correctness_tak": 828022
+      },
+      "official_passed": true,
+      "perf": {
+        "perf_median": [
+          6961,
+          8624
+        ],
+        "perf_multiply": [
+          21722,
+          16694
+        ],
+        "perf_qsort": [
+          139900,
+          132218
+        ],
+        "perf_rsort": [
+          195719,
+          121282
+        ],
+        "perf_towers": [
+          5278,
+          5251
+        ],
+        "perf_vvadd": [
+          4524,
+          4535
+        ]
+      },
+      "ipc": 1.1027399825310094,
+      "cycles": 288604,
+      "events": {
+        "perf_median": {
+          "accepted": 2085,
+          "retired": 1996
+        },
+        "perf_multiply": {
+          "accepted": 407,
+          "retired": 407
+        },
+        "perf_qsort": {
+          "accepted": 38470,
+          "retired": 31033,
+          "full": 309,
+          "local": 264,
+          "retired_local": 200,
+          "retired_full": 220,
+          "extra_wait": 22,
+          "single_cycle": 200
+        },
+        "perf_rsort": {
+          "accepted": 37906,
+          "retired": 37902,
+          "full": 93,
+          "local": 55,
+          "retired_local": 55,
+          "retired_full": 93,
+          "extra_wait": 40,
+          "single_cycle": 60
+        },
+        "perf_towers": {
+          "accepted": 1553,
+          "retired": 1547,
+          "full": 65,
+          "local": 65,
+          "retired_local": 65,
+          "retired_full": 65,
+          "extra_wait": 0,
+          "single_cycle": 65
+        },
+        "perf_vvadd": {
+          "accepted": 1200,
+          "retired": 1200
+        }
+      },
+      "local": 384,
+      "retired_local": 320,
+      "dcache_reads": 81237,
+      "tests": {
+        "directed": {
+          "passes": 186,
+          "total": 189,
+          "commits": 107499
+        },
+        "extra": {
+          "passes": 24,
+          "total": 24,
+          "commits": 4392
+        },
+        "perf": {
+          "passes": 6,
+          "total": 6,
+          "commits": 374104
+        },
+        "unmet_coverage": [
+          {
+            "case": "selective_response_collision",
+            "latency": 1,
+            "errors": [
+              "no older source 1 response held exactly on selective recovery",
+              "no older source 2 response held exactly on selective recovery"
+            ]
+          },
+          {
+            "case": "selective_response_collision",
+            "latency": 10,
+            "errors": [
+              "no older source 1 response held exactly on selective recovery",
+              "no older source 2 response held exactly on selective recovery"
+            ]
+          },
+          {
+            "case": "selective_response_collision",
+            "latency": 31,
+            "errors": [
+              "no older source 1 response held exactly on selective recovery",
+              "no older source 2 response held exactly on selective recovery"
+            ]
+          }
+        ],
+        "extended_directed": {
+          "passed": 189,
+          "total": 189
+        },
+        "mixed": {
+          "passed": 36,
+          "total": 36,
+          "commits": 30681
+        },
+        "both": {
+          "passed": 3,
+          "total": 3,
+          "commits": 7407
+        },
+        "faults": {
+          "passed": 27,
+          "total": 27
+        },
+        "writeback_faults": {
+          "passed": 12,
+          "total": 12
+        },
+        "disabled_traces_identical": 195,
+        "small": {
+          "passed": 189,
+          "total": 189
+        },
+        "scalar": {
+          "passed": 189,
+          "total": 189
+        },
+        "legacy": {
+          "passed": 189,
+          "total": 189
+        },
+        "no-early": {
+          "passed": 189,
+          "total": 189
+        },
+        "single-completion": {
+          "passed": 189,
+          "total": 189
+        }
+      },
+      "ipc_latency1": 1.1288546589556845,
+      "ipc_latency31": 0.9392983896516776,
+      "ipc_gain_pct": 0.23074084488743374,
+      "breakeven_mhz": 505.26342883802295,
+      "at_fmax_gain_pct": -0.4584685715312342,
+      "meets_104": true,
+      "changed_files_sha256": {
+        "core/completion.svh": "5c4663f09c7da924cafe1b8c5b9438b611a2620cbae1ef382d3a38d13b35bc65",
+        "core/dispatch_commit.svh": "1452db04b0c3aba057d76ace39d0f5399863674580cfe27da0514dbab21935fb",
+        "core/execute.svh": "f7aee5fa1ee477bb96c701a1e23536242411c37f85ff1e2cf6a7fd2f88cdcb79",
+        "core/iq_entries.svh": "258608b211911b964166aea03f5e5919f0e3536322a413d621002e4abc1db621",
+        "core/memory_interface.svh": "bc3d3a2b31b5f9c8518cd90c2bff8acb87bd14138e5c5aedad65b13a07d2e399",
+        "core/memory_queue.svh": "7845fb7960c51b713ad37b907b4005a383d1cb7c135be3b434c90b24e8a4117e",
+        "core/operand_prepare.svh": "893ebe9aaf3cf120a195036841e370c81533fff8929ba161b6ebd362c5e60123",
+        "core/store_forward.svh": "5604e74bac97fd84148752893b62237187ddcf9f333c2b8129361076de7babc4",
+        "core/trace_assertions.svh": "727445fc8826e0f9a0e1c90dd59cf443892a4c90e65ff4ad6c2036291dbc08ef",
+        "cpu_core.sv": "0409000c742b2e05a9538483c8ab9ece898e8ba7f9e6e6513d2ba8296b0483b0",
+        "student_top.sv": "25bc1370962d940ad64def452596bd91d366080a3a1db77af893cf63a49d3f00"
+      },
+      "score_estimate": 104
+    }
+  }
+}

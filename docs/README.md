@@ -7,9 +7,13 @@
 | 内容 | 文档 |
 | --- | --- |
 | 当前 CPU 结构、数据流、时序、参数与验证 | [V10 架构](arch.md) |
+| 拆分后的后端源文件职责与阅读顺序 | [后端源码导航](arch.md#core-source-layout) |
+| 片段间共享状态、信号依赖、包含路径与摘要 | [源码依赖说明](../verilog/core/README.md) |
+| 官方回归、定向/随机、局部验证与完整验收 | [验证入口](../verification/README.md) |
 | Mac 仿真、Linux 综合、官方构建与本地加速 | [本地开发环境](local-environment.md) |
 | AXI4-Lite 接口和握手 | [总线接口](axi4-lite.md) |
 | 同步 SRAM 接口与配置 | [SRAM](sram.md) |
+| 课程要求、工具原始用法与提交规范 | [中文](course/framework-ZH.md) / [English](course/framework-EN.md) |
 
 ## 正式版本
 

@@ -20,6 +20,7 @@ Usage: tools/dev COMMAND [ARGUMENTS]
   build-image                Build cpu2026:arm64 using the course Dockerfile
   smoke mac                  Build and run the independent environment check
   smoke linux                Build/run the environment check, then synthesize it
+  verify [runner arguments]  Full CPU qualification in Linux (500 MHz target)
   help                       Show this help
 
 Examples:
@@ -31,6 +32,7 @@ Examples:
   tools/dev linux synth ABC_DRIVING_CELL=INVx1_ASAP7_75t_R ABC_LOAD_FF=5.0
   tools/dev smoke mac
   tools/dev smoke linux
+  tools/dev verify --jobs 3 --out build/qualification/v10
 
 Linux commands require an already running cpu2026 profile; they never start it
 automatically. CPU RTL and smoke-check outputs use separate build directories.
@@ -57,10 +59,14 @@ mac_make() {
     gmake CONFIG=config.macos.mk "$@"
 }
 
-linux_make() {
+linux_run() {
     docker --context "$docker_context" run --rm --platform linux/arm64 \
         --mount "type=bind,source=$repo_root,target=/work" \
-        --workdir /work "$docker_image" make CONFIG=config.linux.mk "$@"
+        --workdir /work "$docker_image" "$@"
+}
+
+linux_make() {
+    linux_run make CONFIG=config.linux.mk "$@"
 }
 
 smoke() {
@@ -110,6 +116,10 @@ case "$command" in
     linux)
         require_daemon
         linux_make "$@"
+        ;;
+    verify)
+        require_daemon
+        linux_run python3 verification/runners/run_v7_linux.py --target v7-500 "$@"
         ;;
     start)
         [ "$#" -eq 0 ] || { usage >&2; exit 2; }

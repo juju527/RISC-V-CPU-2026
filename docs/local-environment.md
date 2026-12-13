@@ -1,6 +1,8 @@
 # 本地开发环境
 
-本项目使用两条开发路径：Mac 原生 Verilator 用于日常仿真，课程 Dockerfile 构建的 Linux ARM64 容器用于仿真、Yosys 综合与 OpenSTA 时序分析。入口为仓库中的 `tools/dev`，不修改官方 Makefile、脚本或 RTL 清单。
+本项目使用两条开发路径：Mac 原生 Verilator 用于日常仿真，课程 Dockerfile 构建的 Linux ARM64 容器用于仿真、Yosys 综合与 OpenSTA 时序分析。入口为仓库中的 `tools/dev`，沿用课程 Makefile 接口。构建脚本增加了源码包含路径隔离和实际依赖摘要，综合算法与时序配置保持不变；规则见[源码依赖说明](../verilog/core/README.md)。
+
+从[项目首页](../README-ZH.md)进入当前架构；测试层次和结果位置统一见[验证入口](../verification/README.md)。完整 Linux 验收可用 `tools/dev verify --jobs 3`，默认使用 500 MHz 门槛；它需要已启动的课程环境和已构建的镜像。
 
 ## 1. 日常仿真
 
