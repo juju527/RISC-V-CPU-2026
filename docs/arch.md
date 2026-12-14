@@ -220,6 +220,7 @@ flowchart TB
 | `LOCAL_HISTORY_BITS` | 1 | 每个 BTB 项的局部历史长度 |
 | `RAS_DEPTH` | 0 | 默认关闭返回地址栈 |
 | `ICACHE_BYTES / ICACHE_WAYS / ICACHE_LINE_BYTES` | 2048 / 1 / 128 | I Cache 共 16 行 |
+| `ICACHE_SHARED_TAG` | 0 | 0 为每行独立 Tag，1 为全部行共享一个区域 Tag，仍逐行填充 |
 | `DCACHE_BYTES / DCACHE_WAYS / DCACHE_LINE_BYTES` | 32768 / 4 / 256 | D Cache 共 32 组、128 行，每路 8 KiB |
 | I/D Cache CPU 信用 | 各 4 | 已接受但未完成 CPU 响应的请求额度 |
 | AXI 读/写信用 | 各 16 | bridge 内固定容量；读信用由 I/D 共享 |
@@ -585,7 +586,9 @@ SRAM 都是同步单端口 1RW：上升沿读入地址后，下一周期使用�
 
 ### 10.2 I Cache 命中与缺失
 
-请求接收时并行查询 tag 和 64 位数据 SRAM，记录 `lookup_address/lookup_valid`。命中时选择对应首字；对齐双字请求同时返回后一个字。命中流水可每拍接收一个请求，前端最多从中得到两条指令。
+默认配置在请求接收时并行查询 tag 和 64 位数据 SRAM，记录 `lookup_address/lookup_valid`。命中时选择对应首字；对齐双字请求同时返回后一个字。命中流水可每拍接收一个请求，前端最多从中得到两条指令。
+
+开启 `ICACHE_SHARED_TAG=1` 后，16 行共用一个 21 位区域 Tag，各行保留独立有效位。请求进入时就比较区域 Tag 并寄存命中结果，与下一拍的数据对齐。成功填入另一个 2 KiB 对齐区域的首行时，其余行全部失效。时序收益与跨区域代价见 [I Cache 共享 Tag 实验](experiments/v10-icache-shared-tag.md)。
 
 `FAST_INSTRUCTION_RESPONSE=1` 时，响应 FIFO 为空即可直接暴露已完成的同步查询结果；若下游背压，在下一沿把相同响应保存入 FIFO。这里的直通没有取消 SRAM 的同步读周期。
 

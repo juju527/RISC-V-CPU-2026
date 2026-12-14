@@ -5,7 +5,8 @@ module icache_pipeline #(
     parameter integer FETCH_WIDTH = 1,
     parameter integer CACHE_BYTES = 2048,
     parameter integer LINE_BYTES = 16,
-    parameter integer FAST_INSTRUCTION_RESPONSE = 0
+    parameter integer FAST_INSTRUCTION_RESPONSE = 0,
+    parameter integer SHARED_TAG = 0
 ) (
     input wire clock, reset,
     input wire req_valid,
@@ -37,6 +38,7 @@ module icache_pipeline #(
             (FETCH_WIDTH == 2 && (CACHE_BYTES < 8 || LINE_BYTES < 8)) || CACHE_BYTES < 4 || CACHE_BYTES > 2097152 || LINE_BYTES < 4 ||
             LINE_BYTES > CACHE_BYTES || (CACHE_BYTES & (CACHE_BYTES - 1)) != 0 ||
             (LINE_BYTES & (LINE_BYTES - 1)) != 0 ||
+            (SHARED_TAG != 0 && SHARED_TAG != 1) ||
             (FAST_INSTRUCTION_RESPONSE != 0 && FAST_INSTRUCTION_RESPONSE != 1)) begin : invalid_parameters
             icache_requires_power_of_two_sizes invalid_configuration();
         end
@@ -57,8 +59,7 @@ module icache_pipeline #(
     wire input_aligned = req_addr[1:0] == 0;
     wire [SET_BITS-1:0] lookup_set = SET_BITS'((lookup_address >> LINE_OFFSET) & (LINES - 1));
     wire lookup_cacheable = lookup_address[31:28] == 0;
-    wire [TAG_BITS-1:0] tag_rdata;
-    wire lookup_hit = valid_bits[lookup_set] && tag_rdata == lookup_address[31:CACHE_OFFSET];
+    wire lookup_hit, replace_region;
     wire lookup_complete = lookup_valid && (lookup_error || (lookup_cacheable && lookup_hit));
     wire lookup_miss = lookup_valid && !lookup_error && !(lookup_cacheable && lookup_hit);
     wire [SET_BITS-1:0] miss_set = SET_BITS'((miss_address >> LINE_OFFSET) & (LINES - 1));
@@ -85,13 +86,31 @@ module icache_pipeline #(
     // consumed or saved at this edge before SRAM outputs/payload are replaced;
     // miss/refill work holds req_ready low and retains exclusive array access.
     wire tag_read = req_ready && input_aligned && input_cacheable;
-    sram_fakeram #(.DEPTH(LINES), .WIDTH(TAG_BITS)) tag_array (
-        .clk(clock), .en(!reset && (tag_read || tag_write)), .we(tag_write),
-        .wmask(1'b1), .addr(tag_write ? miss_set : input_set),
-        .wdata(miss_address[31:CACHE_OFFSET]), .rdata(tag_rdata)
-    );
+    generate if (SHARED_TAG != 0) begin : shared_tag
+        // One aligned CACHE_BYTES region, with independent LINE_BYTES fills.
+        // Sample the hit alongside the synchronous data read. As with the
+        // pre-read data, lookup_valid qualifies this result on the next cycle.
+        reg [TAG_BITS-1:0] region_tag;
+        reg hit_q;
+        always @(posedge clock) begin
+            hit_q <= valid_bits[input_set] && req_addr[31:CACHE_OFFSET] == region_tag;
+            if (reset) region_tag <= '0;
+            else if (tag_write) region_tag <= miss_address[31:CACHE_OFFSET];
+        end
+        assign lookup_hit = hit_q;
+        assign replace_region = tag_write && miss_address[31:CACHE_OFFSET] != region_tag;
+    end else begin : per_line_tags
+        wire [TAG_BITS-1:0] tag_rdata;
+        sram_fakeram #(.DEPTH(LINES), .WIDTH(TAG_BITS)) tag_array (
+            .clk(clock), .en(!reset && (tag_read || tag_write)), .we(tag_write),
+            .wmask(1'b1), .addr(tag_write ? miss_set : input_set),
+            .wdata(miss_address[31:CACHE_OFFSET]), .rdata(tag_rdata)
+        );
+        assign lookup_hit = valid_bits[lookup_set] && tag_rdata == lookup_address[31:CACHE_OFFSET];
+        assign replace_region = 1'b0;
+    end endgenerate
     wire [31:0] ram_rdata, ram_rdata2;
-    // Tag and data SRAMs read together. A lookup miss stops the following
+    // Tag lookup and data read overlap. A lookup miss stops the following
     // request before acceptance; accepted hits still complete every cycle.
     wire ram_read = tag_read;
     wire ram_write = miss_active && miss_cacheable && read_fire && !mem_rd_rsp_error;
@@ -170,7 +189,11 @@ module icache_pipeline #(
                 if (received_words == requested_word + 1'b1) requested_data2 <= mem_rd_rsp_data;
                 if (miss_complete) begin
                     miss_active <= 0;
-                    if (miss_cacheable) begin
+                    // A failed refill has already invalidated its overwritten
+                    // slot. Only a successful region change evicts other lines.
+                    if (replace_region)
+                        valid_bits <= LINES'(1) << miss_set;
+                    else if (miss_cacheable) begin
                         valid_bits[miss_set] <= !final_error;
                     end
                 end

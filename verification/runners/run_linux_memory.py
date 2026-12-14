@@ -86,6 +86,9 @@ def main():
             run(f"wide-memory-{fast_i}-{line}", "writeback_memory_tb",
                 dict(FETCH_WIDTH=2, ICACHE_LINE_BYTES=line, FAST_INSTRUCTION_RESPONSE=fast_i),
                 MEMORY + ["verification/unit/writeback_memory_tb.sv"])
+            run(f"wide-shared-{fast_i}-{line}", "writeback_memory_tb",
+                dict(FETCH_WIDTH=2, ICACHE_LINE_BYTES=line, FAST_INSTRUCTION_RESPONSE=fast_i, ICACHE_SHARED_TAG=1),
+                MEMORY + ["verification/unit/writeback_memory_tb.sv"], banners=("PASS shared I tag:",))
     for line, latency in ((16,64), (16,1), (64,64)):
         run(f"memory-system-{line}-{latency}", "memory_system_tb", dict(CACHE_LINE_BYTES=line),
             MEMORY + ["verification/unit/memory_system_tb.sv"], (f"+READ_LATENCY={latency}",))

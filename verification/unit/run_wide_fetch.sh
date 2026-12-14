@@ -22,9 +22,13 @@ for config in '8 4 1 1' '5 3 1 1' '3 5 1 1' '2 1 1 1' '1 1 1 1' '8 4 0 1' '8 4 1
     run_simulator
 done
 for fast in 0 1; do
-    for line in 8 128; do
+    for config in '8 0' '128 0' '8 1' '128 1'; do
+        set -- $config
+        line=$1
         name=memory-$fast-$line
+        if [ "$2" = 1 ]; then name="$name-shared"; fi
         iverilog -g2012 -s writeback_memory_tb -Pwriteback_memory_tb.FETCH_WIDTH=2 \
+            -Pwriteback_memory_tb.ICACHE_SHARED_TAG="$2" \
             -Pwriteback_memory_tb.ICACHE_LINE_BYTES="$line" -Pwriteback_memory_tb.FAST_INSTRUCTION_RESPONSE="$fast" \
             -o "$unit_out/$name" scripts/ram/sram_fakeram.sv verilog/bus/axi_lite_bridge.sv \
             verilog/memory/blocking_cache.sv verilog/memory/icache_pipeline.sv \

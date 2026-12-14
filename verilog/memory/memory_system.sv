@@ -10,7 +10,8 @@ module memory_system #(
     parameter integer FAST_HIT_RESPONSE = 0,
     parameter integer PIPELINED_STORE_HITS = 0,
     parameter integer FAST_INSTRUCTION_RESPONSE = 0,
-    parameter integer DCACHE_WRITE_BACK = 1
+    parameter integer DCACHE_WRITE_BACK = 1,
+    parameter integer ICACHE_SHARED_TAG = 0
 ) (
     input  wire        clock,
     input  wire        reset,
@@ -67,6 +68,7 @@ module memory_system #(
     icache_pipeline #(
         .FETCH_WIDTH(FETCH_WIDTH),
         .CACHE_BYTES(ICACHE_BYTES), .LINE_BYTES(ICACHE_LINE_BYTES),
+        .SHARED_TAG(ICACHE_SHARED_TAG),
         .FAST_INSTRUCTION_RESPONSE(FAST_INSTRUCTION_RESPONSE)
     ) instruction_cache (
         .clock(clock), .reset(reset),

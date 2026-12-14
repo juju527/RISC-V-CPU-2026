@@ -238,12 +238,14 @@ module dcache_writeback #(
                 .wdata(store_write ? store_data : mem_rd_rsp_data), .rdata(data_rdata[way])
             );
 `ifndef SYNTHESIS
+            // Icarus 13 can mis-evaluate $onehot on a concatenation directly.
+            wire [3:0] port_sources = {refill_address, store_address, victim_address, input_address};
             wire [WORD_BITS-1:0] previous_address = refill_write ? refill_word
                 : store_write ? request_word : victim_read ? victim_word
                 : WORD_BITS'((req_addr >> 2) & (WORDS - 1));
             always @(posedge clock) if (!reset && (initial_data_lookup || victim_read || data_write)) begin
                 assert (data_addr == previous_address);
-                assert ($onehot({refill_address,store_address,victim_address,input_address}));
+                assert ($onehot(port_sources));
             end
 `endif
         end

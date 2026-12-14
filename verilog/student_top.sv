@@ -39,7 +39,8 @@ module student_top #(
     parameter integer LOAD_REQUEST_BYPASS = 1,
     parameter integer PARALLEL_STORE_ENQUEUE = 1,
     parameter integer PREDICT_ENABLE = 1,
-    parameter integer TRACE = 0
+    parameter integer TRACE = 0,
+    parameter integer ICACHE_SHARED_TAG = 0
 ) (
     input  logic clock,
     input  logic reset,
@@ -97,6 +98,7 @@ module student_top #(
         .ICACHE_BYTES(ICACHE_BYTES), .DCACHE_BYTES(DCACHE_BYTES),
         .CACHE_LINE_BYTES(CACHE_LINE_BYTES),
         .ICACHE_LINE_BYTES(ICACHE_LINE_BYTES), .DCACHE_LINE_BYTES(DCACHE_LINE_BYTES),
+        .ICACHE_SHARED_TAG(ICACHE_SHARED_TAG),
         .ICACHE_WAYS(ICACHE_WAYS), .DCACHE_WAYS(DCACHE_WAYS),
         .DCACHE_WRITE_BACK(DCACHE_WRITE_BACK), .FAST_HIT_RESPONSE(FAST_HIT_RESPONSE), .PIPELINED_STORE_HITS(PIPELINED_STORE_HITS),
         .FAST_INSTRUCTION_RESPONSE(FAST_INSTRUCTION_RESPONSE)

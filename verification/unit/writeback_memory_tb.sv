@@ -3,7 +3,7 @@ module writeback_memory_tb #(parameter integer FETCH_WIDTH = 1, parameter intege
     parameter integer ICACHE_LINE_BYTES = CACHE_LINE_BYTES,
     parameter integer DCACHE_BYTES = 256, parameter integer DCACHE_WAYS = 2,
     parameter integer FAST_HIT_RESPONSE = 0, parameter integer FAST_INSTRUCTION_RESPONSE = 0,
-    parameter integer PIPELINED_STORE_HITS = 0);
+    parameter integer PIPELINED_STORE_HITS = 0, parameter integer ICACHE_SHARED_TAG = 0);
     localparam integer WAY_BYTES = DCACHE_BYTES / DCACHE_WAYS;
     localparam integer LINE_WORDS = CACHE_LINE_BYTES / 4;
     localparam integer I_LINE_WORDS = ICACHE_LINE_BYTES / 4;
@@ -44,6 +44,7 @@ module writeback_memory_tb #(parameter integer FETCH_WIDTH = 1, parameter intege
     reg [31:0] last_i_data2;
 
     memory_system #(.FETCH_WIDTH(FETCH_WIDTH), .CACHE_LINE_BYTES(CACHE_LINE_BYTES), .ICACHE_LINE_BYTES(ICACHE_LINE_BYTES),
+        .ICACHE_SHARED_TAG(ICACHE_SHARED_TAG),
         .DCACHE_LINE_BYTES(CACHE_LINE_BYTES), .DCACHE_BYTES(DCACHE_BYTES),
         .DCACHE_WAYS(DCACHE_WAYS), .DCACHE_WRITE_BACK(1),
         .FAST_HIT_RESPONSE(FAST_HIT_RESPONSE), .FAST_INSTRUCTION_RESPONSE(FAST_INSTRUCTION_RESPONSE),
@@ -296,6 +297,20 @@ module writeback_memory_tb #(parameter integer FETCH_WIDTH = 1, parameter intege
             @(posedge clock);
             @(negedge clock);
             i_rsp_ready = 1'b0;
+        end
+    endtask
+
+    // Check externally visible refill traffic as well as the returned pair.
+    task automatic check_i_line(input [31:0] address, input bit refill, input bit tail_fault);
+        integer reads_before;
+        begin
+            reads_before = ar_count;
+            read_fault = tail_fault;
+            read_fault_address = address + 32'(ICACHE_LINE_BYTES - 4);
+            i_read(address, memory[address >> 2], tail_fault, 3);
+            read_fault = 0;
+            if (ar_count - reads_before != (refill ? I_LINE_WORDS : 0))
+                $fatal(1, "I read %h: refill=%b observed %0d ARs", address, refill, ar_count - reads_before);
         end
     endtask
 
@@ -820,6 +835,23 @@ module writeback_memory_tb #(parameter integer FETCH_WIDTH = 1, parameter intege
         flush_and_reset();
         d_access(0, 32'h904, 0, 0, expected_memory[32'h904 >> 2], 0, 0);
         if (ar_count != LINE_WORDS) $fatal(1, "Reset did not invalidate SRAM tags");
+        if (ICACHE_SHARED_TAG != 0) begin
+            // Two slots in each of two adjacent 2 KiB regions.
+            check_i_line(32'h0000, 1, 0);
+            check_i_line(32'h0400, 1, 0);
+            check_i_line(32'h0000, 0, 0);
+            // A late error in the new region invalidates only the overwritten slot.
+            check_i_line(32'h0800, 1, 1);
+            check_i_line(32'h0400, 0, 0);
+            check_i_line(32'h0000, 1, 0);
+            // A successful switch must not relabel resident data from the old region.
+            check_i_line(32'h0800, 1, 0);
+            check_i_line(32'h0c00, 1, 0);
+            check_i_line(32'h0800, 0, 0);
+            check_i_line(32'h0400, 1, 0);
+            check_i_line(32'h0800, 1, 0);
+            $display("PASS shared I tag: region changes, retained hits and tail fault");
+        end
         $display("PASS writeback_memory: ways=%0d bytes=%0d line=%0d i_line=%0d fast_d=%0d fast_i=%0d pipeline_store=%0d D Load=1/cycle Store=1/%0dcycles WB=1word/cycle, ordered four-credit streams, dirty retry/MMIO/SRAM/AXI", DCACHE_WAYS, DCACHE_BYTES, CACHE_LINE_BYTES, ICACHE_LINE_BYTES, FAST_HIT_RESPONSE, FAST_INSTRUCTION_RESPONSE, PIPELINED_STORE_HITS, PIPELINED_STORE_HITS != 0 ? 1 : 2);
         $finish;
     end

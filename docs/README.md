@@ -51,6 +51,7 @@
 - V7 设计阶段：[结构方案](experiments/v7-design.md)、[原型结果](experiments/v7-design-results.json)、[原型补丁](experiments/v7-prototype.patch)。
 - V8 时序优化：[实施前方案](experiments/v8-plan.md)、[关键路径分析](experiments/v8-analysis.json)、[28 个候选](experiments/v8-experiments.json)、[S1 补丁](experiments/v8-s1.patch)、[S2 补丁](experiments/v8-s2.patch)。
 - V10 加法器对照：[结论与范围](experiments/v10-adder-reference.md)、[实验 JSON](experiments/v10-adder-reference-results.json)。三份未采用补丁从实验说明中进入。
+- V10 [I Cache 共享 Tag 实验](experiments/v10-icache-shared-tag.md)与[测量数据](experiments/v10-icache-shared-tag-results.json)。官方六项周期不变，STA 估算频率提高 2.54%。跨 2 KiB 区域的循环可能反复缺失，默认关闭。
 
 ## 版本名与复现口径
 
