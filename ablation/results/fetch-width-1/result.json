@@ -1,0 +1,176 @@
+{
+  "name": "fetch-width-1",
+  "group": "width",
+  "description": "single-instruction fetch width",
+  "overrides": {
+    "FETCH_WIDTH": 1
+  },
+  "effective": {
+    "ROB_DEPTH": 32,
+    "PRF_SIZE": 64,
+    "IQ_DEPTH": 12,
+    "LSQ_DEPTH": 16,
+    "MEM_QUEUE_DEPTH": 16,
+    "ICACHE_BYTES": 2048,
+    "DCACHE_BYTES": 32768,
+    "CACHE_LINE_BYTES": 128,
+    "ICACHE_LINE_BYTES": 128,
+    "DCACHE_LINE_BYTES": 256,
+    "ICACHE_WAYS": 1,
+    "DCACHE_WAYS": 4,
+    "DCACHE_WRITE_BACK": 1,
+    "FAST_HIT_RESPONSE": 1,
+    "PIPELINED_STORE_HITS": 1,
+    "FAST_INSTRUCTION_RESPONSE": 1,
+    "FETCH_WIDTH": 1,
+    "ISSUE_WIDTH": 2,
+    "RENAME_WIDTH": 2,
+    "COMMIT_WIDTH": 2,
+    "FETCH_QUEUE_DEPTH": 16,
+    "FETCH_OUTSTANDING": 4,
+    "BTB_ENTRIES": 64,
+    "BTB_INDEX_XOR": 1,
+    "LOCAL_HISTORY_BITS": 1,
+    "REDIRECT_OVERLAP": 1,
+    "RESPONSE_BYPASS": 1,
+    "REDIRECT_REQUEST": 1,
+    "RAS_DEPTH": 0,
+    "SELECT_LOAD": 1,
+    "EXECUTE_REDIRECT": 1,
+    "EARLY_FETCH": 1,
+    "EARLY_RECOVERY": 1,
+    "PARALLEL_COMPLETION": 1,
+    "BRANCH_CHECKPOINTS": 8,
+    "TRAIN_EXECUTE": 0,
+    "LOAD_REQUEST_BYPASS": 1,
+    "PARALLEL_STORE_ENQUEUE": 1,
+    "PREDICT_ENABLE": 1,
+    "TRACE": 0,
+    "ICACHE_SHARED_TAG": 0
+  },
+  "status": "ok",
+  "error": null,
+  "perf": {
+    "benchmarks": [
+      {
+        "name": "perf_median",
+        "instructions": 6961,
+        "cycles": 10052,
+        "ipc": 0.6924990051730999,
+        "wall_seconds": 0.4344670419959584
+      },
+      {
+        "name": "perf_multiply",
+        "instructions": 21722,
+        "cycles": 23895,
+        "ipc": 0.9090604729022808,
+        "wall_seconds": 0.2511682079930324
+      },
+      {
+        "name": "perf_qsort",
+        "instructions": 139900,
+        "cycles": 170445,
+        "ipc": 0.8207926310540057,
+        "wall_seconds": 1.867775625010836
+      },
+      {
+        "name": "perf_rsort",
+        "instructions": 195719,
+        "cycles": 205002,
+        "ipc": 0.9547175149510736,
+        "wall_seconds": 2.1530927499989048
+      },
+      {
+        "name": "perf_towers",
+        "instructions": 5278,
+        "cycles": 6270,
+        "ipc": 0.8417862838915471,
+        "wall_seconds": 0.08207845799915958
+      },
+      {
+        "name": "perf_vvadd",
+        "instructions": 4524,
+        "cycles": 6011,
+        "ipc": 0.7526201963067709,
+        "wall_seconds": 0.07891920900146943
+      }
+    ],
+    "ipc_geomean": 0.823789647831769,
+    "total_cycles": 421675,
+    "total_wall_seconds": 4.8675012919993605,
+    "latency": 10,
+    "max_cycles": 100000000
+  },
+  "synth": {
+    "report": "ablation/results/fetch-width-1/synth/report.json",
+    "log": "ablation/results/fetch-width-1/synth/synth.log",
+    "area_um2": 33665.693562004206,
+    "logic_area_um2": 21853.96200000421,
+    "combinational_area_um2": 14539.75920000421,
+    "sequential_area_um2": 7314.2028,
+    "sram_area_um2": 11811.731561999997,
+    "estimated_fmax_mhz": 506.67986145472537,
+    "minimum_period_ns": 1.9736328125,
+    "worst_setup_slack_ns": 0.027166,
+    "timing_report": "ablation/results/fetch-width-1/synth/timing.rpt",
+    "critical_paths": "ablation/results/fetch-width-1/synth/critical_paths.json",
+    "worst_path": {
+      "startpoint": "_390595_/QN",
+      "endpoint": "_411928_/D"
+    },
+    "student_top_sha256": "0621c3cdf0b967a9238aca6f04511644177104651212461e453dc5393402fb42",
+    "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+    "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+    "report_sha256": "2725f6cb6dfc30052ea000906e03d6de7a5978bb1fea99e92d042a77c6e15587",
+    "mapped_sha256": "0014512a5555f6b3eaa674500580afe89516138161976076ce12e0d98b30ea28",
+    "finished_at": "2026-12-19T12:21:03+00:00"
+  },
+  "correctness": null,
+  "build": {
+    "parameters": {
+      "TRACE": "0",
+      "FETCH_WIDTH": "1"
+    },
+    "source_sha256": {
+      "scripts/ram/sram_fakeram.sv": "c0a2389d5c3211fbd2fbca22a2e2e86edc38eafa9260407d72a55841274098cc",
+      "verilog/common/zero_one_tree.sv": "641b185f064eb02b87fdc29aa83e553767810bd9dc94320f2af3041d92fb0a65",
+      "verilog/common/address_adder.sv": "91ac9935fc5fc28f1116638af409b5413e82052ee5816eac3a23bae2086a2d36",
+      "verilog/common/youngest_match.sv": "4e55a6d7823a32f467d0d0184efcce1f8f5d61f39364ffecd58e6b72fdeff7eb",
+      "verilog/common/store_byte_align.sv": "e2baa4c9e3f780c1fc26617f2f776625d089d2789c65800371d25a41bd3c8574",
+      "verilog/execute/decoder.sv": "fe9f8c792edc458fbfaa3b37b5133547ebdc9236ea8a9ebce6ce00f68b7db87c",
+      "verilog/execute/alu.sv": "3b918b01ed2fbb296235494e99e61a6fefafe657b8401ee4fed702e3bd0cb71a",
+      "verilog/execute/muldiv_unit.sv": "5a53de1f3f5c412be14b0aa1ead263dfbb2657d457cd2f49581f20d0db00ec7c",
+      "verilog/bus/axi_lite_bridge.sv": "1cf95a4a5a8836bb8ffcdc5b67e9496fa2b3b8f8c2a566815f73175f8f0f626f",
+      "verilog/memory/blocking_cache.sv": "05e7c0e5debda1826b552373d0f61fd0dc68715aac2600529178192acdafd64e",
+      "verilog/memory/icache_pipeline.sv": "d5f24bf607a20d7e5dbe75fe5e4df269d4ad9525db79ac0418b991445f51871a",
+      "verilog/memory/dcache_writeback.sv": "eb975ddddbdd1933860e4bbcec97e31f0d518565b087a3bcf01d57a5a5f96c2c",
+      "verilog/memory/memory_system.sv": "e42d919baebb5c1c80f859df5ca71402a6599e43bd2c549b72e66e7f747dc5fa",
+      "verilog/frontend/fetch_frontend.sv": "e3c10ba2c8d523a4767cc0aa9120abfe6e9b857bd1af2bde0e147898e00ce35f",
+      "verilog/cpu_core.sv": "9505346e844319e3223eb2c417f0eea9de8052817d2dcd6f7ac0b55fb7e8e53c",
+      "verilog/student_top.sv": "e888a5cd144caab30beea96a5a1fea91c359367ccebef0722c8542bc6b448b31",
+      "verilog/core/branch_recovery.svh": "80f266804eadf5a5018afd28fe9190936b10c6b27334f28b7e578f8a856817b7",
+      "verilog/core/completion.svh": "d489c54b5adf1ec01001ab880557ede230f77c6e313d9b7baff689d46e737bb0",
+      "verilog/core/dispatch_commit.svh": "234cd3f06935c381cb643e4ce71866bd77a84aa746e5e4a768dbd6adbe76560a",
+      "verilog/core/execute.svh": "5f253c583ee0e58e936182836965e797d86cd182638149d8a4b8beaafa10d1a5",
+      "verilog/core/frontend.svh": "4ee1cd20a72c45ac93b009eaaadd770652286cdb451e0807696f8dccdf7a4bf9",
+      "verilog/core/iq_entries.svh": "b24fb8392d3307ed2e8fb5ba436dba64a7d105e1d294d969ace658b460576ceb",
+      "verilog/core/issue_select.svh": "23eeb3612b44685a66d67ed8cd1c612288f78e708c49759dc3d7577374c6e43a",
+      "verilog/core/memory_interface.svh": "a4c60e96d242b09d38ae15494f1eb58c93c2d7368ab321e034f7fa5ec9f94e28",
+      "verilog/core/memory_queue.svh": "963a156717cba2a439594cc5707bac96c0929345077777eb4eb9b926bb760738",
+      "verilog/core/operand_prepare.svh": "24f6abb62f050e18d74cbf177c86971d76512e091804317e30b75236114a49e3",
+      "verilog/core/rename_registers.svh": "c1b981e1bd28cdcac1a1f357732163a0401c70912aca005994ba374c884aec26",
+      "verilog/core/retire_control.svh": "0cb860b8b1b789db4032e51198c80e7fa85950b1ae70d28a3e90dc540bb96410",
+      "verilog/core/rob_entries.svh": "42d282c7dbc547ff3422230e3633d34ae148d6485aef6e7c3e71828acf2b524e",
+      "verilog/core/state_and_decode.svh": "fa8668cc6c417109bc8b888c1c9f69a9238d325eed1d4fcfe91e0996b980c486",
+      "verilog/core/store_forward.svh": "b8ba87b533679826189dfbfddfcb0376959d41de3bfb84a5b43eb239f58f9b1f",
+      "verilog/core/trace_assertions.svh": "7734215d476f5a56ec52e45635d32570cacf4fb06ac1978e3db3a02cf03850c6",
+      "scripts/sim.cpp": "8dc91fce4c30e48b2caa73d62fc2fa89f71b3d938bf53bb622efa5d0572836ec"
+    },
+    "log": "ablation/results/fetch-width-1/build.log",
+    "tool_sha256": {
+      "verilator_bin": "097580ddc591fb42c09e0c72757e341cd740a55ccad8c50cf4b0d39f6c92dac4",
+      "verilated_std.sv": "dab3e589d171737c86730db8b4750dd928c0d85961f0be56dacbdf31eac2c36e",
+      "verilated_std_waiver.vlt": "1f277392ff57efb247d3727265e162eed0459d068757bca49d743105916b7ce8"
+    }
+  }
+}

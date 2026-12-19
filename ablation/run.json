@@ -1,56 +1,112 @@
 {
-  "schema_version": 1,
-  "matrix_sha256": "b69a069d69574c20b42b7713d90dfe5efe6f57455736af90705b23b9632bef27",
-  "started_at": "2026-12-12T02:32:09.122636+00:00",
+  "schema_version": 2,
+  "latency": 10,
+  "max_cycles": 100000000,
+  "matrix_sha256": "37d1bc50403d39fdbc679c15ac7b41f4fc633210d563a34386480c35e2371d72",
+  "matrix_file_sha256": "1f4f99f46cbf5a2469bf7239d6f450001dbc411dca4f2b96388f1dac95a1bb7a",
+  "started_at": "2026-12-19T11:58:40+00:00",
+  "finished_at": "2026-12-19T15:04:30+00:00",
   "arguments": {
-    "out": "build/ablation/synth-run",
-    "matrix": null,
-    "only": [
-      "width-scalar,issue-width-1,rename-width-1,commit-width-1,no-select-load,no-early-recovery,no-parallel-completion,train-execute,write-through,dcache-1way,prf-48,rob-64,lsq-32,checkpoints-16,icache-line-64"
-    ],
+    "out": "ablation/results",
+    "matrix": "ablation/matrix.json",
+    "only": [],
     "group": [],
     "baseline": "baseline",
     "list": false,
     "validate_only": false,
     "dry_run": false,
-    "resume": true,
+    "resume": false,
     "overwrite": false,
     "keep_going": true,
-    "synth": "all (3 of 16 completed in this session)",
-    "testcases": "/home/gifbmp/RISC-V-CPU-2026/testcases",
+    "synth": "all",
+    "testcases": "testcases",
     "latency": 10,
     "max_cycles": 100000000,
     "timeout": 3600.0,
-    "jobs": 4,
+    "jobs": 3,
     "sim_threads": 1,
-    "correctness": false,
-    "correctness_case": [],
+    "correctness": true,
+    "correctness_case": [
+      "correctness_add_to_100",
+      "correctness_array_test1",
+      "correctness_array_test2",
+      "correctness_basicopt1",
+      "correctness_bulgarian",
+      "correctness_expr",
+      "correctness_gcd",
+      "correctness_hanoi",
+      "correctness_lvalue2",
+      "correctness_magic",
+      "correctness_manyarguments",
+      "correctness_multiarray",
+      "correctness_naive",
+      "correctness_pi",
+      "correctness_qsort",
+      "correctness_queens",
+      "correctness_statement_test",
+      "correctness_superloop",
+      "correctness_tak"
+    ],
     "clock_period": 2.0,
     "abc_driving_cell": "BUFx2_ASAP7_75t_R",
     "abc_load_ff": 1.0,
-    "appimage": "/home/gifbmp/RISC-V-CPU-2026/cpu2026-tools-x86_64.AppImage",
-    "verilator": "not used (synthesis-only resume)",
-    "yosys": "build/toolchain/yosys/bin/yosys",
-    "abc": "build/toolchain/abc/bin/abc",
-    "sta": "build/toolchain/opensta/bin/sta",
-    "asap7_lib": "build/toolchain/asap7/lib",
-    "cxx": "g++",
-    "make": "make",
+    "appimage": "",
+    "verilator": null,
+    "yosys": "/opt/yosys/bin/yosys",
+    "abc": "/opt/yosys/bin/yosys-abc",
+    "sta": "/opt/opensta/bin/sta",
+    "asap7_lib": "/opt/asap7/lib",
+    "cxx": "clang++",
+    "make": "gmake",
     "ar": "ar"
   },
   "tools": {
-    "python": "3.12.3",
-    "system": "Linux",
-    "machine": "x86_64",
-    "verilator": null,
-    "yosys": "Yosys 0.63 (git sha1 70a11c6bf0e8dd669f56c7da3587f78b405138e2, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3) [gifbmp/risc-v-cpu-2026]",
-    "sta": "3.1.0",
-    "git": "git version 2.43.0",
-    "git_commit": "4ad9a54af0c92dc215b2ee2ed67326ba2f094294",
+    "git_commit": "cc9bc6df41791fb1b35ea1cdc101256c2db2ca70",
     "git_dirty": true,
-    "abc": "UC Berkeley, ABC 1.01 (compiled Dec 12 2026 09:16:53)",
-    "asap7": "ASAP7 7.5-track RVT TT NLDM (5 Liberty files)"
+    "system": "Linux",
+    "machine": "aarch64",
+    "platform": "Linux ARM64",
+    "container_image": "cpu2026:arm64",
+    "image_id": "sha256:e7bbffdf5a82637177aee9368e7b035498be944cc718e2b39af4b4869882e2e6",
+    "yosys": "Yosys 0.63 (git sha1 70a11c6bf, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3)",
+    "yosys_commit": "70a11c6bf0e8dd669f56c7da3587f78b405138e2",
+    "sta": "3.1.0",
+    "abc": "UC Berkeley, ABC 1.01 (compiled Oct 13 2026 13:58:23)",
+    "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+    "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+    "asap7": "ASAP7 7.5-track RVT TT NLDM",
+    "asap7_library_sha256": {
+      "asap7sc7p5t_AO_RVT_TT_nldm_211120.lib": "b1ece108c0a2acd8d01c05cee6daee2834425037b1d9aad625d6f1dd640f1940",
+      "asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib": "a4ceb32e418e1aac8667e28fbd8e9e46baf520180be4db075598a4d7c681a56e",
+      "asap7sc7p5t_OA_RVT_TT_nldm_211120.lib": "6529c6c72465cd133dfbfb03952327ab2774bb6aa4be866d78fd7bc6c58c9f6f",
+      "asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib": "57a0b403485b99ebd676942af4673ac086b86c7c75fbdc3e5c0038501dd22ba3",
+      "asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib": "fa92e6ab1481810602811b1eea54bc016a341f11fb5188d7512c026599adf038"
+    },
+    "python": "3.12.3",
+    "versions": {
+      "Yosys 0.63": "70a11c6bf0e8dd669f56c7da3587f78b405138e2",
+      "ASAP7 7.5-track r28 RVT TT NLDM": "f970bd3c3292b79ae4d022a3ec80533534614066",
+      "OpenSTA": "f89887b59600cd3a2a10c3de31bda4235d904cdf",
+      "CUDD": "f54f533303640afd5dbe47a05ebeabb3066f2a25"
+    },
+    "executable_sha256": {
+      "/opt/yosys/bin/yosys": "13b7ef65272614e4532176f09683d414cb80be48548af5cf152549a28f0b1e04",
+      "/opt/yosys/bin/yosys-abc": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+      "/opt/opensta/bin/sta": "98c05aa56eb7e5c615590f280ab509be1fede1ba33b1393cc8b01f7a89e59dc2"
+    }
   },
+  "simulation_tools": {
+    "python": "3.15.2",
+    "system": "Darwin",
+    "machine": "arm64",
+    "verilator": "Verilator 5.052 2026-09-05 rev vUNKNOWN-built20260905",
+    "yosys": null,
+    "sta": null,
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "git_commit": "cc9bc6df41791fb1b35ea1cdc101256c2db2ca70",
+    "git_dirty": true
+  },
+  "testcases_revision": "29f980727f7d99a1842a58f34091c7579ba3fe85",
   "perf_cases": [
     "perf_median",
     "perf_multiply",
@@ -59,23 +115,535 @@
     "perf_towers",
     "perf_vvadd"
   ],
-  "correctness_cases": [],
+  "correctness_cases": [
+    "correctness_add_to_100",
+    "correctness_array_test1",
+    "correctness_array_test2",
+    "correctness_basicopt1",
+    "correctness_bulgarian",
+    "correctness_expr",
+    "correctness_gcd",
+    "correctness_hanoi",
+    "correctness_lvalue2",
+    "correctness_magic",
+    "correctness_manyarguments",
+    "correctness_multiarray",
+    "correctness_naive",
+    "correctness_pi",
+    "correctness_qsort",
+    "correctness_queens",
+    "correctness_statement_test",
+    "correctness_superloop",
+    "correctness_tak"
+  ],
   "selected": [
     "baseline",
     "width-scalar",
+    "fetch-width-1",
     "issue-width-1",
     "rename-width-1",
     "commit-width-1",
+    "no-predict",
+    "btb-16",
+    "btb-256",
+    "local-history-0",
+    "local-history-2",
+    "btb-index-plain",
+    "redirect-overlap-0",
+    "response-bypass-0",
+    "redirect-request-0",
+    "fetch-queue-8",
+    "fetch-queue-32",
+    "fetch-outstanding-2",
+    "fetch-outstanding-8",
+    "rob-16",
     "rob-64",
     "prf-48",
+    "prf-96",
+    "iq-6",
+    "iq-16",
+    "lsq-8",
     "lsq-32",
+    "mq-8",
+    "mq-32",
+    "checkpoints-4",
     "checkpoints-16",
     "no-select-load",
+    "no-execute-redirect",
     "no-early-recovery",
+    "no-early-fetch",
+    "no-load-request-bypass",
+    "no-parallel-store",
     "no-parallel-completion",
     "train-execute",
+    "icache-1k",
+    "icache-4k",
+    "icache-line-64",
+    "dcache-8k",
+    "dcache-16k",
+    "dcache-64k",
+    "dcache-1way",
+    "dcache-2way",
+    "dcache-line-64",
+    "dcache-line-512",
+    "write-through",
+    "fast-hit-off",
+    "pipelined-store-off",
+    "fast-instr-off",
+    "rob16-prf48",
+    "rob16-prf96",
+    "rob64-prf48",
+    "rob64-prf96"
+  ],
+  "correctness_selection": "all rows with unrounded IPC geomean >= 1.0985",
+  "correctness_configurations": [
+    "baseline",
+    "btb-256",
+    "local-history-2",
+    "btb-index-plain",
+    "redirect-overlap-0",
+    "fetch-queue-32",
+    "fetch-outstanding-2",
+    "fetch-outstanding-8",
+    "rob-64",
+    "prf-96",
+    "iq-16",
+    "lsq-32",
+    "mq-32",
+    "checkpoints-16",
+    "no-early-fetch",
+    "train-execute",
+    "icache-4k",
     "icache-line-64",
     "dcache-1way",
-    "write-through"
-  ]
+    "dcache-2way",
+    "rob64-prf96"
+  ],
+  "synthesis_command": "python3 scripts/synth.py --filelist verilog/filelist.f --out synth --mode opt --clock-period 2.0 --abc-driving-cell BUFx2_ASAP7_75t_R --abc-load-ff 1.0 --appimage \"\" --yosys /opt/yosys/bin/yosys --abc /opt/yosys/bin/yosys-abc --sta /opt/opensta/bin/sta --asap7-lib /opt/asap7/lib",
+  "script_sha256": {
+    "scripts/synth.py": "a2adac9fd5dd0756d286e5f5a3678f3ae946cd263d2b64b19613e3c125ad964f",
+    "scripts/fakeram.py": "bcad1312d66d279e22c932fc548cb5aaf3ab0f795e6fcf15115e393ac87dcc21",
+    "scripts/synth_report.py": "e1f3967cb64786a73f112ccf17a29091cbcb094a55612285a19d09946a249924",
+    "scripts/source_deps.py": "bba57d2cc535940fa3b60823fc02dca15ad984a89ea9ac85cd99e3ac8de9e3f6",
+    "scripts/toolchain.py": "03a25cfc4b396214445e45b2b11c71a87cc7eb117ac8176c792b6d5c6f0a35fc",
+    "scripts/timing.py": "576be0b8273c7ee3616a414b759fc158634b9138500f61f2ea8db0fd133e5f3f",
+    "scripts/timing.tcl": "dc8314b75f29ef1ae483ece9d2dbbac076a4d0dd50bee6d9273f4a78c601b484",
+    "scripts/build.py": "ae7632d922d900fe5dcded2937d5302145fcc4377e9e72d06f02d954b8c4317d",
+    "scripts/oj_io.py": "6c2930aeabec7abfe7c9d2ba649877ae4d192bb394cbf4f4e7a34c1093878cd6",
+    "verification/runners/build_trace.py": "72077078e16808acc051a53c3091561d5ff5a8d22e206de706bfa226dde52d8c",
+    "verification/runners/run_ablation.py": "a86be323a0b4890c3526a35866a1ff9cf0a60f07cb9b78d2bae672d57a78107b",
+    "verilog/filelist.f": "db5e0634aae5bcb19bc491397a34b179bbacad49f925cb7612890c514417e3ef",
+    "config.synth.mk": "eb8bb297631af3dc7b2eb20466b01e49a48803021ee088bc0636c8c6ee157c5e",
+    "Dockerfile": "20ad4d62cc91e358458b95efb0fce570b07adacf56e7124d924b1cd922d3cf8b"
+  },
+  "baseline_parameters": {
+    "ROB_DEPTH": 32,
+    "PRF_SIZE": 64,
+    "IQ_DEPTH": 12,
+    "LSQ_DEPTH": 16,
+    "MEM_QUEUE_DEPTH": 16,
+    "ICACHE_BYTES": 2048,
+    "DCACHE_BYTES": 32768,
+    "CACHE_LINE_BYTES": 128,
+    "ICACHE_LINE_BYTES": 128,
+    "DCACHE_LINE_BYTES": 256,
+    "ICACHE_WAYS": 1,
+    "DCACHE_WAYS": 4,
+    "DCACHE_WRITE_BACK": 1,
+    "FAST_HIT_RESPONSE": 1,
+    "PIPELINED_STORE_HITS": 1,
+    "FAST_INSTRUCTION_RESPONSE": 1,
+    "FETCH_WIDTH": 2,
+    "ISSUE_WIDTH": 2,
+    "RENAME_WIDTH": 2,
+    "COMMIT_WIDTH": 2,
+    "FETCH_QUEUE_DEPTH": 16,
+    "FETCH_OUTSTANDING": 4,
+    "BTB_ENTRIES": 64,
+    "BTB_INDEX_XOR": 1,
+    "LOCAL_HISTORY_BITS": 1,
+    "REDIRECT_OVERLAP": 1,
+    "RESPONSE_BYPASS": 1,
+    "REDIRECT_REQUEST": 1,
+    "RAS_DEPTH": 0,
+    "SELECT_LOAD": 1,
+    "EXECUTE_REDIRECT": 1,
+    "EARLY_FETCH": 1,
+    "EARLY_RECOVERY": 1,
+    "PARALLEL_COMPLETION": 1,
+    "BRANCH_CHECKPOINTS": 8,
+    "TRAIN_EXECUTE": 0,
+    "LOAD_REQUEST_BYPASS": 1,
+    "PARALLEL_STORE_ENQUEUE": 1,
+    "PREDICT_ENABLE": 1,
+    "TRACE": 0,
+    "ICACHE_SHARED_TAG": 0
+  },
+  "coverage": {
+    "all": {
+      "configurations": 57,
+      "performance_passed": 342,
+      "synthesized": 57,
+      "ipc_at_least_1_0985": 21,
+      "stage3": 17,
+      "stage3_500mhz": 7,
+      "correctness_configurations": 21
+    },
+    "main": {
+      "configurations": 53,
+      "performance_passed": 318,
+      "synthesized": 53,
+      "ipc_at_least_1_0985": 20,
+      "stage3": 17,
+      "stage3_500mhz": 7,
+      "correctness_configurations": 20
+    },
+    "interaction": {
+      "configurations": 4,
+      "performance_passed": 24,
+      "synthesized": 4,
+      "ipc_at_least_1_0985": 1,
+      "stage3": 0,
+      "stage3_500mhz": 0,
+      "correctness_configurations": 1
+    }
+  },
+  "method": "Native simulation via run_ablation.py with --synth none. Each synthesis uses synth_source on a private copy of the same RTL, mounted at /work/verilog. The arguments above describe the combined archive. Correctness uses the already built simulator. Only the source paths in native logs are shortened.",
+  "input_note": "The recorded git_dirty flag includes untracked local documentation. The working RTL and scripts were unmodified. Native simulation and synthesis use the same inputs except for the parameter overrides in private synthesis copies.",
+  "supplements": {
+    "icache-shared-tag": {
+      "revision": "cc9bc6df41791fb1b35ea1cdc101256c2db2ca70",
+      "configurations": 1,
+      "synthesized": 1,
+      "performance_passed": 6,
+      "baseline": "baseline",
+      "results": "ablation/icache-shared-tag/result.json"
+    },
+    "predictor": {
+      "revision": "98a85552cbc6017a0703cf1dc468ff6cd5436ec5",
+      "historical_configurations": 34,
+      "synthesized": 5,
+      "performance_passed": 30,
+      "baseline": "h1-b2-l2-c2",
+      "results": "ablation/predictor/results.json"
+    }
+  },
+  "raw_synthesis_sha256": {
+    "icache-shared-tag": {
+      "timing.rpt": "2928e6c4a1ab1e64a91896c1ca3e139a23a9971f78c1c0af7a6b0b7142a192ec",
+      "critical_paths.json": "04f165f7568479c13e5ddc40608cbb60c615ba30d5439835e575f041a1e12336",
+      "synth.ys": "090755472c77bf7d70792c07426128ce6d4a5f358680e8ffd90b335ef14dbf72"
+    },
+    "h1-b2-l2-c2": {
+      "timing.rpt": "7c16c77836746404ea58cb4c1bbb994897875225086c0e358e717c8348c8a026",
+      "critical_paths.json": "5d04f6c6ba9b24d845bf68dd6b8370f8766a7d448caf21d02d1f5995040c025f",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "h1-b3-l3-c2": {
+      "timing.rpt": "3bf8c7e0893890c6b46edfb7e8f1e8f93dc01693dc96fa579e2ca475c3ea01bd",
+      "critical_paths.json": "2acd5f234c4e14fa593eef7941520f5f71c186166cb4dbc5b1900de517adb70c",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "h2-b3-l3-c2": {
+      "timing.rpt": "8b8159fe7c7268e234b7d5ed7b6b2cc83a6dd5089ddf0399066d6bdb994a03b5",
+      "critical_paths.json": "8248316c0c34edbe6185af2b1113f3ad386203252c4c71e845d78d9971fd2ebc",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "h3-b3-l3-c2": {
+      "timing.rpt": "797a08858c33a434ded5991609ac86da26d01bb731f3c59172d0d7c5624b1af3",
+      "critical_paths.json": "ae4f6acf69b1bc041db7c84f2d216b027712deaa42b5741a75a8b6a9b6996715",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "h4-b3-l3-c2": {
+      "timing.rpt": "87414b01ae7f6b5a0596fc6d951e8c776d9cb2e075382e9620672dac66e4401e",
+      "critical_paths.json": "929763b440ca251c2e50ab4b4c6901dcaf214b19a7b08bec60aefe16815e2b5b",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "baseline": {
+      "timing.rpt": "cf93a7216f07158791337cfbcce73134e82cbf3d84ddf16df2236648c0f745ca",
+      "critical_paths.json": "44ef223bdc55d4f14feee19c7a847a69ab95f751a1f978a97a0214d44a4c4eab",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "btb-16": {
+      "timing.rpt": "930480e739bee314bb976a6b9f8f29a50ca480e4744930b9aa864086291d4584",
+      "critical_paths.json": "3d94b814ae8a462832e82670e865a424b1c89673772dfaca5f4827e1dff715a3",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "btb-256": {
+      "timing.rpt": "0be808028f488fab1afefc079cce0cdd2c1ff56a06053d37b24fbba958cf1488",
+      "critical_paths.json": "fd58754f4bbd5f788fc20400922e4e5442dc3983c2c1b4a3fce702bf754669cb",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "btb-index-plain": {
+      "timing.rpt": "076b164ec9c9c3dff9c3962e552c8e633cc84a582e3ea5801be2837e9bf952f9",
+      "critical_paths.json": "38cd9add6db27fdf46e4b78cfb751be6eb5e6ae0db49b2827d24f1555a92d2bf",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "checkpoints-16": {
+      "timing.rpt": "643c9dabbb3277c2ab8e86a3bf7b4077fa3c1d3725b4fbd65ec4906dab3cbfa1",
+      "critical_paths.json": "a6b827c9e552badf4908103d40da36c62a3a6e2c231e594b84fae5e8a47b8647",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "checkpoints-4": {
+      "timing.rpt": "29e074d35b7cff97fa45d04d7cb1d6190b0a75c6d5023d7a2a43080f4e910934",
+      "critical_paths.json": "af9af04c7e0a5d4328f496dc784c7d62eeef79352a7d2f2fcb78da3fa6b4b22f",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "commit-width-1": {
+      "timing.rpt": "28a261836af75c7ed8e180c3d8fbe2a2c028235eb302baf05f58e566ee89d776",
+      "critical_paths.json": "2708d0dafa71075115a95ed7135e1eb3c94b939ba0429083f7bcb26d200b2ee9",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "dcache-16k": {
+      "timing.rpt": "db21d4d45ed808951261f3e16b195ad4ac5826ede48167407615e9e1e1a160f3",
+      "critical_paths.json": "aec2f97f3235a0e1344da28a683f9654ece378c4e09c9e58bce2b0a78de85fbe",
+      "synth.ys": "e185672d4cb98828746374ebfdfc34a100a28f05966588cb178f4d6c1d456d00"
+    },
+    "dcache-1way": {
+      "timing.rpt": "cb50e0ac2c3569a41a6f69d904e288749248353a551c482a609cd5a6b2e7f6a3",
+      "critical_paths.json": "93883c03b6a10e2db2019cfd7d8543686ef9c82f70526fade14bc6cb6c466756",
+      "synth.ys": "0932cbe3bcd40798bb913e8bbbbee5f35bd3488a02316a73f040a4b019d77c13"
+    },
+    "dcache-2way": {
+      "timing.rpt": "3e3f547c4de37d5933959c64fd9b896c42fa6b95de405f448d384f1ce172601e",
+      "critical_paths.json": "7fd1ab401295216e368fccd236ee0e2d5894ddca40023253de80c3a5be7dfa2c",
+      "synth.ys": "148984127e6e02c358e9de7e76d3cbd8ca569638186f93512f4dc4aa1b36664b"
+    },
+    "dcache-64k": {
+      "timing.rpt": "0feb9db98110b468f13e17e1e1ceaef8553a253610f0742a1c3ad39df9eb892c",
+      "critical_paths.json": "c9ab00d5522069df246efaf61ad04fc1f30b8498d4b6f97e2aa18583ae02f78d",
+      "synth.ys": "148984127e6e02c358e9de7e76d3cbd8ca569638186f93512f4dc4aa1b36664b"
+    },
+    "dcache-8k": {
+      "timing.rpt": "7ea53bb61bbbd1214a85eeb7a9680c4552700e52940c32b25e3e263dc400890e",
+      "critical_paths.json": "05532cff23ecf4ac6d0b28aa49c50d55c134a18c7dcc38c7f48aa094c26f3ad5",
+      "synth.ys": "09ea18bd64f8f7b9ac69c8ae386c94f59631ad1aa2cd774bbce5287ff8294b59"
+    },
+    "dcache-line-512": {
+      "timing.rpt": "a6aec421b31613395bee4393668d947ee69c92c226edc408af038ed6e002b58a",
+      "critical_paths.json": "f0e22bf12d99dc70abcc7dcc9100e3ca6988647c5fdf2ab3ea4b8095a0d1bedb",
+      "synth.ys": "7cfb5c2d07df4668e592aa1162e576c8c9a813022e086e73673402be6c5c1a7d"
+    },
+    "dcache-line-64": {
+      "timing.rpt": "0dba0a789a8dfe3483f69b221aae26609cd62bea8d24a5d70f7947c4e87237b1",
+      "critical_paths.json": "1ec19d4ef7093afba0d3bfee6be38a15a37b56b783b0ab554ac0a5f4825e57bc",
+      "synth.ys": "de6494c5595b6f5d465f3bf7705e2dc8545e8de9d46f73845f51509ec94cf942"
+    },
+    "fast-hit-off": {
+      "timing.rpt": "2efb823da1a5f190c942e89ba941574091d693e45fbcfca33b19c721edd809bc",
+      "critical_paths.json": "3dd3e6c42076b98275d14743850c506fbbfeb56ca9c29f3d04eda4663b5c9ddb",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "fast-instr-off": {
+      "timing.rpt": "817fd52c8a6d876dbb5e470edca90ac6efe66a7f9cf435c5ddb34cf95c9a42c5",
+      "critical_paths.json": "d556d44e03be0c0630b437ad95d995286e5c5e81f7abb4e61bfb213d84b75e72",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "fetch-outstanding-2": {
+      "timing.rpt": "86b1a1a85a35917f00482476796195c891fb2eba89ceb202ab7e00763a1f23a6",
+      "critical_paths.json": "dcd05de0c731e783a3562aef9e2f90dbc30eb5dc2044c0caa861cf81505735db",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "fetch-outstanding-8": {
+      "timing.rpt": "8fe920a5775c24746be14b901ad0cd1652828decd70bbf55c7eac0cc0b8a77c4",
+      "critical_paths.json": "d22a9b98a2a0d3c9c670c21aa14fbe12a511e71bc1accffeb45271fe34e0ea3c",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "fetch-queue-32": {
+      "timing.rpt": "8507db721bb9b40502947322af0dc9d5583cccc4016d0396e3cb0d1e9e8f462e",
+      "critical_paths.json": "5d0513eba93e7d514020359ca0f70d6812db2cda0292b43b5d8ad54875857409",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "fetch-queue-8": {
+      "timing.rpt": "ee881cbc4eb9df34d82805b4e4c6d9c53ef19dfb781ef8751a4238d9525e3b39",
+      "critical_paths.json": "befe45053f57742efa106f76ae5ff42917239d77c1ae6988d2b75ab5e6f3351f",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "fetch-width-1": {
+      "timing.rpt": "141969fac69be007647f7e7212a935c888e90e68130cb7c9d694ce3de2941e5c",
+      "critical_paths.json": "f5a76828629a1fe41bd431cc624b6db5c296a50ee320e737b585977481cde018",
+      "synth.ys": "07b641c405bd1218aa3a787a7e556b139276fab5f7e9d6abdaf86f1cc54d692c"
+    },
+    "icache-1k": {
+      "timing.rpt": "2f8f4427bb90c10f3b0782831dee7b4555ef0c7ec52e7f80a6ff27a0833a45a1",
+      "critical_paths.json": "83b1f44f57460a7b85d7aa45f4353462f6dc747fa47a79ba9b50dec86f2497d8",
+      "synth.ys": "856e308f7cdbe8b9ea30460b8690dc1b6f7d2fae51d4f76a99d698f5850cac85"
+    },
+    "icache-4k": {
+      "timing.rpt": "8a166666595dd705fb0fbe553f82f4f78c4ea51cee5fe353e984b32a8481c026",
+      "critical_paths.json": "2277a9c7549e689abfb9ddc8b15c86a9e9c426109eddd3976bb157165d47c874",
+      "synth.ys": "e349f190cbc862cb9daedcdf4de4848588f4228efa8d978d48f3f48d413cf9b0"
+    },
+    "icache-line-64": {
+      "timing.rpt": "61977d8e4e7638606f10684db930e60b0969ddebc1288c025fddec1f0e63fdff",
+      "critical_paths.json": "2b0a17e3f5044a0d12366996665162d484977d318b71d4fddf7f7bcaeea8b5e7",
+      "synth.ys": "d7cad465c272ff948c7e30e4ec8cfc9b0afa8fc726e14bd3ca35301c5b294868"
+    },
+    "iq-16": {
+      "timing.rpt": "53972ce025e42b2e856644f73ba108144b2f68afe0de975d72f76af9879e4603",
+      "critical_paths.json": "f6f985beee68921c5dccb96f47abebc173f14c13f9d965739cd296cab2813326",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "iq-6": {
+      "timing.rpt": "acf12ac05599dbe55c8c925f44938a4ebebf2405745891839d612de56b84c0a0",
+      "critical_paths.json": "6694bb4bd160fbd34d80cf0e4b898bb4e3beebfa903927decc23c7478ed78cae",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "issue-width-1": {
+      "timing.rpt": "c41ff37bc2332eb36ae6d06b00cfe865ed6f914c90012ac811aec67f72546b6b",
+      "critical_paths.json": "88cad8364ba8fdf06de5ff0a7e612027a366f39ad61e886693ac1f97c162adce",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "local-history-0": {
+      "timing.rpt": "2b49c98d4a7a07331485cbad50ff5394a6fc085902c302454cc98b970c8a1ad2",
+      "critical_paths.json": "2c5b2f21ce2b1f17706f6402d45491ce8aa7ada7453e4b99a63e319403c3080f",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "local-history-2": {
+      "timing.rpt": "ef0a6c34b928924c27dccc9e3785bc00a61441297f9dd3c0edce5a53fc6820c9",
+      "critical_paths.json": "0051aab69f669a9f2e69b495528075fd7060abed342138382f89be94b670b72a",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "lsq-32": {
+      "timing.rpt": "d104dd5c35d2d5cdb5a0fb68c67d2b6b0fe9b054633d65d22fb9fd381c795629",
+      "critical_paths.json": "025d8bc7420529e29c121a90a2d4c631fab4fa3b15c815dcbebc269062b5e3fb",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "lsq-8": {
+      "timing.rpt": "fbb364de0751fbbaa62b2b069c1e0f3e3f0cf1974fd55e4a298072f4f1c3de03",
+      "critical_paths.json": "e31eef30eb923102af456a3529460c44250e0f62f379befd22c5a99fbefb5a65",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "mq-32": {
+      "timing.rpt": "ee385a85565274621ae2ee7997fca2831aff9dd3050c67f3b7536ef6f4532b84",
+      "critical_paths.json": "380edb36261992ac3dad2512f6c73e4c0241cc43e0fe6edb77fe262bff95de54",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "mq-8": {
+      "timing.rpt": "7c6fe7d5ca94b29be25713b994d1f5850eef8262f357b2b8897625a42c5c1e52",
+      "critical_paths.json": "0fd9e50ad4219ddb310c9e0861d3397cc92e668c238291e222368d3b4c089009",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "no-early-fetch": {
+      "timing.rpt": "cf93a7216f07158791337cfbcce73134e82cbf3d84ddf16df2236648c0f745ca",
+      "critical_paths.json": "44ef223bdc55d4f14feee19c7a847a69ab95f751a1f978a97a0214d44a4c4eab",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "no-early-recovery": {
+      "timing.rpt": "a0faf2338e541ffe38b3f872cdf2a23f12f7af63ce596af90d185f3a9b10775b",
+      "critical_paths.json": "7d0c840553e0fc772c0f99cb8a2ba786f823792c74a8c9b9af0a21074d71c86d",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "no-execute-redirect": {
+      "timing.rpt": "278bea7ec7f52f4bd669ca8dd5ffe20a26699d71a1e78c8148d5be3477ff497c",
+      "critical_paths.json": "d7771ef0bda6817a56ef31be45927bd3b4f6e30d4ddd8a4fa20df6d1d37c3e1b",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "no-load-request-bypass": {
+      "timing.rpt": "7749fb9c93253c56edf9cc6e0b5d3bf2043058311476458efb894b94ee763343",
+      "critical_paths.json": "e54ff243c5df5949b20957b43b49c6ee8ef6f2c73a983ac9e4581d5bc0ba4a51",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "no-parallel-completion": {
+      "timing.rpt": "b702f28aeca77d20435840862a259d9918862300fa4f85a88b8a0f2e128e9110",
+      "critical_paths.json": "b7abe9a922734c8092b965f21dd7ef3560f9c27569b28e73093fd7e658b14dc0",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "no-parallel-store": {
+      "timing.rpt": "d92781acdcd6a7a0d9b0f734ba755499f222dac20de8c513f3260851738e4c36",
+      "critical_paths.json": "c63da0e8fbfd49dfa395aa26c4777f5d657cdec203496447131e0e3463a92722",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "no-predict": {
+      "timing.rpt": "d5942c075ad5440ec55789ad6c3a0366661c9d24f64310938af6c181bc59c14c",
+      "critical_paths.json": "0ebf1b2bc1713cee5d4cc5a767e70f3c6692871dda7741704e652a80ee3021a7",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "no-select-load": {
+      "timing.rpt": "ee843714645ade31b61f4b58503e3e15722357009d3bb35ffd969b24c7d562b4",
+      "critical_paths.json": "f35eba9a9b456b549a7f5a220446794693e0ee54dbe7512fa30a1754863861fe",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "pipelined-store-off": {
+      "timing.rpt": "6057412d2def189e873999abd060acc09939c5f73c8008c3312f3e1e69411dd2",
+      "critical_paths.json": "2620f4e4454a94d6662999b1394f6da3f09b80d1e5228fecf0917cb9718bc80c",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "prf-48": {
+      "timing.rpt": "a8a6b39995333628b4977f8fc416cd212043ccb2483815bd649bf1fd9e602deb",
+      "critical_paths.json": "d2b95f8689a213d16cc676f5b503e1be588f220781a0befb938866f268f993ad",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "prf-96": {
+      "timing.rpt": "702788b8c067ea226ab4838d97fde080364e8f8246fa53a2a478b84b5955e457",
+      "critical_paths.json": "3ef383d16aefe8d473c794bd90b92f5b6cf053ff0a56da758e08e169a19fa06c",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "redirect-overlap-0": {
+      "timing.rpt": "25ac7b2523caf2dbfdc51b14abecb4a41ba1ae914ee5c757e1d207cb7e24e14a",
+      "critical_paths.json": "e11f7adaadfae1903e3f914e2225123acf61ade0898e3f96434bdaea803ccf8c",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "redirect-request-0": {
+      "timing.rpt": "543298cc3b49baa7d4d291044d9dc2ac8f3ffc07baf128568d2b2e1b7fc5a2b9",
+      "critical_paths.json": "b7648f88b2c535756ee7536094f0dc7f3c6c6e7b31617e7ddbb1d430e0b04b2e",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "rename-width-1": {
+      "timing.rpt": "c4be093b31e57d2fb3e421320a75cc897c68e08661c9421a146484b2a533f70c",
+      "critical_paths.json": "ff8e06e9149a138b5a7065fb14467ae41d35301773b82a5699523c55cae45ff7",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "response-bypass-0": {
+      "timing.rpt": "b4de1c9973cea57c878d4828595717188f1fc8d7a847e841ae4054929f99938c",
+      "critical_paths.json": "a31c3551d7c36d8d9f0196d5fb260406fe6c711273ebaff21285a293739988c7",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "rob-16": {
+      "timing.rpt": "1a4bc322054e182f4e10962ae0504aae8649e6a109d446d8937a380adf75d894",
+      "critical_paths.json": "c2a6e8b096ecef826b35d82430d8deb37a348b4fc658f57f64f5a66d0e24bd9f",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "rob-64": {
+      "timing.rpt": "26f037e44331178b4c3dbee0a764ec79c97c99f3f6ca52cce673b1b5ad5d8780",
+      "critical_paths.json": "02c9e887961b8bbc31a3500596cfec10fbb149f11756acc201dc95358b8ddc8a",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "rob16-prf48": {
+      "timing.rpt": "cd03c2977f89ef37baf043253fe011477ee3bef8f2507858726ebdee73654404",
+      "critical_paths.json": "84bed3d233eabe9f1cf9a74bdb1c9a7aa9fe3f8b64d2ec029aefba206e1f9a19",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "rob16-prf96": {
+      "timing.rpt": "dfc334285bc96a443dccaa843e9ba8ee463ac21ee82368d3f939d9a5a1efeb8d",
+      "critical_paths.json": "4cc6011e0855dadef17019ca7ae53e3dfd65fc35aad92d1af02fe88379ffe487",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "rob64-prf48": {
+      "timing.rpt": "65b88a9fe23357eabaa5842902387959f5ee04e03c40426c7d113b8c6b4c08a1",
+      "critical_paths.json": "d65752dd83536447befb3d88107beb8a739773280b878ecbc7fcd50bb3cf01b6",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "rob64-prf96": {
+      "timing.rpt": "9183637c546cc77604b5a1cd37a08dabbdf30e9bb29cee096e1e743bc72323bb",
+      "critical_paths.json": "d3384da0af93a4082d549b388a2776d3d2d5ff5f2b47fbd35fdefacdc495b703",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "train-execute": {
+      "timing.rpt": "e0512fc06cb15b71b04d7b4f6458de4fc4aec681d7774ae002bc6fa8568be918",
+      "critical_paths.json": "b7f83ff8c7b6ef1a81e9084138e34ed545cfcc25009cb0234ec667267c7456a2",
+      "synth.ys": "3eb167fd352a521ecb12b5cbe062d2ea7e9a4379b833b449a89e80cfc82806f7"
+    },
+    "width-scalar": {
+      "timing.rpt": "e479ab07fc8743bcef3d8e4f0caa72909375031c08bac2a309aec44854f810f5",
+      "critical_paths.json": "f313a37242a84d5a0685362e6481c97675d0c2f0b27af276c5138d4ec99ba9a1",
+      "synth.ys": "07b641c405bd1218aa3a787a7e556b139276fab5f7e9d6abdaf86f1cc54d692c"
+    },
+    "write-through": {
+      "timing.rpt": "50625450d4529c0c2f1c6b1313f91a74863e6621eb3d47039d11e69a14e2b04e",
+      "critical_paths.json": "28de985ee8ec5cf91dd9052822c609f5a4bb946e1c21264c6845d0d0b554b0ab",
+      "synth.ys": "c52f2cec78a1190dd8a667feda773e70490ac79d833eb70a640184c2ecf7287a"
+    }
+  },
+  "archive_note": "The final two empty lines from OpenSTA timing.rpt are omitted in the archive. Hashes in raw_synthesis_sha256 refer to original files. The full report.json hash is in each result.json."
 }

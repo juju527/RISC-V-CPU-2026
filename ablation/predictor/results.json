@@ -1,0 +1,113 @@
+{
+  "revision": "98a85552cbc6017a0703cf1dc468ff6cd5436ec5",
+  "testcases_revision": "29f980727f7d99a1842a58f34091c7579ba3fe85",
+  "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+  "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+  "matrix": "independent historical predictor patches",
+  "historical_simulation_count": 34,
+  "historical_measurements_sha256": "d0284302f420dc5a81c07807d0f7863f0cbe519e8fc3e9c8364620dc9fa7014e",
+  "synthesis_count": 5,
+  "baseline": "h1-b2-l2-c2",
+  "experiments": {
+    "h1-b2-l2-c2": {
+      "cycles": [
+        8624,
+        16694,
+        132395,
+        121282,
+        5317,
+        4535
+      ],
+      "ipc_geomean": 1.100201368597644,
+      "area_um2": 34170.19072400413,
+      "estimated_fmax_mhz": 506.4292779426311,
+      "minimum_period_ns": 1.974609375,
+      "worst_setup_slack_ns": 0.02614,
+      "throughput_mips": 557.1741846903993,
+      "delta_throughput_percent": 0.0,
+      "delta_area_um2": 0.0,
+      "break_even_mhz": 506.4292779426311,
+      "report": "ablation/predictor/h1-b2-l2-c2/synth/report.json"
+    },
+    "h1-b3-l3-c2": {
+      "cycles": [
+        8496,
+        16565,
+        130955,
+        121282,
+        5327,
+        4535
+      ],
+      "ipc_geomean": 1.1060420202274706,
+      "area_um2": 34391.296424001586,
+      "estimated_fmax_mhz": 528.3797729618163,
+      "minimum_period_ns": 1.892578125,
+      "worst_setup_slack_ns": 0.107499,
+      "throughput_mips": 584.4102315340195,
+      "delta_throughput_percent": 4.8882463674720045,
+      "delta_area_um2": 221.10569999745348,
+      "break_even_mhz": 503.75498805715347,
+      "report": "ablation/predictor/h1-b3-l3-c2/synth/report.json"
+    },
+    "h2-b3-l3-c2": {
+      "cycles": [
+        8503,
+        16592,
+        130980,
+        121282,
+        5293,
+        4535
+      ],
+      "ipc_geomean": 1.106735348699057,
+      "area_um2": 34799.69680400097,
+      "estimated_fmax_mhz": 498.539435248296,
+      "minimum_period_ns": 2.005859375,
+      "worst_setup_slack_ns": -0.005192,
+      "throughput_mips": 551.7512157097539,
+      "delta_throughput_percent": -0.9732986792377663,
+      "delta_area_um2": 629.5060799968342,
+      "break_even_mhz": 503.4394043213179,
+      "report": "ablation/predictor/h2-b3-l3-c2/synth/report.json"
+    },
+    "h3-b3-l3-c2": {
+      "cycles": [
+        8467,
+        16525,
+        130725,
+        121282,
+        5297,
+        4535
+      ],
+      "ipc_geomean": 1.1084858130548896,
+      "area_um2": 35216.8743440021,
+      "estimated_fmax_mhz": 486.6920152091255,
+      "minimum_period_ns": 2.0546875,
+      "worst_setup_slack_ns": -0.053938,
+      "throughput_mips": 539.4911941864101,
+      "delta_throughput_percent": -3.173691637169984,
+      "delta_area_um2": 1046.6836199979662,
+      "break_even_mhz": 502.64439844735244,
+      "report": "ablation/predictor/h3-b3-l3-c2/synth/report.json"
+    },
+    "h4-b3-l3-c2": {
+      "cycles": [
+        8510,
+        16552,
+        130408,
+        121282,
+        5303,
+        4535
+      ],
+      "ipc_geomean": 1.1074881750859134,
+      "area_um2": 36571.37092399267,
+      "estimated_fmax_mhz": 488.3166428230806,
+      "minimum_period_ns": 2.0478515625,
+      "worst_setup_slack_ns": -0.046977,
+      "throughput_mips": 540.8049076242133,
+      "delta_throughput_percent": -2.937910175303937,
+      "delta_area_um2": 2401.1801999885356,
+      "break_even_mhz": 503.0971862495747,
+      "report": "ablation/predictor/h4-b3-l3-c2/synth/report.json"
+    }
+  }
+}

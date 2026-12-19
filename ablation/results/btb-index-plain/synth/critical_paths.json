@@ -1,0 +1,4853 @@
+{"checks": [
+{
+  "type": "check",
+  "path_group": "core_clock",
+  "path_type": "max",
+  "startpoint": "_420398_/QN",
+  "endpoint": "_420096_/D",
+  "source_clock": "core_clock",
+  "source_clock_edge": "rise",
+  "source_clock_path": [
+    {
+      "instance": "",
+      "cell": "student_top",
+      "verilog_src": "",
+      "pin": "clock",
+      "arrival": 0.000e+00,
+      "capacitance": 1.248e-11,
+      "slew": 0.000e+00
+    },
+    {
+      "instance": "_420398_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420398_/CLK",
+      "net": "clock",
+      "arrival": 0.000e+00,
+      "slew": 0.000e+00
+    }
+  ],
+  "source_path": [
+    {
+      "instance": "_420398_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420398_/QN",
+      "net": "_024460_",
+      "arrival": 7.281e-11,
+      "capacitance": 3.066e-15,
+      "slew": 3.868e-11
+    },
+    {
+      "instance": "_217061_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217061_/A",
+      "net": "_024460_",
+      "arrival": 7.281e-11,
+      "slew": 3.868e-11
+    },
+    {
+      "instance": "_217061_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217061_/Y",
+      "net": "_168151_",
+      "arrival": 1.051e-10,
+      "capacitance": 1.631e-15,
+      "slew": 3.990e-11
+    },
+    {
+      "instance": "_217087_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217087_/C",
+      "net": "_168151_",
+      "arrival": 1.051e-10,
+      "slew": 3.990e-11
+    },
+    {
+      "instance": "_217087_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217087_/Y",
+      "net": "_168177_",
+      "arrival": 1.850e-10,
+      "capacitance": 2.715e-15,
+      "slew": 1.405e-10
+    },
+    {
+      "instance": "_217108_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217108_/A",
+      "net": "_168177_",
+      "arrival": 1.850e-10,
+      "slew": 1.405e-10
+    },
+    {
+      "instance": "_217108_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217108_/Y",
+      "net": "_168198_",
+      "arrival": 2.434e-10,
+      "capacitance": 3.463e-15,
+      "slew": 5.061e-11
+    },
+    {
+      "instance": "_217109_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217109_/A",
+      "net": "_168198_",
+      "arrival": 2.434e-10,
+      "slew": 5.061e-11
+    },
+    {
+      "instance": "_217109_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217109_/Y",
+      "net": "_168199_",
+      "arrival": 2.954e-10,
+      "capacitance": 4.379e-15,
+      "slew": 6.121e-11
+    },
+    {
+      "instance": "_217110_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217110_/B",
+      "net": "_168199_",
+      "arrival": 2.954e-10,
+      "slew": 6.121e-11
+    },
+    {
+      "instance": "_217110_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217110_/Y",
+      "net": "_168200_",
+      "arrival": 3.270e-10,
+      "capacitance": 1.315e-15,
+      "slew": 3.859e-11
+    },
+    {
+      "instance": "_217477_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217477_/A",
+      "net": "_168200_",
+      "arrival": 3.270e-10,
+      "slew": 3.859e-11
+    },
+    {
+      "instance": "_217477_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217477_/Y",
+      "net": "_168567_",
+      "arrival": 3.738e-10,
+      "capacitance": 2.281e-15,
+      "slew": 6.880e-11
+    },
+    {
+      "instance": "_218928_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218928_/A1",
+      "net": "_168567_",
+      "arrival": 3.738e-10,
+      "slew": 6.880e-11
+    },
+    {
+      "instance": "_218928_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218928_/Y",
+      "net": "_170012_",
+      "arrival": 4.159e-10,
+      "capacitance": 1.938e-15,
+      "slew": 5.278e-11
+    },
+    {
+      "instance": "_218930_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218930_/A2",
+      "net": "_170012_",
+      "arrival": 4.159e-10,
+      "slew": 5.278e-11
+    },
+    {
+      "instance": "_218930_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218930_/Y",
+      "net": "_170014_",
+      "arrival": 4.512e-10,
+      "capacitance": 9.642e-16,
+      "slew": 4.381e-11
+    },
+    {
+      "instance": "_219883_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_219883_/B",
+      "net": "_170014_",
+      "arrival": 4.512e-10,
+      "slew": 4.381e-11
+    },
+    {
+      "instance": "_219883_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_219883_/Y",
+      "net": "_170959_",
+      "arrival": 4.740e-10,
+      "capacitance": 9.052e-16,
+      "slew": 3.444e-11
+    },
+    {
+      "instance": "_221731_",
+      "cell": "AOI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221731_/A2",
+      "net": "_170959_",
+      "arrival": 4.740e-10,
+      "slew": 3.444e-11
+    },
+    {
+      "instance": "_221731_",
+      "cell": "AOI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221731_/Y",
+      "net": "_172791_",
+      "arrival": 4.945e-10,
+      "capacitance": 4.777e-16,
+      "slew": 2.588e-11
+    },
+    {
+      "instance": "_221742_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221742_/A1",
+      "net": "_172791_",
+      "arrival": 4.945e-10,
+      "slew": 2.588e-11
+    },
+    {
+      "instance": "_221742_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221742_/Y",
+      "net": "_172802_",
+      "arrival": 5.098e-10,
+      "capacitance": 2.755e-16,
+      "slew": 1.881e-11
+    },
+    {
+      "instance": "_221743_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221743_/A",
+      "net": "_172802_",
+      "arrival": 5.098e-10,
+      "slew": 1.881e-11
+    },
+    {
+      "instance": "_221743_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221743_/Y",
+      "net": "_172803_",
+      "arrival": 5.245e-10,
+      "capacitance": 4.126e-16,
+      "slew": 1.691e-11
+    },
+    {
+      "instance": "_221744_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221744_/B",
+      "net": "_172803_",
+      "arrival": 5.245e-10,
+      "slew": 1.691e-11
+    },
+    {
+      "instance": "_221744_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221744_/Y",
+      "net": "_172804_",
+      "arrival": 5.456e-10,
+      "capacitance": 1.309e-15,
+      "slew": 3.211e-11
+    },
+    {
+      "instance": "_221745_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221745_/A",
+      "net": "_172804_",
+      "arrival": 5.456e-10,
+      "slew": 3.211e-11
+    },
+    {
+      "instance": "_221745_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221745_/Y",
+      "net": "_172805_",
+      "arrival": 5.941e-10,
+      "capacitance": 4.781e-15,
+      "slew": 5.150e-11
+    },
+    {
+      "instance": "_221746_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221746_/A",
+      "net": "_172805_",
+      "arrival": 5.941e-10,
+      "slew": 5.150e-11
+    },
+    {
+      "instance": "_221746_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221746_/Y",
+      "net": "_172806_",
+      "arrival": 6.433e-10,
+      "capacitance": 3.891e-15,
+      "slew": 4.329e-11
+    },
+    {
+      "instance": "_228489_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228489_/A1",
+      "net": "_172806_",
+      "arrival": 6.433e-10,
+      "slew": 4.329e-11
+    },
+    {
+      "instance": "_228489_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228489_/Y",
+      "net": "_179455_",
+      "arrival": 6.865e-10,
+      "capacitance": 1.757e-15,
+      "slew": 6.277e-11
+    },
+    {
+      "instance": "_228495_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228495_/A2",
+      "net": "_179455_",
+      "arrival": 6.865e-10,
+      "slew": 6.277e-11
+    },
+    {
+      "instance": "_228495_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228495_/Y",
+      "net": "_179461_",
+      "arrival": 7.435e-10,
+      "capacitance": 5.430e-15,
+      "slew": 8.005e-11
+    },
+    {
+      "instance": "_228513_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228513_/A1",
+      "net": "_179461_",
+      "arrival": 7.435e-10,
+      "slew": 8.005e-11
+    },
+    {
+      "instance": "_228513_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228513_/Y",
+      "net": "_179479_",
+      "arrival": 8.154e-10,
+      "capacitance": 3.604e-15,
+      "slew": 1.109e-10
+    },
+    {
+      "instance": "_228531_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228531_/A1",
+      "net": "_179479_",
+      "arrival": 8.154e-10,
+      "slew": 1.109e-10
+    },
+    {
+      "instance": "_228531_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228531_/Y",
+      "net": "_179497_",
+      "arrival": 8.562e-10,
+      "capacitance": 1.625e-15,
+      "slew": 4.850e-11
+    },
+    {
+      "instance": "_228543_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228543_/A2",
+      "net": "_179497_",
+      "arrival": 8.562e-10,
+      "slew": 4.850e-11
+    },
+    {
+      "instance": "_228543_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228543_/Y",
+      "net": "_179509_",
+      "arrival": 9.174e-10,
+      "capacitance": 3.366e-15,
+      "slew": 9.816e-11
+    },
+    {
+      "instance": "_228772_",
+      "cell": "OAI31xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228772_/A2",
+      "net": "_179509_",
+      "arrival": 9.174e-10,
+      "slew": 9.816e-11
+    },
+    {
+      "instance": "_228772_",
+      "cell": "OAI31xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228772_/Y",
+      "net": "_179738_",
+      "arrival": 9.650e-10,
+      "capacitance": 2.396e-15,
+      "slew": 6.086e-11
+    },
+    {
+      "instance": "_228820_",
+      "cell": "XNOR2xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228820_/A",
+      "net": "_179738_",
+      "arrival": 9.650e-10,
+      "slew": 6.086e-11
+    },
+    {
+      "instance": "_228820_",
+      "cell": "XNOR2xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228820_/Y",
+      "net": "_179786_",
+      "arrival": 1.003e-09,
+      "capacitance": 1.104e-15,
+      "slew": 3.002e-11
+    },
+    {
+      "instance": "_228822_",
+      "cell": "AO21x1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228822_/A2",
+      "net": "_179786_",
+      "arrival": 1.003e-09,
+      "slew": 3.002e-11
+    },
+    {
+      "instance": "_228822_",
+      "cell": "AO21x1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228822_/Y",
+      "net": "_179788_",
+      "arrival": 1.036e-09,
+      "capacitance": 2.568e-15,
+      "slew": 2.232e-11
+    },
+    {
+      "instance": "_228823_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228823_/A",
+      "net": "_179788_",
+      "arrival": 1.036e-09,
+      "slew": 2.232e-11
+    },
+    {
+      "instance": "_228823_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228823_/Y",
+      "net": "_179789_",
+      "arrival": 1.088e-09,
+      "capacitance": 6.137e-15,
+      "slew": 6.467e-11
+    },
+    {
+      "instance": "_234927_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234927_/A",
+      "net": "_179789_",
+      "arrival": 1.088e-09,
+      "slew": 6.467e-11
+    },
+    {
+      "instance": "_234927_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234927_/Y",
+      "net": "_185893_",
+      "arrival": 1.154e-09,
+      "capacitance": 6.678e-15,
+      "slew": 7.062e-11
+    },
+    {
+      "instance": "_234928_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234928_/A",
+      "net": "_185893_",
+      "arrival": 1.154e-09,
+      "slew": 7.062e-11
+    },
+    {
+      "instance": "_234928_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234928_/Y",
+      "net": "_185894_",
+      "arrival": 1.212e-09,
+      "capacitance": 4.814e-15,
+      "slew": 5.266e-11
+    },
+    {
+      "instance": "_237847_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237847_/A2",
+      "net": "_185894_",
+      "arrival": 1.212e-09,
+      "slew": 5.266e-11
+    },
+    {
+      "instance": "_237847_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237847_/Y",
+      "net": "_188813_",
+      "arrival": 1.237e-09,
+      "capacitance": 4.590e-16,
+      "slew": 3.328e-11
+    },
+    {
+      "instance": "_237890_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237890_/B",
+      "net": "_188813_",
+      "arrival": 1.237e-09,
+      "slew": 3.328e-11
+    },
+    {
+      "instance": "_237890_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237890_/Y",
+      "net": "_188856_",
+      "arrival": 1.254e-09,
+      "capacitance": 4.675e-16,
+      "slew": 2.702e-11
+    },
+    {
+      "instance": "_237891_",
+      "cell": "NAND5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237891_/E",
+      "net": "_188856_",
+      "arrival": 1.254e-09,
+      "slew": 2.702e-11
+    },
+    {
+      "instance": "_237891_",
+      "cell": "NAND5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237891_/Y",
+      "net": "_188857_",
+      "arrival": 1.275e-09,
+      "capacitance": 4.615e-16,
+      "slew": 2.186e-11
+    },
+    {
+      "instance": "_237892_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237892_/B3",
+      "net": "_188857_",
+      "arrival": 1.275e-09,
+      "slew": 2.186e-11
+    },
+    {
+      "instance": "_237892_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237892_/Y",
+      "net": "_188858_",
+      "arrival": 1.297e-09,
+      "capacitance": 5.130e-16,
+      "slew": 2.590e-11
+    },
+    {
+      "instance": "_238366_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238366_/A",
+      "net": "_188858_",
+      "arrival": 1.297e-09,
+      "slew": 2.590e-11
+    },
+    {
+      "instance": "_238366_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238366_/Y",
+      "net": "_189332_",
+      "arrival": 1.335e-09,
+      "capacitance": 1.022e-15,
+      "slew": 6.971e-11
+    },
+    {
+      "instance": "_238370_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238370_/B1",
+      "net": "_189332_",
+      "arrival": 1.335e-09,
+      "slew": 6.971e-11
+    },
+    {
+      "instance": "_238370_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238370_/Y",
+      "net": "_189336_",
+      "arrival": 1.366e-09,
+      "capacitance": 4.704e-16,
+      "slew": 3.178e-11
+    },
+    {
+      "instance": "_240833_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240833_/B",
+      "net": "_189336_",
+      "arrival": 1.366e-09,
+      "slew": 3.178e-11
+    },
+    {
+      "instance": "_240833_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240833_/Y",
+      "net": "_191799_",
+      "arrival": 1.394e-09,
+      "capacitance": 5.105e-16,
+      "slew": 3.966e-11
+    },
+    {
+      "instance": "_240834_",
+      "cell": "OAI311xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240834_/C1",
+      "net": "_191799_",
+      "arrival": 1.394e-09,
+      "slew": 3.966e-11
+    },
+    {
+      "instance": "_240834_",
+      "cell": "OAI311xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240834_/Y",
+      "net": "_191800_",
+      "arrival": 1.417e-09,
+      "capacitance": 5.130e-16,
+      "slew": 2.704e-11
+    },
+    {
+      "instance": "_254822_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_254822_/A",
+      "net": "_191800_",
+      "arrival": 1.417e-09,
+      "slew": 2.704e-11
+    },
+    {
+      "instance": "_254822_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_254822_/Y",
+      "net": "_205788_",
+      "arrival": 1.466e-09,
+      "capacitance": 1.569e-15,
+      "slew": 9.243e-11
+    },
+    {
+      "instance": "_256722_",
+      "cell": "OR2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256722_/A",
+      "net": "_205788_",
+      "arrival": 1.466e-09,
+      "slew": 9.243e-11
+    },
+    {
+      "instance": "_256722_",
+      "cell": "OR2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256722_/Y",
+      "net": "_207688_",
+      "arrival": 1.510e-09,
+      "capacitance": 3.038e-15,
+      "slew": 1.995e-11
+    },
+    {
+      "instance": "_256723_",
+      "cell": "AND2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256723_/B",
+      "net": "_207688_",
+      "arrival": 1.510e-09,
+      "slew": 1.995e-11
+    },
+    {
+      "instance": "_256723_",
+      "cell": "AND2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256723_/Y",
+      "net": "_207689_",
+      "arrival": 1.540e-09,
+      "capacitance": 3.821e-15,
+      "slew": 2.280e-11
+    },
+    {
+      "instance": "_257070_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257070_/A1",
+      "net": "_207689_",
+      "arrival": 1.540e-09,
+      "slew": 2.280e-11
+    },
+    {
+      "instance": "_257070_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257070_/Y",
+      "net": "_208036_",
+      "arrival": 1.560e-09,
+      "capacitance": 9.558e-16,
+      "slew": 3.373e-11
+    },
+    {
+      "instance": "_257091_",
+      "cell": "OA21x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257091_/A1",
+      "net": "_208036_",
+      "arrival": 1.560e-09,
+      "slew": 3.373e-11
+    },
+    {
+      "instance": "_257091_",
+      "cell": "OA21x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257091_/Y",
+      "net": "_208057_",
+      "arrival": 1.590e-09,
+      "capacitance": 1.147e-15,
+      "slew": 1.153e-11
+    },
+    {
+      "instance": "_257092_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257092_/A",
+      "net": "_208057_",
+      "arrival": 1.590e-09,
+      "slew": 1.153e-11
+    },
+    {
+      "instance": "_257092_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257092_/Y",
+      "net": "_208058_",
+      "arrival": 1.629e-09,
+      "capacitance": 4.161e-15,
+      "slew": 4.521e-11
+    },
+    {
+      "instance": "_257093_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257093_/B",
+      "net": "_208058_",
+      "arrival": 1.629e-09,
+      "slew": 4.521e-11
+    },
+    {
+      "instance": "_257093_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257093_/Y",
+      "net": "_208059_",
+      "arrival": 1.671e-09,
+      "capacitance": 1.843e-15,
+      "slew": 6.373e-11
+    },
+    {
+      "instance": "_257094_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257094_/A",
+      "net": "_208059_",
+      "arrival": 1.671e-09,
+      "slew": 6.373e-11
+    },
+    {
+      "instance": "_257094_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257094_/Y",
+      "net": "_208060_",
+      "arrival": 1.726e-09,
+      "capacitance": 4.465e-15,
+      "slew": 6.255e-11
+    },
+    {
+      "instance": "_389882_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389882_/A2",
+      "net": "_208060_",
+      "arrival": 1.726e-09,
+      "slew": 6.255e-11
+    },
+    {
+      "instance": "_389882_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389882_/Y",
+      "net": "_157276_",
+      "arrival": 1.774e-09,
+      "capacitance": 2.630e-15,
+      "slew": 6.310e-11
+    },
+    {
+      "instance": "_389886_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389886_/A",
+      "net": "_157276_",
+      "arrival": 1.774e-09,
+      "slew": 6.310e-11
+    },
+    {
+      "instance": "_389886_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389886_/Y",
+      "net": "_157280_",
+      "arrival": 1.830e-09,
+      "capacitance": 4.686e-15,
+      "slew": 5.125e-11
+    },
+    {
+      "instance": "_392961_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_392961_/D",
+      "net": "_157280_",
+      "arrival": 1.830e-09,
+      "slew": 5.125e-11
+    },
+    {
+      "instance": "_392961_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_392961_/Y",
+      "net": "_159260_",
+      "arrival": 1.861e-09,
+      "capacitance": 4.741e-16,
+      "slew": 4.066e-11
+    },
+    {
+      "instance": "_392962_",
+      "cell": "AOI221xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_392962_/C",
+      "net": "_159260_",
+      "arrival": 1.861e-09,
+      "slew": 4.066e-11
+    },
+    {
+      "instance": "_392962_",
+      "cell": "AOI221xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_392962_/Y",
+      "net": "_159261_",
+      "arrival": 1.878e-09,
+      "capacitance": 2.755e-16,
+      "slew": 3.161e-11
+    },
+    {
+      "instance": "_392963_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_392963_/A",
+      "net": "_159261_",
+      "arrival": 1.878e-09,
+      "slew": 3.161e-11
+    },
+    {
+      "instance": "_392963_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_392963_/Y",
+      "net": "_049784_",
+      "arrival": 1.898e-09,
+      "capacitance": 5.588e-16,
+      "slew": 2.368e-11
+    },
+    {
+      "instance": "_420096_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420096_/D",
+      "net": "_049784_",
+      "arrival": 1.898e-09,
+      "slew": 2.368e-11
+    }
+  ],
+  "target_clock": "core_clock",
+  "target_clock_edge": "rise",
+  "target_clock_path": [
+    {
+      "instance": "",
+      "cell": "student_top",
+      "verilog_src": "",
+      "pin": "clock",
+      "arrival": 0.000e+00,
+      "capacitance": 9.493e-12,
+      "slew": 0.000e+00
+    },
+    {
+      "instance": "_420096_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420096_/CLK",
+      "net": "clock",
+      "arrival": 0.000e+00,
+      "slew": 0.000e+00
+    }
+  ],
+  "data_arrival_time": 1.898e-09,
+  "crpr": 0.000e+00,
+  "margin": 9.386e-12,
+  "required_time": 1.941e-09,
+  "slack": 4.214e-11
+},
+{
+  "type": "check",
+  "path_group": "core_clock",
+  "path_type": "max",
+  "startpoint": "_420398_/QN",
+  "endpoint": "_420192_/D",
+  "source_clock": "core_clock",
+  "source_clock_edge": "rise",
+  "source_clock_path": [
+    {
+      "instance": "",
+      "cell": "student_top",
+      "verilog_src": "",
+      "pin": "clock",
+      "arrival": 0.000e+00,
+      "capacitance": 1.248e-11,
+      "slew": 0.000e+00
+    },
+    {
+      "instance": "_420398_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420398_/CLK",
+      "net": "clock",
+      "arrival": 0.000e+00,
+      "slew": 0.000e+00
+    }
+  ],
+  "source_path": [
+    {
+      "instance": "_420398_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420398_/QN",
+      "net": "_024460_",
+      "arrival": 7.281e-11,
+      "capacitance": 3.066e-15,
+      "slew": 3.868e-11
+    },
+    {
+      "instance": "_217061_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217061_/A",
+      "net": "_024460_",
+      "arrival": 7.281e-11,
+      "slew": 3.868e-11
+    },
+    {
+      "instance": "_217061_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217061_/Y",
+      "net": "_168151_",
+      "arrival": 1.051e-10,
+      "capacitance": 1.631e-15,
+      "slew": 3.990e-11
+    },
+    {
+      "instance": "_217087_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217087_/C",
+      "net": "_168151_",
+      "arrival": 1.051e-10,
+      "slew": 3.990e-11
+    },
+    {
+      "instance": "_217087_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217087_/Y",
+      "net": "_168177_",
+      "arrival": 1.850e-10,
+      "capacitance": 2.715e-15,
+      "slew": 1.405e-10
+    },
+    {
+      "instance": "_217108_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217108_/A",
+      "net": "_168177_",
+      "arrival": 1.850e-10,
+      "slew": 1.405e-10
+    },
+    {
+      "instance": "_217108_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217108_/Y",
+      "net": "_168198_",
+      "arrival": 2.434e-10,
+      "capacitance": 3.463e-15,
+      "slew": 5.061e-11
+    },
+    {
+      "instance": "_217109_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217109_/A",
+      "net": "_168198_",
+      "arrival": 2.434e-10,
+      "slew": 5.061e-11
+    },
+    {
+      "instance": "_217109_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217109_/Y",
+      "net": "_168199_",
+      "arrival": 2.954e-10,
+      "capacitance": 4.379e-15,
+      "slew": 6.121e-11
+    },
+    {
+      "instance": "_217110_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217110_/B",
+      "net": "_168199_",
+      "arrival": 2.954e-10,
+      "slew": 6.121e-11
+    },
+    {
+      "instance": "_217110_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217110_/Y",
+      "net": "_168200_",
+      "arrival": 3.270e-10,
+      "capacitance": 1.315e-15,
+      "slew": 3.859e-11
+    },
+    {
+      "instance": "_217477_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217477_/A",
+      "net": "_168200_",
+      "arrival": 3.270e-10,
+      "slew": 3.859e-11
+    },
+    {
+      "instance": "_217477_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217477_/Y",
+      "net": "_168567_",
+      "arrival": 3.738e-10,
+      "capacitance": 2.281e-15,
+      "slew": 6.880e-11
+    },
+    {
+      "instance": "_218928_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218928_/A1",
+      "net": "_168567_",
+      "arrival": 3.738e-10,
+      "slew": 6.880e-11
+    },
+    {
+      "instance": "_218928_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218928_/Y",
+      "net": "_170012_",
+      "arrival": 4.159e-10,
+      "capacitance": 1.938e-15,
+      "slew": 5.278e-11
+    },
+    {
+      "instance": "_218930_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218930_/A2",
+      "net": "_170012_",
+      "arrival": 4.159e-10,
+      "slew": 5.278e-11
+    },
+    {
+      "instance": "_218930_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218930_/Y",
+      "net": "_170014_",
+      "arrival": 4.512e-10,
+      "capacitance": 9.642e-16,
+      "slew": 4.381e-11
+    },
+    {
+      "instance": "_219883_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_219883_/B",
+      "net": "_170014_",
+      "arrival": 4.512e-10,
+      "slew": 4.381e-11
+    },
+    {
+      "instance": "_219883_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_219883_/Y",
+      "net": "_170959_",
+      "arrival": 4.740e-10,
+      "capacitance": 9.052e-16,
+      "slew": 3.444e-11
+    },
+    {
+      "instance": "_221731_",
+      "cell": "AOI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221731_/A2",
+      "net": "_170959_",
+      "arrival": 4.740e-10,
+      "slew": 3.444e-11
+    },
+    {
+      "instance": "_221731_",
+      "cell": "AOI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221731_/Y",
+      "net": "_172791_",
+      "arrival": 4.945e-10,
+      "capacitance": 4.777e-16,
+      "slew": 2.588e-11
+    },
+    {
+      "instance": "_221742_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221742_/A1",
+      "net": "_172791_",
+      "arrival": 4.945e-10,
+      "slew": 2.588e-11
+    },
+    {
+      "instance": "_221742_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221742_/Y",
+      "net": "_172802_",
+      "arrival": 5.098e-10,
+      "capacitance": 2.755e-16,
+      "slew": 1.881e-11
+    },
+    {
+      "instance": "_221743_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221743_/A",
+      "net": "_172802_",
+      "arrival": 5.098e-10,
+      "slew": 1.881e-11
+    },
+    {
+      "instance": "_221743_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221743_/Y",
+      "net": "_172803_",
+      "arrival": 5.245e-10,
+      "capacitance": 4.126e-16,
+      "slew": 1.691e-11
+    },
+    {
+      "instance": "_221744_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221744_/B",
+      "net": "_172803_",
+      "arrival": 5.245e-10,
+      "slew": 1.691e-11
+    },
+    {
+      "instance": "_221744_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221744_/Y",
+      "net": "_172804_",
+      "arrival": 5.456e-10,
+      "capacitance": 1.309e-15,
+      "slew": 3.211e-11
+    },
+    {
+      "instance": "_221745_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221745_/A",
+      "net": "_172804_",
+      "arrival": 5.456e-10,
+      "slew": 3.211e-11
+    },
+    {
+      "instance": "_221745_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221745_/Y",
+      "net": "_172805_",
+      "arrival": 5.941e-10,
+      "capacitance": 4.781e-15,
+      "slew": 5.150e-11
+    },
+    {
+      "instance": "_221746_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221746_/A",
+      "net": "_172805_",
+      "arrival": 5.941e-10,
+      "slew": 5.150e-11
+    },
+    {
+      "instance": "_221746_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221746_/Y",
+      "net": "_172806_",
+      "arrival": 6.433e-10,
+      "capacitance": 3.891e-15,
+      "slew": 4.329e-11
+    },
+    {
+      "instance": "_228489_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228489_/A1",
+      "net": "_172806_",
+      "arrival": 6.433e-10,
+      "slew": 4.329e-11
+    },
+    {
+      "instance": "_228489_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228489_/Y",
+      "net": "_179455_",
+      "arrival": 6.865e-10,
+      "capacitance": 1.757e-15,
+      "slew": 6.277e-11
+    },
+    {
+      "instance": "_228495_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228495_/A2",
+      "net": "_179455_",
+      "arrival": 6.865e-10,
+      "slew": 6.277e-11
+    },
+    {
+      "instance": "_228495_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228495_/Y",
+      "net": "_179461_",
+      "arrival": 7.435e-10,
+      "capacitance": 5.430e-15,
+      "slew": 8.005e-11
+    },
+    {
+      "instance": "_228513_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228513_/A1",
+      "net": "_179461_",
+      "arrival": 7.435e-10,
+      "slew": 8.005e-11
+    },
+    {
+      "instance": "_228513_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228513_/Y",
+      "net": "_179479_",
+      "arrival": 8.154e-10,
+      "capacitance": 3.604e-15,
+      "slew": 1.109e-10
+    },
+    {
+      "instance": "_228531_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228531_/A1",
+      "net": "_179479_",
+      "arrival": 8.154e-10,
+      "slew": 1.109e-10
+    },
+    {
+      "instance": "_228531_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228531_/Y",
+      "net": "_179497_",
+      "arrival": 8.562e-10,
+      "capacitance": 1.625e-15,
+      "slew": 4.850e-11
+    },
+    {
+      "instance": "_228543_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228543_/A2",
+      "net": "_179497_",
+      "arrival": 8.562e-10,
+      "slew": 4.850e-11
+    },
+    {
+      "instance": "_228543_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228543_/Y",
+      "net": "_179509_",
+      "arrival": 9.174e-10,
+      "capacitance": 3.366e-15,
+      "slew": 9.816e-11
+    },
+    {
+      "instance": "_228772_",
+      "cell": "OAI31xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228772_/A2",
+      "net": "_179509_",
+      "arrival": 9.174e-10,
+      "slew": 9.816e-11
+    },
+    {
+      "instance": "_228772_",
+      "cell": "OAI31xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228772_/Y",
+      "net": "_179738_",
+      "arrival": 9.650e-10,
+      "capacitance": 2.396e-15,
+      "slew": 6.086e-11
+    },
+    {
+      "instance": "_228820_",
+      "cell": "XNOR2xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228820_/A",
+      "net": "_179738_",
+      "arrival": 9.650e-10,
+      "slew": 6.086e-11
+    },
+    {
+      "instance": "_228820_",
+      "cell": "XNOR2xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228820_/Y",
+      "net": "_179786_",
+      "arrival": 1.003e-09,
+      "capacitance": 1.104e-15,
+      "slew": 3.002e-11
+    },
+    {
+      "instance": "_228822_",
+      "cell": "AO21x1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228822_/A2",
+      "net": "_179786_",
+      "arrival": 1.003e-09,
+      "slew": 3.002e-11
+    },
+    {
+      "instance": "_228822_",
+      "cell": "AO21x1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228822_/Y",
+      "net": "_179788_",
+      "arrival": 1.036e-09,
+      "capacitance": 2.568e-15,
+      "slew": 2.232e-11
+    },
+    {
+      "instance": "_228823_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228823_/A",
+      "net": "_179788_",
+      "arrival": 1.036e-09,
+      "slew": 2.232e-11
+    },
+    {
+      "instance": "_228823_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228823_/Y",
+      "net": "_179789_",
+      "arrival": 1.088e-09,
+      "capacitance": 6.137e-15,
+      "slew": 6.467e-11
+    },
+    {
+      "instance": "_234927_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234927_/A",
+      "net": "_179789_",
+      "arrival": 1.088e-09,
+      "slew": 6.467e-11
+    },
+    {
+      "instance": "_234927_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234927_/Y",
+      "net": "_185893_",
+      "arrival": 1.154e-09,
+      "capacitance": 6.678e-15,
+      "slew": 7.062e-11
+    },
+    {
+      "instance": "_234928_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234928_/A",
+      "net": "_185893_",
+      "arrival": 1.154e-09,
+      "slew": 7.062e-11
+    },
+    {
+      "instance": "_234928_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234928_/Y",
+      "net": "_185894_",
+      "arrival": 1.212e-09,
+      "capacitance": 4.814e-15,
+      "slew": 5.266e-11
+    },
+    {
+      "instance": "_237847_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237847_/A2",
+      "net": "_185894_",
+      "arrival": 1.212e-09,
+      "slew": 5.266e-11
+    },
+    {
+      "instance": "_237847_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237847_/Y",
+      "net": "_188813_",
+      "arrival": 1.237e-09,
+      "capacitance": 4.590e-16,
+      "slew": 3.328e-11
+    },
+    {
+      "instance": "_237890_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237890_/B",
+      "net": "_188813_",
+      "arrival": 1.237e-09,
+      "slew": 3.328e-11
+    },
+    {
+      "instance": "_237890_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237890_/Y",
+      "net": "_188856_",
+      "arrival": 1.254e-09,
+      "capacitance": 4.675e-16,
+      "slew": 2.702e-11
+    },
+    {
+      "instance": "_237891_",
+      "cell": "NAND5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237891_/E",
+      "net": "_188856_",
+      "arrival": 1.254e-09,
+      "slew": 2.702e-11
+    },
+    {
+      "instance": "_237891_",
+      "cell": "NAND5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237891_/Y",
+      "net": "_188857_",
+      "arrival": 1.275e-09,
+      "capacitance": 4.615e-16,
+      "slew": 2.186e-11
+    },
+    {
+      "instance": "_237892_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237892_/B3",
+      "net": "_188857_",
+      "arrival": 1.275e-09,
+      "slew": 2.186e-11
+    },
+    {
+      "instance": "_237892_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237892_/Y",
+      "net": "_188858_",
+      "arrival": 1.297e-09,
+      "capacitance": 5.130e-16,
+      "slew": 2.590e-11
+    },
+    {
+      "instance": "_238366_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238366_/A",
+      "net": "_188858_",
+      "arrival": 1.297e-09,
+      "slew": 2.590e-11
+    },
+    {
+      "instance": "_238366_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238366_/Y",
+      "net": "_189332_",
+      "arrival": 1.335e-09,
+      "capacitance": 1.022e-15,
+      "slew": 6.971e-11
+    },
+    {
+      "instance": "_238370_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238370_/B1",
+      "net": "_189332_",
+      "arrival": 1.335e-09,
+      "slew": 6.971e-11
+    },
+    {
+      "instance": "_238370_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238370_/Y",
+      "net": "_189336_",
+      "arrival": 1.366e-09,
+      "capacitance": 4.704e-16,
+      "slew": 3.178e-11
+    },
+    {
+      "instance": "_240833_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240833_/B",
+      "net": "_189336_",
+      "arrival": 1.366e-09,
+      "slew": 3.178e-11
+    },
+    {
+      "instance": "_240833_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240833_/Y",
+      "net": "_191799_",
+      "arrival": 1.394e-09,
+      "capacitance": 5.105e-16,
+      "slew": 3.966e-11
+    },
+    {
+      "instance": "_240834_",
+      "cell": "OAI311xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240834_/C1",
+      "net": "_191799_",
+      "arrival": 1.394e-09,
+      "slew": 3.966e-11
+    },
+    {
+      "instance": "_240834_",
+      "cell": "OAI311xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240834_/Y",
+      "net": "_191800_",
+      "arrival": 1.417e-09,
+      "capacitance": 5.130e-16,
+      "slew": 2.704e-11
+    },
+    {
+      "instance": "_254822_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_254822_/A",
+      "net": "_191800_",
+      "arrival": 1.417e-09,
+      "slew": 2.704e-11
+    },
+    {
+      "instance": "_254822_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_254822_/Y",
+      "net": "_205788_",
+      "arrival": 1.466e-09,
+      "capacitance": 1.569e-15,
+      "slew": 9.243e-11
+    },
+    {
+      "instance": "_256722_",
+      "cell": "OR2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256722_/A",
+      "net": "_205788_",
+      "arrival": 1.466e-09,
+      "slew": 9.243e-11
+    },
+    {
+      "instance": "_256722_",
+      "cell": "OR2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256722_/Y",
+      "net": "_207688_",
+      "arrival": 1.510e-09,
+      "capacitance": 3.038e-15,
+      "slew": 1.995e-11
+    },
+    {
+      "instance": "_256723_",
+      "cell": "AND2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256723_/B",
+      "net": "_207688_",
+      "arrival": 1.510e-09,
+      "slew": 1.995e-11
+    },
+    {
+      "instance": "_256723_",
+      "cell": "AND2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256723_/Y",
+      "net": "_207689_",
+      "arrival": 1.540e-09,
+      "capacitance": 3.821e-15,
+      "slew": 2.280e-11
+    },
+    {
+      "instance": "_257070_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257070_/A1",
+      "net": "_207689_",
+      "arrival": 1.540e-09,
+      "slew": 2.280e-11
+    },
+    {
+      "instance": "_257070_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257070_/Y",
+      "net": "_208036_",
+      "arrival": 1.560e-09,
+      "capacitance": 9.558e-16,
+      "slew": 3.373e-11
+    },
+    {
+      "instance": "_257091_",
+      "cell": "OA21x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257091_/A1",
+      "net": "_208036_",
+      "arrival": 1.560e-09,
+      "slew": 3.373e-11
+    },
+    {
+      "instance": "_257091_",
+      "cell": "OA21x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257091_/Y",
+      "net": "_208057_",
+      "arrival": 1.590e-09,
+      "capacitance": 1.147e-15,
+      "slew": 1.153e-11
+    },
+    {
+      "instance": "_257092_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257092_/A",
+      "net": "_208057_",
+      "arrival": 1.590e-09,
+      "slew": 1.153e-11
+    },
+    {
+      "instance": "_257092_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257092_/Y",
+      "net": "_208058_",
+      "arrival": 1.629e-09,
+      "capacitance": 4.161e-15,
+      "slew": 4.521e-11
+    },
+    {
+      "instance": "_257093_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257093_/B",
+      "net": "_208058_",
+      "arrival": 1.629e-09,
+      "slew": 4.521e-11
+    },
+    {
+      "instance": "_257093_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257093_/Y",
+      "net": "_208059_",
+      "arrival": 1.671e-09,
+      "capacitance": 1.843e-15,
+      "slew": 6.373e-11
+    },
+    {
+      "instance": "_257094_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257094_/A",
+      "net": "_208059_",
+      "arrival": 1.671e-09,
+      "slew": 6.373e-11
+    },
+    {
+      "instance": "_257094_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257094_/Y",
+      "net": "_208060_",
+      "arrival": 1.726e-09,
+      "capacitance": 4.465e-15,
+      "slew": 6.255e-11
+    },
+    {
+      "instance": "_389882_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389882_/A2",
+      "net": "_208060_",
+      "arrival": 1.726e-09,
+      "slew": 6.255e-11
+    },
+    {
+      "instance": "_389882_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389882_/Y",
+      "net": "_157276_",
+      "arrival": 1.774e-09,
+      "capacitance": 2.630e-15,
+      "slew": 6.310e-11
+    },
+    {
+      "instance": "_389886_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389886_/A",
+      "net": "_157276_",
+      "arrival": 1.774e-09,
+      "slew": 6.310e-11
+    },
+    {
+      "instance": "_389886_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389886_/Y",
+      "net": "_157280_",
+      "arrival": 1.830e-09,
+      "capacitance": 4.686e-15,
+      "slew": 5.125e-11
+    },
+    {
+      "instance": "_389969_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389969_/D",
+      "net": "_157280_",
+      "arrival": 1.830e-09,
+      "slew": 5.125e-11
+    },
+    {
+      "instance": "_389969_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389969_/Y",
+      "net": "_157352_",
+      "arrival": 1.861e-09,
+      "capacitance": 4.741e-16,
+      "slew": 4.006e-11
+    },
+    {
+      "instance": "_389970_",
+      "cell": "AOI221xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389970_/C",
+      "net": "_157352_",
+      "arrival": 1.861e-09,
+      "slew": 4.006e-11
+    },
+    {
+      "instance": "_389970_",
+      "cell": "AOI221xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389970_/Y",
+      "net": "_157353_",
+      "arrival": 1.878e-09,
+      "capacitance": 2.755e-16,
+      "slew": 3.124e-11
+    },
+    {
+      "instance": "_389971_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389971_/A",
+      "net": "_157353_",
+      "arrival": 1.878e-09,
+      "slew": 3.124e-11
+    },
+    {
+      "instance": "_389971_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389971_/Y",
+      "net": "_049688_",
+      "arrival": 1.898e-09,
+      "capacitance": 5.588e-16,
+      "slew": 2.358e-11
+    },
+    {
+      "instance": "_420192_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420192_/D",
+      "net": "_049688_",
+      "arrival": 1.898e-09,
+      "slew": 2.358e-11
+    }
+  ],
+  "target_clock": "core_clock",
+  "target_clock_edge": "rise",
+  "target_clock_path": [
+    {
+      "instance": "",
+      "cell": "student_top",
+      "verilog_src": "",
+      "pin": "clock",
+      "arrival": 0.000e+00,
+      "capacitance": 9.493e-12,
+      "slew": 0.000e+00
+    },
+    {
+      "instance": "_420192_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420192_/CLK",
+      "net": "clock",
+      "arrival": 0.000e+00,
+      "slew": 0.000e+00
+    }
+  ],
+  "data_arrival_time": 1.898e-09,
+  "crpr": 0.000e+00,
+  "margin": 9.381e-12,
+  "required_time": 1.941e-09,
+  "slack": 4.234e-11
+},
+{
+  "type": "check",
+  "path_group": "core_clock",
+  "path_type": "max",
+  "startpoint": "_420398_/QN",
+  "endpoint": "_420160_/D",
+  "source_clock": "core_clock",
+  "source_clock_edge": "rise",
+  "source_clock_path": [
+    {
+      "instance": "",
+      "cell": "student_top",
+      "verilog_src": "",
+      "pin": "clock",
+      "arrival": 0.000e+00,
+      "capacitance": 1.248e-11,
+      "slew": 0.000e+00
+    },
+    {
+      "instance": "_420398_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420398_/CLK",
+      "net": "clock",
+      "arrival": 0.000e+00,
+      "slew": 0.000e+00
+    }
+  ],
+  "source_path": [
+    {
+      "instance": "_420398_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420398_/QN",
+      "net": "_024460_",
+      "arrival": 7.281e-11,
+      "capacitance": 3.066e-15,
+      "slew": 3.868e-11
+    },
+    {
+      "instance": "_217061_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217061_/A",
+      "net": "_024460_",
+      "arrival": 7.281e-11,
+      "slew": 3.868e-11
+    },
+    {
+      "instance": "_217061_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217061_/Y",
+      "net": "_168151_",
+      "arrival": 1.051e-10,
+      "capacitance": 1.631e-15,
+      "slew": 3.990e-11
+    },
+    {
+      "instance": "_217087_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217087_/C",
+      "net": "_168151_",
+      "arrival": 1.051e-10,
+      "slew": 3.990e-11
+    },
+    {
+      "instance": "_217087_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217087_/Y",
+      "net": "_168177_",
+      "arrival": 1.850e-10,
+      "capacitance": 2.715e-15,
+      "slew": 1.405e-10
+    },
+    {
+      "instance": "_217108_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217108_/A",
+      "net": "_168177_",
+      "arrival": 1.850e-10,
+      "slew": 1.405e-10
+    },
+    {
+      "instance": "_217108_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217108_/Y",
+      "net": "_168198_",
+      "arrival": 2.434e-10,
+      "capacitance": 3.463e-15,
+      "slew": 5.061e-11
+    },
+    {
+      "instance": "_217109_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217109_/A",
+      "net": "_168198_",
+      "arrival": 2.434e-10,
+      "slew": 5.061e-11
+    },
+    {
+      "instance": "_217109_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217109_/Y",
+      "net": "_168199_",
+      "arrival": 2.954e-10,
+      "capacitance": 4.379e-15,
+      "slew": 6.121e-11
+    },
+    {
+      "instance": "_217110_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217110_/B",
+      "net": "_168199_",
+      "arrival": 2.954e-10,
+      "slew": 6.121e-11
+    },
+    {
+      "instance": "_217110_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217110_/Y",
+      "net": "_168200_",
+      "arrival": 3.270e-10,
+      "capacitance": 1.315e-15,
+      "slew": 3.859e-11
+    },
+    {
+      "instance": "_217477_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217477_/A",
+      "net": "_168200_",
+      "arrival": 3.270e-10,
+      "slew": 3.859e-11
+    },
+    {
+      "instance": "_217477_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217477_/Y",
+      "net": "_168567_",
+      "arrival": 3.738e-10,
+      "capacitance": 2.281e-15,
+      "slew": 6.880e-11
+    },
+    {
+      "instance": "_218928_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218928_/A1",
+      "net": "_168567_",
+      "arrival": 3.738e-10,
+      "slew": 6.880e-11
+    },
+    {
+      "instance": "_218928_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218928_/Y",
+      "net": "_170012_",
+      "arrival": 4.159e-10,
+      "capacitance": 1.938e-15,
+      "slew": 5.278e-11
+    },
+    {
+      "instance": "_218930_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218930_/A2",
+      "net": "_170012_",
+      "arrival": 4.159e-10,
+      "slew": 5.278e-11
+    },
+    {
+      "instance": "_218930_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218930_/Y",
+      "net": "_170014_",
+      "arrival": 4.512e-10,
+      "capacitance": 9.642e-16,
+      "slew": 4.381e-11
+    },
+    {
+      "instance": "_219883_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_219883_/B",
+      "net": "_170014_",
+      "arrival": 4.512e-10,
+      "slew": 4.381e-11
+    },
+    {
+      "instance": "_219883_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_219883_/Y",
+      "net": "_170959_",
+      "arrival": 4.740e-10,
+      "capacitance": 9.052e-16,
+      "slew": 3.444e-11
+    },
+    {
+      "instance": "_221731_",
+      "cell": "AOI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221731_/A2",
+      "net": "_170959_",
+      "arrival": 4.740e-10,
+      "slew": 3.444e-11
+    },
+    {
+      "instance": "_221731_",
+      "cell": "AOI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221731_/Y",
+      "net": "_172791_",
+      "arrival": 4.945e-10,
+      "capacitance": 4.777e-16,
+      "slew": 2.588e-11
+    },
+    {
+      "instance": "_221742_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221742_/A1",
+      "net": "_172791_",
+      "arrival": 4.945e-10,
+      "slew": 2.588e-11
+    },
+    {
+      "instance": "_221742_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221742_/Y",
+      "net": "_172802_",
+      "arrival": 5.098e-10,
+      "capacitance": 2.755e-16,
+      "slew": 1.881e-11
+    },
+    {
+      "instance": "_221743_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221743_/A",
+      "net": "_172802_",
+      "arrival": 5.098e-10,
+      "slew": 1.881e-11
+    },
+    {
+      "instance": "_221743_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221743_/Y",
+      "net": "_172803_",
+      "arrival": 5.245e-10,
+      "capacitance": 4.126e-16,
+      "slew": 1.691e-11
+    },
+    {
+      "instance": "_221744_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221744_/B",
+      "net": "_172803_",
+      "arrival": 5.245e-10,
+      "slew": 1.691e-11
+    },
+    {
+      "instance": "_221744_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221744_/Y",
+      "net": "_172804_",
+      "arrival": 5.456e-10,
+      "capacitance": 1.309e-15,
+      "slew": 3.211e-11
+    },
+    {
+      "instance": "_221745_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221745_/A",
+      "net": "_172804_",
+      "arrival": 5.456e-10,
+      "slew": 3.211e-11
+    },
+    {
+      "instance": "_221745_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221745_/Y",
+      "net": "_172805_",
+      "arrival": 5.941e-10,
+      "capacitance": 4.781e-15,
+      "slew": 5.150e-11
+    },
+    {
+      "instance": "_221746_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221746_/A",
+      "net": "_172805_",
+      "arrival": 5.941e-10,
+      "slew": 5.150e-11
+    },
+    {
+      "instance": "_221746_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221746_/Y",
+      "net": "_172806_",
+      "arrival": 6.433e-10,
+      "capacitance": 3.891e-15,
+      "slew": 4.329e-11
+    },
+    {
+      "instance": "_228489_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228489_/A1",
+      "net": "_172806_",
+      "arrival": 6.433e-10,
+      "slew": 4.329e-11
+    },
+    {
+      "instance": "_228489_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228489_/Y",
+      "net": "_179455_",
+      "arrival": 6.865e-10,
+      "capacitance": 1.757e-15,
+      "slew": 6.277e-11
+    },
+    {
+      "instance": "_228495_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228495_/A2",
+      "net": "_179455_",
+      "arrival": 6.865e-10,
+      "slew": 6.277e-11
+    },
+    {
+      "instance": "_228495_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228495_/Y",
+      "net": "_179461_",
+      "arrival": 7.435e-10,
+      "capacitance": 5.430e-15,
+      "slew": 8.005e-11
+    },
+    {
+      "instance": "_228513_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228513_/A1",
+      "net": "_179461_",
+      "arrival": 7.435e-10,
+      "slew": 8.005e-11
+    },
+    {
+      "instance": "_228513_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228513_/Y",
+      "net": "_179479_",
+      "arrival": 8.154e-10,
+      "capacitance": 3.604e-15,
+      "slew": 1.109e-10
+    },
+    {
+      "instance": "_228531_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228531_/A1",
+      "net": "_179479_",
+      "arrival": 8.154e-10,
+      "slew": 1.109e-10
+    },
+    {
+      "instance": "_228531_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228531_/Y",
+      "net": "_179497_",
+      "arrival": 8.562e-10,
+      "capacitance": 1.625e-15,
+      "slew": 4.850e-11
+    },
+    {
+      "instance": "_228543_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228543_/A2",
+      "net": "_179497_",
+      "arrival": 8.562e-10,
+      "slew": 4.850e-11
+    },
+    {
+      "instance": "_228543_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228543_/Y",
+      "net": "_179509_",
+      "arrival": 9.174e-10,
+      "capacitance": 3.366e-15,
+      "slew": 9.816e-11
+    },
+    {
+      "instance": "_228772_",
+      "cell": "OAI31xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228772_/A2",
+      "net": "_179509_",
+      "arrival": 9.174e-10,
+      "slew": 9.816e-11
+    },
+    {
+      "instance": "_228772_",
+      "cell": "OAI31xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228772_/Y",
+      "net": "_179738_",
+      "arrival": 9.650e-10,
+      "capacitance": 2.396e-15,
+      "slew": 6.086e-11
+    },
+    {
+      "instance": "_228820_",
+      "cell": "XNOR2xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228820_/A",
+      "net": "_179738_",
+      "arrival": 9.650e-10,
+      "slew": 6.086e-11
+    },
+    {
+      "instance": "_228820_",
+      "cell": "XNOR2xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228820_/Y",
+      "net": "_179786_",
+      "arrival": 1.003e-09,
+      "capacitance": 1.104e-15,
+      "slew": 3.002e-11
+    },
+    {
+      "instance": "_228822_",
+      "cell": "AO21x1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228822_/A2",
+      "net": "_179786_",
+      "arrival": 1.003e-09,
+      "slew": 3.002e-11
+    },
+    {
+      "instance": "_228822_",
+      "cell": "AO21x1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228822_/Y",
+      "net": "_179788_",
+      "arrival": 1.036e-09,
+      "capacitance": 2.568e-15,
+      "slew": 2.232e-11
+    },
+    {
+      "instance": "_228823_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228823_/A",
+      "net": "_179788_",
+      "arrival": 1.036e-09,
+      "slew": 2.232e-11
+    },
+    {
+      "instance": "_228823_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228823_/Y",
+      "net": "_179789_",
+      "arrival": 1.088e-09,
+      "capacitance": 6.137e-15,
+      "slew": 6.467e-11
+    },
+    {
+      "instance": "_234927_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234927_/A",
+      "net": "_179789_",
+      "arrival": 1.088e-09,
+      "slew": 6.467e-11
+    },
+    {
+      "instance": "_234927_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234927_/Y",
+      "net": "_185893_",
+      "arrival": 1.154e-09,
+      "capacitance": 6.678e-15,
+      "slew": 7.062e-11
+    },
+    {
+      "instance": "_234928_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234928_/A",
+      "net": "_185893_",
+      "arrival": 1.154e-09,
+      "slew": 7.062e-11
+    },
+    {
+      "instance": "_234928_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234928_/Y",
+      "net": "_185894_",
+      "arrival": 1.212e-09,
+      "capacitance": 4.814e-15,
+      "slew": 5.266e-11
+    },
+    {
+      "instance": "_237847_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237847_/A2",
+      "net": "_185894_",
+      "arrival": 1.212e-09,
+      "slew": 5.266e-11
+    },
+    {
+      "instance": "_237847_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237847_/Y",
+      "net": "_188813_",
+      "arrival": 1.237e-09,
+      "capacitance": 4.590e-16,
+      "slew": 3.328e-11
+    },
+    {
+      "instance": "_237890_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237890_/B",
+      "net": "_188813_",
+      "arrival": 1.237e-09,
+      "slew": 3.328e-11
+    },
+    {
+      "instance": "_237890_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237890_/Y",
+      "net": "_188856_",
+      "arrival": 1.254e-09,
+      "capacitance": 4.675e-16,
+      "slew": 2.702e-11
+    },
+    {
+      "instance": "_237891_",
+      "cell": "NAND5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237891_/E",
+      "net": "_188856_",
+      "arrival": 1.254e-09,
+      "slew": 2.702e-11
+    },
+    {
+      "instance": "_237891_",
+      "cell": "NAND5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237891_/Y",
+      "net": "_188857_",
+      "arrival": 1.275e-09,
+      "capacitance": 4.615e-16,
+      "slew": 2.186e-11
+    },
+    {
+      "instance": "_237892_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237892_/B3",
+      "net": "_188857_",
+      "arrival": 1.275e-09,
+      "slew": 2.186e-11
+    },
+    {
+      "instance": "_237892_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237892_/Y",
+      "net": "_188858_",
+      "arrival": 1.297e-09,
+      "capacitance": 5.130e-16,
+      "slew": 2.590e-11
+    },
+    {
+      "instance": "_238366_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238366_/A",
+      "net": "_188858_",
+      "arrival": 1.297e-09,
+      "slew": 2.590e-11
+    },
+    {
+      "instance": "_238366_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238366_/Y",
+      "net": "_189332_",
+      "arrival": 1.335e-09,
+      "capacitance": 1.022e-15,
+      "slew": 6.971e-11
+    },
+    {
+      "instance": "_238370_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238370_/B1",
+      "net": "_189332_",
+      "arrival": 1.335e-09,
+      "slew": 6.971e-11
+    },
+    {
+      "instance": "_238370_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238370_/Y",
+      "net": "_189336_",
+      "arrival": 1.366e-09,
+      "capacitance": 4.704e-16,
+      "slew": 3.178e-11
+    },
+    {
+      "instance": "_240833_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240833_/B",
+      "net": "_189336_",
+      "arrival": 1.366e-09,
+      "slew": 3.178e-11
+    },
+    {
+      "instance": "_240833_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240833_/Y",
+      "net": "_191799_",
+      "arrival": 1.394e-09,
+      "capacitance": 5.105e-16,
+      "slew": 3.966e-11
+    },
+    {
+      "instance": "_240834_",
+      "cell": "OAI311xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240834_/C1",
+      "net": "_191799_",
+      "arrival": 1.394e-09,
+      "slew": 3.966e-11
+    },
+    {
+      "instance": "_240834_",
+      "cell": "OAI311xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240834_/Y",
+      "net": "_191800_",
+      "arrival": 1.417e-09,
+      "capacitance": 5.130e-16,
+      "slew": 2.704e-11
+    },
+    {
+      "instance": "_254822_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_254822_/A",
+      "net": "_191800_",
+      "arrival": 1.417e-09,
+      "slew": 2.704e-11
+    },
+    {
+      "instance": "_254822_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_254822_/Y",
+      "net": "_205788_",
+      "arrival": 1.466e-09,
+      "capacitance": 1.569e-15,
+      "slew": 9.243e-11
+    },
+    {
+      "instance": "_256722_",
+      "cell": "OR2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256722_/A",
+      "net": "_205788_",
+      "arrival": 1.466e-09,
+      "slew": 9.243e-11
+    },
+    {
+      "instance": "_256722_",
+      "cell": "OR2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256722_/Y",
+      "net": "_207688_",
+      "arrival": 1.510e-09,
+      "capacitance": 3.038e-15,
+      "slew": 1.995e-11
+    },
+    {
+      "instance": "_256723_",
+      "cell": "AND2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256723_/B",
+      "net": "_207688_",
+      "arrival": 1.510e-09,
+      "slew": 1.995e-11
+    },
+    {
+      "instance": "_256723_",
+      "cell": "AND2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256723_/Y",
+      "net": "_207689_",
+      "arrival": 1.540e-09,
+      "capacitance": 3.821e-15,
+      "slew": 2.280e-11
+    },
+    {
+      "instance": "_257070_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257070_/A1",
+      "net": "_207689_",
+      "arrival": 1.540e-09,
+      "slew": 2.280e-11
+    },
+    {
+      "instance": "_257070_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257070_/Y",
+      "net": "_208036_",
+      "arrival": 1.560e-09,
+      "capacitance": 9.558e-16,
+      "slew": 3.373e-11
+    },
+    {
+      "instance": "_257091_",
+      "cell": "OA21x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257091_/A1",
+      "net": "_208036_",
+      "arrival": 1.560e-09,
+      "slew": 3.373e-11
+    },
+    {
+      "instance": "_257091_",
+      "cell": "OA21x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257091_/Y",
+      "net": "_208057_",
+      "arrival": 1.590e-09,
+      "capacitance": 1.147e-15,
+      "slew": 1.153e-11
+    },
+    {
+      "instance": "_257092_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257092_/A",
+      "net": "_208057_",
+      "arrival": 1.590e-09,
+      "slew": 1.153e-11
+    },
+    {
+      "instance": "_257092_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257092_/Y",
+      "net": "_208058_",
+      "arrival": 1.629e-09,
+      "capacitance": 4.161e-15,
+      "slew": 4.521e-11
+    },
+    {
+      "instance": "_257093_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257093_/B",
+      "net": "_208058_",
+      "arrival": 1.629e-09,
+      "slew": 4.521e-11
+    },
+    {
+      "instance": "_257093_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257093_/Y",
+      "net": "_208059_",
+      "arrival": 1.671e-09,
+      "capacitance": 1.843e-15,
+      "slew": 6.373e-11
+    },
+    {
+      "instance": "_257094_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257094_/A",
+      "net": "_208059_",
+      "arrival": 1.671e-09,
+      "slew": 6.373e-11
+    },
+    {
+      "instance": "_257094_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257094_/Y",
+      "net": "_208060_",
+      "arrival": 1.726e-09,
+      "capacitance": 4.465e-15,
+      "slew": 6.255e-11
+    },
+    {
+      "instance": "_389882_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389882_/A2",
+      "net": "_208060_",
+      "arrival": 1.726e-09,
+      "slew": 6.255e-11
+    },
+    {
+      "instance": "_389882_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389882_/Y",
+      "net": "_157276_",
+      "arrival": 1.774e-09,
+      "capacitance": 2.630e-15,
+      "slew": 6.310e-11
+    },
+    {
+      "instance": "_389886_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389886_/A",
+      "net": "_157276_",
+      "arrival": 1.774e-09,
+      "slew": 6.310e-11
+    },
+    {
+      "instance": "_389886_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389886_/Y",
+      "net": "_157280_",
+      "arrival": 1.830e-09,
+      "capacitance": 4.686e-15,
+      "slew": 5.125e-11
+    },
+    {
+      "instance": "_389996_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389996_/D",
+      "net": "_157280_",
+      "arrival": 1.830e-09,
+      "slew": 5.125e-11
+    },
+    {
+      "instance": "_389996_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389996_/Y",
+      "net": "_157373_",
+      "arrival": 1.861e-09,
+      "capacitance": 4.741e-16,
+      "slew": 3.996e-11
+    },
+    {
+      "instance": "_389997_",
+      "cell": "AOI221xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389997_/C",
+      "net": "_157373_",
+      "arrival": 1.861e-09,
+      "slew": 3.996e-11
+    },
+    {
+      "instance": "_389997_",
+      "cell": "AOI221xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389997_/Y",
+      "net": "_157374_",
+      "arrival": 1.878e-09,
+      "capacitance": 2.755e-16,
+      "slew": 3.097e-11
+    },
+    {
+      "instance": "_389998_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389998_/A",
+      "net": "_157374_",
+      "arrival": 1.878e-09,
+      "slew": 3.097e-11
+    },
+    {
+      "instance": "_389998_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389998_/Y",
+      "net": "_049720_",
+      "arrival": 1.898e-09,
+      "capacitance": 5.588e-16,
+      "slew": 2.351e-11
+    },
+    {
+      "instance": "_420160_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420160_/D",
+      "net": "_049720_",
+      "arrival": 1.898e-09,
+      "slew": 2.351e-11
+    }
+  ],
+  "target_clock": "core_clock",
+  "target_clock_edge": "rise",
+  "target_clock_path": [
+    {
+      "instance": "",
+      "cell": "student_top",
+      "verilog_src": "",
+      "pin": "clock",
+      "arrival": 0.000e+00,
+      "capacitance": 9.493e-12,
+      "slew": 0.000e+00
+    },
+    {
+      "instance": "_420160_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420160_/CLK",
+      "net": "clock",
+      "arrival": 0.000e+00,
+      "slew": 0.000e+00
+    }
+  ],
+  "data_arrival_time": 1.898e-09,
+  "crpr": 0.000e+00,
+  "margin": 9.378e-12,
+  "required_time": 1.941e-09,
+  "slack": 4.244e-11
+},
+{
+  "type": "check",
+  "path_group": "core_clock",
+  "path_type": "max",
+  "startpoint": "_420398_/QN",
+  "endpoint": "_419936_/D",
+  "source_clock": "core_clock",
+  "source_clock_edge": "rise",
+  "source_clock_path": [
+    {
+      "instance": "",
+      "cell": "student_top",
+      "verilog_src": "",
+      "pin": "clock",
+      "arrival": 0.000e+00,
+      "capacitance": 1.248e-11,
+      "slew": 0.000e+00
+    },
+    {
+      "instance": "_420398_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420398_/CLK",
+      "net": "clock",
+      "arrival": 0.000e+00,
+      "slew": 0.000e+00
+    }
+  ],
+  "source_path": [
+    {
+      "instance": "_420398_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420398_/QN",
+      "net": "_024460_",
+      "arrival": 7.281e-11,
+      "capacitance": 3.066e-15,
+      "slew": 3.868e-11
+    },
+    {
+      "instance": "_217061_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217061_/A",
+      "net": "_024460_",
+      "arrival": 7.281e-11,
+      "slew": 3.868e-11
+    },
+    {
+      "instance": "_217061_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217061_/Y",
+      "net": "_168151_",
+      "arrival": 1.051e-10,
+      "capacitance": 1.631e-15,
+      "slew": 3.990e-11
+    },
+    {
+      "instance": "_217087_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217087_/C",
+      "net": "_168151_",
+      "arrival": 1.051e-10,
+      "slew": 3.990e-11
+    },
+    {
+      "instance": "_217087_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217087_/Y",
+      "net": "_168177_",
+      "arrival": 1.850e-10,
+      "capacitance": 2.715e-15,
+      "slew": 1.405e-10
+    },
+    {
+      "instance": "_217108_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217108_/A",
+      "net": "_168177_",
+      "arrival": 1.850e-10,
+      "slew": 1.405e-10
+    },
+    {
+      "instance": "_217108_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217108_/Y",
+      "net": "_168198_",
+      "arrival": 2.434e-10,
+      "capacitance": 3.463e-15,
+      "slew": 5.061e-11
+    },
+    {
+      "instance": "_217109_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217109_/A",
+      "net": "_168198_",
+      "arrival": 2.434e-10,
+      "slew": 5.061e-11
+    },
+    {
+      "instance": "_217109_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217109_/Y",
+      "net": "_168199_",
+      "arrival": 2.954e-10,
+      "capacitance": 4.379e-15,
+      "slew": 6.121e-11
+    },
+    {
+      "instance": "_217110_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217110_/B",
+      "net": "_168199_",
+      "arrival": 2.954e-10,
+      "slew": 6.121e-11
+    },
+    {
+      "instance": "_217110_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217110_/Y",
+      "net": "_168200_",
+      "arrival": 3.270e-10,
+      "capacitance": 1.315e-15,
+      "slew": 3.859e-11
+    },
+    {
+      "instance": "_217477_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217477_/A",
+      "net": "_168200_",
+      "arrival": 3.270e-10,
+      "slew": 3.859e-11
+    },
+    {
+      "instance": "_217477_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217477_/Y",
+      "net": "_168567_",
+      "arrival": 3.738e-10,
+      "capacitance": 2.281e-15,
+      "slew": 6.880e-11
+    },
+    {
+      "instance": "_218928_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218928_/A1",
+      "net": "_168567_",
+      "arrival": 3.738e-10,
+      "slew": 6.880e-11
+    },
+    {
+      "instance": "_218928_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218928_/Y",
+      "net": "_170012_",
+      "arrival": 4.159e-10,
+      "capacitance": 1.938e-15,
+      "slew": 5.278e-11
+    },
+    {
+      "instance": "_218930_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218930_/A2",
+      "net": "_170012_",
+      "arrival": 4.159e-10,
+      "slew": 5.278e-11
+    },
+    {
+      "instance": "_218930_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218930_/Y",
+      "net": "_170014_",
+      "arrival": 4.512e-10,
+      "capacitance": 9.642e-16,
+      "slew": 4.381e-11
+    },
+    {
+      "instance": "_219883_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_219883_/B",
+      "net": "_170014_",
+      "arrival": 4.512e-10,
+      "slew": 4.381e-11
+    },
+    {
+      "instance": "_219883_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_219883_/Y",
+      "net": "_170959_",
+      "arrival": 4.740e-10,
+      "capacitance": 9.052e-16,
+      "slew": 3.444e-11
+    },
+    {
+      "instance": "_221731_",
+      "cell": "AOI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221731_/A2",
+      "net": "_170959_",
+      "arrival": 4.740e-10,
+      "slew": 3.444e-11
+    },
+    {
+      "instance": "_221731_",
+      "cell": "AOI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221731_/Y",
+      "net": "_172791_",
+      "arrival": 4.945e-10,
+      "capacitance": 4.777e-16,
+      "slew": 2.588e-11
+    },
+    {
+      "instance": "_221742_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221742_/A1",
+      "net": "_172791_",
+      "arrival": 4.945e-10,
+      "slew": 2.588e-11
+    },
+    {
+      "instance": "_221742_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221742_/Y",
+      "net": "_172802_",
+      "arrival": 5.098e-10,
+      "capacitance": 2.755e-16,
+      "slew": 1.881e-11
+    },
+    {
+      "instance": "_221743_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221743_/A",
+      "net": "_172802_",
+      "arrival": 5.098e-10,
+      "slew": 1.881e-11
+    },
+    {
+      "instance": "_221743_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221743_/Y",
+      "net": "_172803_",
+      "arrival": 5.245e-10,
+      "capacitance": 4.126e-16,
+      "slew": 1.691e-11
+    },
+    {
+      "instance": "_221744_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221744_/B",
+      "net": "_172803_",
+      "arrival": 5.245e-10,
+      "slew": 1.691e-11
+    },
+    {
+      "instance": "_221744_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221744_/Y",
+      "net": "_172804_",
+      "arrival": 5.456e-10,
+      "capacitance": 1.309e-15,
+      "slew": 3.211e-11
+    },
+    {
+      "instance": "_221745_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221745_/A",
+      "net": "_172804_",
+      "arrival": 5.456e-10,
+      "slew": 3.211e-11
+    },
+    {
+      "instance": "_221745_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221745_/Y",
+      "net": "_172805_",
+      "arrival": 5.941e-10,
+      "capacitance": 4.781e-15,
+      "slew": 5.150e-11
+    },
+    {
+      "instance": "_221746_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221746_/A",
+      "net": "_172805_",
+      "arrival": 5.941e-10,
+      "slew": 5.150e-11
+    },
+    {
+      "instance": "_221746_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221746_/Y",
+      "net": "_172806_",
+      "arrival": 6.433e-10,
+      "capacitance": 3.891e-15,
+      "slew": 4.329e-11
+    },
+    {
+      "instance": "_228489_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228489_/A1",
+      "net": "_172806_",
+      "arrival": 6.433e-10,
+      "slew": 4.329e-11
+    },
+    {
+      "instance": "_228489_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228489_/Y",
+      "net": "_179455_",
+      "arrival": 6.865e-10,
+      "capacitance": 1.757e-15,
+      "slew": 6.277e-11
+    },
+    {
+      "instance": "_228495_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228495_/A2",
+      "net": "_179455_",
+      "arrival": 6.865e-10,
+      "slew": 6.277e-11
+    },
+    {
+      "instance": "_228495_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228495_/Y",
+      "net": "_179461_",
+      "arrival": 7.435e-10,
+      "capacitance": 5.430e-15,
+      "slew": 8.005e-11
+    },
+    {
+      "instance": "_228513_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228513_/A1",
+      "net": "_179461_",
+      "arrival": 7.435e-10,
+      "slew": 8.005e-11
+    },
+    {
+      "instance": "_228513_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228513_/Y",
+      "net": "_179479_",
+      "arrival": 8.154e-10,
+      "capacitance": 3.604e-15,
+      "slew": 1.109e-10
+    },
+    {
+      "instance": "_228531_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228531_/A1",
+      "net": "_179479_",
+      "arrival": 8.154e-10,
+      "slew": 1.109e-10
+    },
+    {
+      "instance": "_228531_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228531_/Y",
+      "net": "_179497_",
+      "arrival": 8.562e-10,
+      "capacitance": 1.625e-15,
+      "slew": 4.850e-11
+    },
+    {
+      "instance": "_228543_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228543_/A2",
+      "net": "_179497_",
+      "arrival": 8.562e-10,
+      "slew": 4.850e-11
+    },
+    {
+      "instance": "_228543_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228543_/Y",
+      "net": "_179509_",
+      "arrival": 9.174e-10,
+      "capacitance": 3.366e-15,
+      "slew": 9.816e-11
+    },
+    {
+      "instance": "_228772_",
+      "cell": "OAI31xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228772_/A2",
+      "net": "_179509_",
+      "arrival": 9.174e-10,
+      "slew": 9.816e-11
+    },
+    {
+      "instance": "_228772_",
+      "cell": "OAI31xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228772_/Y",
+      "net": "_179738_",
+      "arrival": 9.650e-10,
+      "capacitance": 2.396e-15,
+      "slew": 6.086e-11
+    },
+    {
+      "instance": "_228820_",
+      "cell": "XNOR2xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228820_/A",
+      "net": "_179738_",
+      "arrival": 9.650e-10,
+      "slew": 6.086e-11
+    },
+    {
+      "instance": "_228820_",
+      "cell": "XNOR2xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228820_/Y",
+      "net": "_179786_",
+      "arrival": 1.003e-09,
+      "capacitance": 1.104e-15,
+      "slew": 3.002e-11
+    },
+    {
+      "instance": "_228822_",
+      "cell": "AO21x1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228822_/A2",
+      "net": "_179786_",
+      "arrival": 1.003e-09,
+      "slew": 3.002e-11
+    },
+    {
+      "instance": "_228822_",
+      "cell": "AO21x1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228822_/Y",
+      "net": "_179788_",
+      "arrival": 1.036e-09,
+      "capacitance": 2.568e-15,
+      "slew": 2.232e-11
+    },
+    {
+      "instance": "_228823_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228823_/A",
+      "net": "_179788_",
+      "arrival": 1.036e-09,
+      "slew": 2.232e-11
+    },
+    {
+      "instance": "_228823_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228823_/Y",
+      "net": "_179789_",
+      "arrival": 1.088e-09,
+      "capacitance": 6.137e-15,
+      "slew": 6.467e-11
+    },
+    {
+      "instance": "_234927_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234927_/A",
+      "net": "_179789_",
+      "arrival": 1.088e-09,
+      "slew": 6.467e-11
+    },
+    {
+      "instance": "_234927_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234927_/Y",
+      "net": "_185893_",
+      "arrival": 1.154e-09,
+      "capacitance": 6.678e-15,
+      "slew": 7.062e-11
+    },
+    {
+      "instance": "_234928_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234928_/A",
+      "net": "_185893_",
+      "arrival": 1.154e-09,
+      "slew": 7.062e-11
+    },
+    {
+      "instance": "_234928_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234928_/Y",
+      "net": "_185894_",
+      "arrival": 1.212e-09,
+      "capacitance": 4.814e-15,
+      "slew": 5.266e-11
+    },
+    {
+      "instance": "_237847_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237847_/A2",
+      "net": "_185894_",
+      "arrival": 1.212e-09,
+      "slew": 5.266e-11
+    },
+    {
+      "instance": "_237847_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237847_/Y",
+      "net": "_188813_",
+      "arrival": 1.237e-09,
+      "capacitance": 4.590e-16,
+      "slew": 3.328e-11
+    },
+    {
+      "instance": "_237890_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237890_/B",
+      "net": "_188813_",
+      "arrival": 1.237e-09,
+      "slew": 3.328e-11
+    },
+    {
+      "instance": "_237890_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237890_/Y",
+      "net": "_188856_",
+      "arrival": 1.254e-09,
+      "capacitance": 4.675e-16,
+      "slew": 2.702e-11
+    },
+    {
+      "instance": "_237891_",
+      "cell": "NAND5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237891_/E",
+      "net": "_188856_",
+      "arrival": 1.254e-09,
+      "slew": 2.702e-11
+    },
+    {
+      "instance": "_237891_",
+      "cell": "NAND5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237891_/Y",
+      "net": "_188857_",
+      "arrival": 1.275e-09,
+      "capacitance": 4.615e-16,
+      "slew": 2.186e-11
+    },
+    {
+      "instance": "_237892_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237892_/B3",
+      "net": "_188857_",
+      "arrival": 1.275e-09,
+      "slew": 2.186e-11
+    },
+    {
+      "instance": "_237892_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237892_/Y",
+      "net": "_188858_",
+      "arrival": 1.297e-09,
+      "capacitance": 5.130e-16,
+      "slew": 2.590e-11
+    },
+    {
+      "instance": "_238366_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238366_/A",
+      "net": "_188858_",
+      "arrival": 1.297e-09,
+      "slew": 2.590e-11
+    },
+    {
+      "instance": "_238366_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238366_/Y",
+      "net": "_189332_",
+      "arrival": 1.335e-09,
+      "capacitance": 1.022e-15,
+      "slew": 6.971e-11
+    },
+    {
+      "instance": "_238370_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238370_/B1",
+      "net": "_189332_",
+      "arrival": 1.335e-09,
+      "slew": 6.971e-11
+    },
+    {
+      "instance": "_238370_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238370_/Y",
+      "net": "_189336_",
+      "arrival": 1.366e-09,
+      "capacitance": 4.704e-16,
+      "slew": 3.178e-11
+    },
+    {
+      "instance": "_240833_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240833_/B",
+      "net": "_189336_",
+      "arrival": 1.366e-09,
+      "slew": 3.178e-11
+    },
+    {
+      "instance": "_240833_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240833_/Y",
+      "net": "_191799_",
+      "arrival": 1.394e-09,
+      "capacitance": 5.105e-16,
+      "slew": 3.966e-11
+    },
+    {
+      "instance": "_240834_",
+      "cell": "OAI311xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240834_/C1",
+      "net": "_191799_",
+      "arrival": 1.394e-09,
+      "slew": 3.966e-11
+    },
+    {
+      "instance": "_240834_",
+      "cell": "OAI311xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240834_/Y",
+      "net": "_191800_",
+      "arrival": 1.417e-09,
+      "capacitance": 5.130e-16,
+      "slew": 2.704e-11
+    },
+    {
+      "instance": "_254822_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_254822_/A",
+      "net": "_191800_",
+      "arrival": 1.417e-09,
+      "slew": 2.704e-11
+    },
+    {
+      "instance": "_254822_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_254822_/Y",
+      "net": "_205788_",
+      "arrival": 1.466e-09,
+      "capacitance": 1.569e-15,
+      "slew": 9.243e-11
+    },
+    {
+      "instance": "_256722_",
+      "cell": "OR2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256722_/A",
+      "net": "_205788_",
+      "arrival": 1.466e-09,
+      "slew": 9.243e-11
+    },
+    {
+      "instance": "_256722_",
+      "cell": "OR2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256722_/Y",
+      "net": "_207688_",
+      "arrival": 1.510e-09,
+      "capacitance": 3.038e-15,
+      "slew": 1.995e-11
+    },
+    {
+      "instance": "_256723_",
+      "cell": "AND2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256723_/B",
+      "net": "_207688_",
+      "arrival": 1.510e-09,
+      "slew": 1.995e-11
+    },
+    {
+      "instance": "_256723_",
+      "cell": "AND2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256723_/Y",
+      "net": "_207689_",
+      "arrival": 1.540e-09,
+      "capacitance": 3.821e-15,
+      "slew": 2.280e-11
+    },
+    {
+      "instance": "_257070_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257070_/A1",
+      "net": "_207689_",
+      "arrival": 1.540e-09,
+      "slew": 2.280e-11
+    },
+    {
+      "instance": "_257070_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257070_/Y",
+      "net": "_208036_",
+      "arrival": 1.560e-09,
+      "capacitance": 9.558e-16,
+      "slew": 3.373e-11
+    },
+    {
+      "instance": "_257091_",
+      "cell": "OA21x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257091_/A1",
+      "net": "_208036_",
+      "arrival": 1.560e-09,
+      "slew": 3.373e-11
+    },
+    {
+      "instance": "_257091_",
+      "cell": "OA21x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257091_/Y",
+      "net": "_208057_",
+      "arrival": 1.590e-09,
+      "capacitance": 1.147e-15,
+      "slew": 1.153e-11
+    },
+    {
+      "instance": "_257092_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257092_/A",
+      "net": "_208057_",
+      "arrival": 1.590e-09,
+      "slew": 1.153e-11
+    },
+    {
+      "instance": "_257092_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257092_/Y",
+      "net": "_208058_",
+      "arrival": 1.629e-09,
+      "capacitance": 4.161e-15,
+      "slew": 4.521e-11
+    },
+    {
+      "instance": "_257093_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257093_/B",
+      "net": "_208058_",
+      "arrival": 1.629e-09,
+      "slew": 4.521e-11
+    },
+    {
+      "instance": "_257093_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257093_/Y",
+      "net": "_208059_",
+      "arrival": 1.671e-09,
+      "capacitance": 1.843e-15,
+      "slew": 6.373e-11
+    },
+    {
+      "instance": "_257094_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257094_/A",
+      "net": "_208059_",
+      "arrival": 1.671e-09,
+      "slew": 6.373e-11
+    },
+    {
+      "instance": "_257094_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257094_/Y",
+      "net": "_208060_",
+      "arrival": 1.726e-09,
+      "capacitance": 4.465e-15,
+      "slew": 6.255e-11
+    },
+    {
+      "instance": "_389882_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389882_/A2",
+      "net": "_208060_",
+      "arrival": 1.726e-09,
+      "slew": 6.255e-11
+    },
+    {
+      "instance": "_389882_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389882_/Y",
+      "net": "_157276_",
+      "arrival": 1.774e-09,
+      "capacitance": 2.630e-15,
+      "slew": 6.310e-11
+    },
+    {
+      "instance": "_389886_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389886_/A",
+      "net": "_157276_",
+      "arrival": 1.774e-09,
+      "slew": 6.310e-11
+    },
+    {
+      "instance": "_389886_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_389886_/Y",
+      "net": "_157280_",
+      "arrival": 1.830e-09,
+      "capacitance": 4.686e-15,
+      "slew": 5.125e-11
+    },
+    {
+      "instance": "_390324_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_390324_/D",
+      "net": "_157280_",
+      "arrival": 1.830e-09,
+      "slew": 5.125e-11
+    },
+    {
+      "instance": "_390324_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_390324_/Y",
+      "net": "_157668_",
+      "arrival": 1.861e-09,
+      "capacitance": 4.741e-16,
+      "slew": 3.997e-11
+    },
+    {
+      "instance": "_390325_",
+      "cell": "AOI221xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_390325_/C",
+      "net": "_157668_",
+      "arrival": 1.861e-09,
+      "slew": 3.997e-11
+    },
+    {
+      "instance": "_390325_",
+      "cell": "AOI221xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_390325_/Y",
+      "net": "_157669_",
+      "arrival": 1.878e-09,
+      "capacitance": 2.755e-16,
+      "slew": 3.064e-11
+    },
+    {
+      "instance": "_390326_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_390326_/A",
+      "net": "_157669_",
+      "arrival": 1.878e-09,
+      "slew": 3.064e-11
+    },
+    {
+      "instance": "_390326_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_390326_/Y",
+      "net": "_049592_",
+      "arrival": 1.898e-09,
+      "capacitance": 5.588e-16,
+      "slew": 2.342e-11
+    },
+    {
+      "instance": "_419936_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_419936_/D",
+      "net": "_049592_",
+      "arrival": 1.898e-09,
+      "slew": 2.342e-11
+    }
+  ],
+  "target_clock": "core_clock",
+  "target_clock_edge": "rise",
+  "target_clock_path": [
+    {
+      "instance": "",
+      "cell": "student_top",
+      "verilog_src": "",
+      "pin": "clock",
+      "arrival": 0.000e+00,
+      "capacitance": 9.493e-12,
+      "slew": 0.000e+00
+    },
+    {
+      "instance": "_419936_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_419936_/CLK",
+      "net": "clock",
+      "arrival": 0.000e+00,
+      "slew": 0.000e+00
+    }
+  ],
+  "data_arrival_time": 1.898e-09,
+  "crpr": 0.000e+00,
+  "margin": 9.374e-12,
+  "required_time": 1.941e-09,
+  "slack": 4.254e-11
+},
+{
+  "type": "check",
+  "path_group": "core_clock",
+  "path_type": "max",
+  "startpoint": "_420398_/QN",
+  "endpoint": "_419990_/D",
+  "source_clock": "core_clock",
+  "source_clock_edge": "rise",
+  "source_clock_path": [
+    {
+      "instance": "",
+      "cell": "student_top",
+      "verilog_src": "",
+      "pin": "clock",
+      "arrival": 0.000e+00,
+      "capacitance": 1.248e-11,
+      "slew": 0.000e+00
+    },
+    {
+      "instance": "_420398_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420398_/CLK",
+      "net": "clock",
+      "arrival": 0.000e+00,
+      "slew": 0.000e+00
+    }
+  ],
+  "source_path": [
+    {
+      "instance": "_420398_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_420398_/QN",
+      "net": "_024460_",
+      "arrival": 7.281e-11,
+      "capacitance": 3.066e-15,
+      "slew": 3.868e-11
+    },
+    {
+      "instance": "_217061_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217061_/A",
+      "net": "_024460_",
+      "arrival": 7.281e-11,
+      "slew": 3.868e-11
+    },
+    {
+      "instance": "_217061_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217061_/Y",
+      "net": "_168151_",
+      "arrival": 1.051e-10,
+      "capacitance": 1.631e-15,
+      "slew": 3.990e-11
+    },
+    {
+      "instance": "_217087_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217087_/C",
+      "net": "_168151_",
+      "arrival": 1.051e-10,
+      "slew": 3.990e-11
+    },
+    {
+      "instance": "_217087_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217087_/Y",
+      "net": "_168177_",
+      "arrival": 1.850e-10,
+      "capacitance": 2.715e-15,
+      "slew": 1.405e-10
+    },
+    {
+      "instance": "_217108_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217108_/A",
+      "net": "_168177_",
+      "arrival": 1.850e-10,
+      "slew": 1.405e-10
+    },
+    {
+      "instance": "_217108_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217108_/Y",
+      "net": "_168198_",
+      "arrival": 2.434e-10,
+      "capacitance": 3.463e-15,
+      "slew": 5.061e-11
+    },
+    {
+      "instance": "_217109_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217109_/A",
+      "net": "_168198_",
+      "arrival": 2.434e-10,
+      "slew": 5.061e-11
+    },
+    {
+      "instance": "_217109_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217109_/Y",
+      "net": "_168199_",
+      "arrival": 2.954e-10,
+      "capacitance": 4.379e-15,
+      "slew": 6.121e-11
+    },
+    {
+      "instance": "_217110_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217110_/B",
+      "net": "_168199_",
+      "arrival": 2.954e-10,
+      "slew": 6.121e-11
+    },
+    {
+      "instance": "_217110_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217110_/Y",
+      "net": "_168200_",
+      "arrival": 3.270e-10,
+      "capacitance": 1.315e-15,
+      "slew": 3.859e-11
+    },
+    {
+      "instance": "_217477_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217477_/A",
+      "net": "_168200_",
+      "arrival": 3.270e-10,
+      "slew": 3.859e-11
+    },
+    {
+      "instance": "_217477_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_217477_/Y",
+      "net": "_168567_",
+      "arrival": 3.738e-10,
+      "capacitance": 2.281e-15,
+      "slew": 6.880e-11
+    },
+    {
+      "instance": "_218928_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218928_/A1",
+      "net": "_168567_",
+      "arrival": 3.738e-10,
+      "slew": 6.880e-11
+    },
+    {
+      "instance": "_218928_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218928_/Y",
+      "net": "_170012_",
+      "arrival": 4.159e-10,
+      "capacitance": 1.938e-15,
+      "slew": 5.278e-11
+    },
+    {
+      "instance": "_218930_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218930_/A2",
+      "net": "_170012_",
+      "arrival": 4.159e-10,
+      "slew": 5.278e-11
+    },
+    {
+      "instance": "_218930_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_218930_/Y",
+      "net": "_170014_",
+      "arrival": 4.512e-10,
+      "capacitance": 9.642e-16,
+      "slew": 4.381e-11
+    },
+    {
+      "instance": "_219883_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_219883_/B",
+      "net": "_170014_",
+      "arrival": 4.512e-10,
+      "slew": 4.381e-11
+    },
+    {
+      "instance": "_219883_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_219883_/Y",
+      "net": "_170959_",
+      "arrival": 4.740e-10,
+      "capacitance": 9.052e-16,
+      "slew": 3.444e-11
+    },
+    {
+      "instance": "_221731_",
+      "cell": "AOI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221731_/A2",
+      "net": "_170959_",
+      "arrival": 4.740e-10,
+      "slew": 3.444e-11
+    },
+    {
+      "instance": "_221731_",
+      "cell": "AOI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221731_/Y",
+      "net": "_172791_",
+      "arrival": 4.945e-10,
+      "capacitance": 4.777e-16,
+      "slew": 2.588e-11
+    },
+    {
+      "instance": "_221742_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221742_/A1",
+      "net": "_172791_",
+      "arrival": 4.945e-10,
+      "slew": 2.588e-11
+    },
+    {
+      "instance": "_221742_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221742_/Y",
+      "net": "_172802_",
+      "arrival": 5.098e-10,
+      "capacitance": 2.755e-16,
+      "slew": 1.881e-11
+    },
+    {
+      "instance": "_221743_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221743_/A",
+      "net": "_172802_",
+      "arrival": 5.098e-10,
+      "slew": 1.881e-11
+    },
+    {
+      "instance": "_221743_",
+      "cell": "INVxp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221743_/Y",
+      "net": "_172803_",
+      "arrival": 5.245e-10,
+      "capacitance": 4.126e-16,
+      "slew": 1.691e-11
+    },
+    {
+      "instance": "_221744_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221744_/B",
+      "net": "_172803_",
+      "arrival": 5.245e-10,
+      "slew": 1.691e-11
+    },
+    {
+      "instance": "_221744_",
+      "cell": "OAI21xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221744_/Y",
+      "net": "_172804_",
+      "arrival": 5.456e-10,
+      "capacitance": 1.309e-15,
+      "slew": 3.211e-11
+    },
+    {
+      "instance": "_221745_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221745_/A",
+      "net": "_172804_",
+      "arrival": 5.456e-10,
+      "slew": 3.211e-11
+    },
+    {
+      "instance": "_221745_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221745_/Y",
+      "net": "_172805_",
+      "arrival": 5.941e-10,
+      "capacitance": 4.781e-15,
+      "slew": 5.150e-11
+    },
+    {
+      "instance": "_221746_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221746_/A",
+      "net": "_172805_",
+      "arrival": 5.941e-10,
+      "slew": 5.150e-11
+    },
+    {
+      "instance": "_221746_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_221746_/Y",
+      "net": "_172806_",
+      "arrival": 6.433e-10,
+      "capacitance": 3.891e-15,
+      "slew": 4.329e-11
+    },
+    {
+      "instance": "_228489_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228489_/A1",
+      "net": "_172806_",
+      "arrival": 6.433e-10,
+      "slew": 4.329e-11
+    },
+    {
+      "instance": "_228489_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228489_/Y",
+      "net": "_179455_",
+      "arrival": 6.865e-10,
+      "capacitance": 1.757e-15,
+      "slew": 6.277e-11
+    },
+    {
+      "instance": "_228495_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228495_/A2",
+      "net": "_179455_",
+      "arrival": 6.865e-10,
+      "slew": 6.277e-11
+    },
+    {
+      "instance": "_228495_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228495_/Y",
+      "net": "_179461_",
+      "arrival": 7.435e-10,
+      "capacitance": 5.430e-15,
+      "slew": 8.005e-11
+    },
+    {
+      "instance": "_228513_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228513_/A1",
+      "net": "_179461_",
+      "arrival": 7.435e-10,
+      "slew": 8.005e-11
+    },
+    {
+      "instance": "_228513_",
+      "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228513_/Y",
+      "net": "_179479_",
+      "arrival": 8.154e-10,
+      "capacitance": 3.604e-15,
+      "slew": 1.109e-10
+    },
+    {
+      "instance": "_228531_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228531_/A1",
+      "net": "_179479_",
+      "arrival": 8.154e-10,
+      "slew": 1.109e-10
+    },
+    {
+      "instance": "_228531_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228531_/Y",
+      "net": "_179497_",
+      "arrival": 8.562e-10,
+      "capacitance": 1.625e-15,
+      "slew": 4.850e-11
+    },
+    {
+      "instance": "_228543_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228543_/A2",
+      "net": "_179497_",
+      "arrival": 8.562e-10,
+      "slew": 4.850e-11
+    },
+    {
+      "instance": "_228543_",
+      "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228543_/Y",
+      "net": "_179509_",
+      "arrival": 9.174e-10,
+      "capacitance": 3.366e-15,
+      "slew": 9.816e-11
+    },
+    {
+      "instance": "_228772_",
+      "cell": "OAI31xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228772_/A2",
+      "net": "_179509_",
+      "arrival": 9.174e-10,
+      "slew": 9.816e-11
+    },
+    {
+      "instance": "_228772_",
+      "cell": "OAI31xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228772_/Y",
+      "net": "_179738_",
+      "arrival": 9.650e-10,
+      "capacitance": 2.396e-15,
+      "slew": 6.086e-11
+    },
+    {
+      "instance": "_228820_",
+      "cell": "XNOR2xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228820_/A",
+      "net": "_179738_",
+      "arrival": 9.650e-10,
+      "slew": 6.086e-11
+    },
+    {
+      "instance": "_228820_",
+      "cell": "XNOR2xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228820_/Y",
+      "net": "_179786_",
+      "arrival": 1.003e-09,
+      "capacitance": 1.104e-15,
+      "slew": 3.002e-11
+    },
+    {
+      "instance": "_228822_",
+      "cell": "AO21x1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228822_/A2",
+      "net": "_179786_",
+      "arrival": 1.003e-09,
+      "slew": 3.002e-11
+    },
+    {
+      "instance": "_228822_",
+      "cell": "AO21x1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228822_/Y",
+      "net": "_179788_",
+      "arrival": 1.036e-09,
+      "capacitance": 2.568e-15,
+      "slew": 2.232e-11
+    },
+    {
+      "instance": "_228823_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228823_/A",
+      "net": "_179788_",
+      "arrival": 1.036e-09,
+      "slew": 2.232e-11
+    },
+    {
+      "instance": "_228823_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_228823_/Y",
+      "net": "_179789_",
+      "arrival": 1.088e-09,
+      "capacitance": 6.137e-15,
+      "slew": 6.467e-11
+    },
+    {
+      "instance": "_234927_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234927_/A",
+      "net": "_179789_",
+      "arrival": 1.088e-09,
+      "slew": 6.467e-11
+    },
+    {
+      "instance": "_234927_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234927_/Y",
+      "net": "_185893_",
+      "arrival": 1.154e-09,
+      "capacitance": 6.678e-15,
+      "slew": 7.062e-11
+    },
+    {
+      "instance": "_234928_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234928_/A",
+      "net": "_185893_",
+      "arrival": 1.154e-09,
+      "slew": 7.062e-11
+    },
+    {
+      "instance": "_234928_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_234928_/Y",
+      "net": "_185894_",
+      "arrival": 1.212e-09,
+      "capacitance": 4.814e-15,
+      "slew": 5.266e-11
+    },
+    {
+      "instance": "_237847_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237847_/A2",
+      "net": "_185894_",
+      "arrival": 1.212e-09,
+      "slew": 5.266e-11
+    },
+    {
+      "instance": "_237847_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237847_/Y",
+      "net": "_188813_",
+      "arrival": 1.237e-09,
+      "capacitance": 4.590e-16,
+      "slew": 3.328e-11
+    },
+    {
+      "instance": "_237890_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237890_/B",
+      "net": "_188813_",
+      "arrival": 1.237e-09,
+      "slew": 3.328e-11
+    },
+    {
+      "instance": "_237890_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237890_/Y",
+      "net": "_188856_",
+      "arrival": 1.254e-09,
+      "capacitance": 4.675e-16,
+      "slew": 2.702e-11
+    },
+    {
+      "instance": "_237891_",
+      "cell": "NAND5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237891_/E",
+      "net": "_188856_",
+      "arrival": 1.254e-09,
+      "slew": 2.702e-11
+    },
+    {
+      "instance": "_237891_",
+      "cell": "NAND5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237891_/Y",
+      "net": "_188857_",
+      "arrival": 1.275e-09,
+      "capacitance": 4.615e-16,
+      "slew": 2.186e-11
+    },
+    {
+      "instance": "_237892_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237892_/B3",
+      "net": "_188857_",
+      "arrival": 1.275e-09,
+      "slew": 2.186e-11
+    },
+    {
+      "instance": "_237892_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_237892_/Y",
+      "net": "_188858_",
+      "arrival": 1.297e-09,
+      "capacitance": 5.130e-16,
+      "slew": 2.590e-11
+    },
+    {
+      "instance": "_238366_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238366_/A",
+      "net": "_188858_",
+      "arrival": 1.297e-09,
+      "slew": 2.590e-11
+    },
+    {
+      "instance": "_238366_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238366_/Y",
+      "net": "_189332_",
+      "arrival": 1.335e-09,
+      "capacitance": 1.022e-15,
+      "slew": 6.971e-11
+    },
+    {
+      "instance": "_238370_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238370_/B1",
+      "net": "_189332_",
+      "arrival": 1.335e-09,
+      "slew": 6.971e-11
+    },
+    {
+      "instance": "_238370_",
+      "cell": "OAI33xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_238370_/Y",
+      "net": "_189336_",
+      "arrival": 1.366e-09,
+      "capacitance": 4.704e-16,
+      "slew": 3.178e-11
+    },
+    {
+      "instance": "_240833_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240833_/B",
+      "net": "_189336_",
+      "arrival": 1.366e-09,
+      "slew": 3.178e-11
+    },
+    {
+      "instance": "_240833_",
+      "cell": "NOR4xp25_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240833_/Y",
+      "net": "_191799_",
+      "arrival": 1.394e-09,
+      "capacitance": 5.105e-16,
+      "slew": 3.966e-11
+    },
+    {
+      "instance": "_240834_",
+      "cell": "OAI311xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240834_/C1",
+      "net": "_191799_",
+      "arrival": 1.394e-09,
+      "slew": 3.966e-11
+    },
+    {
+      "instance": "_240834_",
+      "cell": "OAI311xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_240834_/Y",
+      "net": "_191800_",
+      "arrival": 1.417e-09,
+      "capacitance": 5.130e-16,
+      "slew": 2.704e-11
+    },
+    {
+      "instance": "_254822_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_254822_/A",
+      "net": "_191800_",
+      "arrival": 1.417e-09,
+      "slew": 2.704e-11
+    },
+    {
+      "instance": "_254822_",
+      "cell": "NOR5xp2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_254822_/Y",
+      "net": "_205788_",
+      "arrival": 1.466e-09,
+      "capacitance": 1.569e-15,
+      "slew": 9.243e-11
+    },
+    {
+      "instance": "_256722_",
+      "cell": "OR2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256722_/A",
+      "net": "_205788_",
+      "arrival": 1.466e-09,
+      "slew": 9.243e-11
+    },
+    {
+      "instance": "_256722_",
+      "cell": "OR2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256722_/Y",
+      "net": "_207688_",
+      "arrival": 1.510e-09,
+      "capacitance": 3.038e-15,
+      "slew": 1.995e-11
+    },
+    {
+      "instance": "_256723_",
+      "cell": "AND2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256723_/B",
+      "net": "_207688_",
+      "arrival": 1.510e-09,
+      "slew": 1.995e-11
+    },
+    {
+      "instance": "_256723_",
+      "cell": "AND2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_256723_/Y",
+      "net": "_207689_",
+      "arrival": 1.540e-09,
+      "capacitance": 3.821e-15,
+      "slew": 2.280e-11
+    },
+    {
+      "instance": "_257070_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257070_/A1",
+      "net": "_207689_",
+      "arrival": 1.540e-09,
+      "slew": 2.280e-11
+    },
+    {
+      "instance": "_257070_",
+      "cell": "AOI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257070_/Y",
+      "net": "_208036_",
+      "arrival": 1.560e-09,
+      "capacitance": 9.558e-16,
+      "slew": 3.373e-11
+    },
+    {
+      "instance": "_257091_",
+      "cell": "OA21x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257091_/A1",
+      "net": "_208036_",
+      "arrival": 1.560e-09,
+      "slew": 3.373e-11
+    },
+    {
+      "instance": "_257091_",
+      "cell": "OA21x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257091_/Y",
+      "net": "_208057_",
+      "arrival": 1.590e-09,
+      "capacitance": 1.147e-15,
+      "slew": 1.153e-11
+    },
+    {
+      "instance": "_257092_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257092_/A",
+      "net": "_208057_",
+      "arrival": 1.590e-09,
+      "slew": 1.153e-11
+    },
+    {
+      "instance": "_257092_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257092_/Y",
+      "net": "_208058_",
+      "arrival": 1.629e-09,
+      "capacitance": 4.161e-15,
+      "slew": 4.521e-11
+    },
+    {
+      "instance": "_257093_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257093_/B",
+      "net": "_208058_",
+      "arrival": 1.629e-09,
+      "slew": 4.521e-11
+    },
+    {
+      "instance": "_257093_",
+      "cell": "NAND2xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257093_/Y",
+      "net": "_208059_",
+      "arrival": 1.671e-09,
+      "capacitance": 1.843e-15,
+      "slew": 6.373e-11
+    },
+    {
+      "instance": "_257959_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257959_/A",
+      "net": "_208059_",
+      "arrival": 1.671e-09,
+      "slew": 6.373e-11
+    },
+    {
+      "instance": "_257959_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257959_/Y",
+      "net": "_208916_",
+      "arrival": 1.726e-09,
+      "capacitance": 4.465e-15,
+      "slew": 6.255e-11
+    },
+    {
+      "instance": "_257961_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257961_/A2",
+      "net": "_208916_",
+      "arrival": 1.726e-09,
+      "slew": 6.255e-11
+    },
+    {
+      "instance": "_257961_",
+      "cell": "OAI22xp33_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_257961_/Y",
+      "net": "_208918_",
+      "arrival": 1.771e-09,
+      "capacitance": 2.326e-15,
+      "slew": 5.864e-11
+    },
+    {
+      "instance": "_258456_",
+      "cell": "OR2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_258456_/B",
+      "net": "_208918_",
+      "arrival": 1.771e-09,
+      "slew": 5.864e-11
+    },
+    {
+      "instance": "_258456_",
+      "cell": "OR2x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_258456_/Y",
+      "net": "_209382_",
+      "arrival": 1.808e-09,
+      "capacitance": 1.235e-15,
+      "slew": 1.214e-11
+    },
+    {
+      "instance": "_258457_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_258457_/A",
+      "net": "_209382_",
+      "arrival": 1.808e-09,
+      "slew": 1.214e-11
+    },
+    {
+      "instance": "_258457_",
+      "cell": "HB1xp67_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_258457_/Y",
+      "net": "_209383_",
+      "arrival": 1.849e-09,
+      "capacitance": 4.555e-15,
+      "slew": 4.907e-11
+    },
+    {
+      "instance": "_260262_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_260262_/C",
+      "net": "_209383_",
+      "arrival": 1.849e-09,
+      "slew": 4.907e-11
+    },
+    {
+      "instance": "_260262_",
+      "cell": "OAI211xp5_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_260262_/Y",
+      "net": "_051014_",
+      "arrival": 1.874e-09,
+      "capacitance": 5.727e-16,
+      "slew": 3.589e-11
+    },
+    {
+      "instance": "_260263_",
+      "cell": "OA21x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_260263_/B",
+      "net": "_051014_",
+      "arrival": 1.874e-09,
+      "slew": 3.589e-11
+    },
+    {
+      "instance": "_260263_",
+      "cell": "OA21x2_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_260263_/Y",
+      "net": "_049869_",
+      "arrival": 1.901e-09,
+      "capacitance": 5.588e-16,
+      "slew": 1.043e-11
+    },
+    {
+      "instance": "_419990_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_419990_/D",
+      "net": "_049869_",
+      "arrival": 1.901e-09,
+      "slew": 1.043e-11
+    }
+  ],
+  "target_clock": "core_clock",
+  "target_clock_edge": "rise",
+  "target_clock_path": [
+    {
+      "instance": "",
+      "cell": "student_top",
+      "verilog_src": "",
+      "pin": "clock",
+      "arrival": 0.000e+00,
+      "capacitance": 9.493e-12,
+      "slew": 0.000e+00
+    },
+    {
+      "instance": "_419990_",
+      "cell": "DFFHQNx1_ASAP7_75t_R",
+      "verilog_src": "",
+      "pin": "_419990_/CLK",
+      "net": "clock",
+      "arrival": 0.000e+00,
+      "slew": 0.000e+00
+    }
+  ],
+  "data_arrival_time": 1.901e-09,
+  "crpr": 0.000e+00,
+  "margin": 4.771e-12,
+  "required_time": 1.945e-09,
+  "slack": 4.467e-11
+}
+]
+}

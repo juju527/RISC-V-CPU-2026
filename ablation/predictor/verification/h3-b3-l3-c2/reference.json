@@ -1,0 +1,300 @@
+{
+  "passed": 6,
+  "total": 6,
+  "results": [
+    {
+      "case": "perf_median",
+      "latency": 10,
+      "passed": true,
+      "errors": [],
+      "commits": 6961,
+      "cycles": 8467,
+      "elapsed_seconds": 0.359,
+      "result_only": false,
+      "ooo_evidence": [],
+      "speculation_evidence": [],
+      "prediction_evidence": [],
+      "pipeline_evidence": {},
+      "lsu_evidence": [],
+      "memory_transaction_evidence": {
+        "requests": 2464,
+        "responses": 2463,
+        "maximum_accepted_outstanding": 2,
+        "killed_responses": 27
+      },
+      "recovery_evidence": [],
+      "selective_invariants": {
+        "selective_flushes": 472,
+        "wrapped_preserved_windows": 20,
+        "maximum_kept": 20,
+        "maximum_killed": 21,
+        "same_cycle_older_completion": 0,
+        "same_cycle_older_retirement": 0
+      },
+      "wide_evidence": {},
+      "v7_invariants": {
+        "applicable": true,
+        "selections": 7657,
+        "retries": 0,
+        "late_store_data": 189,
+        "fast_loads": 2061,
+        "maximum_execution_accepts": 3,
+        "dispatch_maximum": 2,
+        "select_maximum": 2,
+        "commit_maximum": 2
+      },
+      "v7_evidence": [],
+      "checks": {
+        "commits": true,
+        "ooo": true,
+        "speculation": true
+      },
+      "image_sha256": "94b9f9dda2be384dd56d8871e5b1f156ac8aea739f20ab49c33357dc4f3be917"
+    },
+    {
+      "case": "perf_multiply",
+      "latency": 10,
+      "passed": true,
+      "errors": [],
+      "commits": 21722,
+      "cycles": 16525,
+      "elapsed_seconds": 0.737,
+      "result_only": false,
+      "ooo_evidence": [],
+      "speculation_evidence": [],
+      "prediction_evidence": [],
+      "pipeline_evidence": {},
+      "lsu_evidence": [],
+      "memory_transaction_evidence": {
+        "requests": 515,
+        "responses": 514,
+        "maximum_accepted_outstanding": 1,
+        "killed_responses": 0
+      },
+      "recovery_evidence": [],
+      "selective_invariants": {
+        "selective_flushes": 641,
+        "wrapped_preserved_windows": 14,
+        "maximum_kept": 29,
+        "maximum_killed": 20,
+        "same_cycle_older_completion": 0,
+        "same_cycle_older_retirement": 0
+      },
+      "wide_evidence": {},
+      "v7_invariants": {
+        "applicable": true,
+        "selections": 21851,
+        "retries": 0,
+        "late_store_data": 0,
+        "fast_loads": 407,
+        "maximum_execution_accepts": 3,
+        "dispatch_maximum": 2,
+        "select_maximum": 2,
+        "commit_maximum": 2
+      },
+      "v7_evidence": [],
+      "checks": {
+        "commits": true,
+        "ooo": true,
+        "speculation": true
+      },
+      "image_sha256": "ffd81f8c9fb75737575528f87f8398980b8ba341e9b52d13a7e72d49a95cf9ce"
+    },
+    {
+      "case": "perf_qsort",
+      "latency": 10,
+      "passed": true,
+      "errors": [],
+      "commits": 139900,
+      "cycles": 130725,
+      "elapsed_seconds": 8.721,
+      "result_only": false,
+      "ooo_evidence": [],
+      "speculation_evidence": [],
+      "prediction_evidence": [],
+      "pipeline_evidence": {},
+      "lsu_evidence": [],
+      "memory_transaction_evidence": {
+        "requests": 52798,
+        "responses": 52797,
+        "maximum_accepted_outstanding": 2,
+        "killed_responses": 4904
+      },
+      "recovery_evidence": [],
+      "selective_invariants": {
+        "selective_flushes": 9756,
+        "wrapped_preserved_windows": 307,
+        "maximum_kept": 31,
+        "maximum_killed": 30,
+        "same_cycle_older_completion": 0,
+        "same_cycle_older_retirement": 0
+      },
+      "wide_evidence": {},
+      "v7_invariants": {
+        "applicable": true,
+        "selections": 159862,
+        "retries": 284,
+        "late_store_data": 962,
+        "fast_loads": 38844,
+        "maximum_execution_accepts": 3,
+        "dispatch_maximum": 2,
+        "select_maximum": 2,
+        "commit_maximum": 2
+      },
+      "v7_evidence": [],
+      "checks": {
+        "commits": true,
+        "ooo": true,
+        "speculation": true
+      },
+      "image_sha256": "724e77c16cc499a27b39a7ba2c6497e8f251e5b1f921c628152e38e64bc689df"
+    },
+    {
+      "case": "perf_rsort",
+      "latency": 10,
+      "passed": true,
+      "errors": [],
+      "commits": 195719,
+      "cycles": 121282,
+      "elapsed_seconds": 10.259,
+      "result_only": false,
+      "ooo_evidence": [],
+      "speculation_evidence": [],
+      "prediction_evidence": [],
+      "pipeline_evidence": {},
+      "lsu_evidence": [],
+      "memory_transaction_evidence": {
+        "requests": 66589,
+        "responses": 66588,
+        "maximum_accepted_outstanding": 2,
+        "killed_responses": 3
+      },
+      "recovery_evidence": [],
+      "selective_invariants": {
+        "selective_flushes": 47,
+        "wrapped_preserved_windows": 15,
+        "maximum_kept": 31,
+        "maximum_killed": 11,
+        "same_cycle_older_completion": 0,
+        "same_cycle_older_retirement": 0
+      },
+      "wide_evidence": {},
+      "v7_invariants": {
+        "applicable": true,
+        "selections": 195815,
+        "retries": 72,
+        "late_store_data": 13344,
+        "fast_loads": 37850,
+        "maximum_execution_accepts": 3,
+        "dispatch_maximum": 2,
+        "select_maximum": 2,
+        "commit_maximum": 2
+      },
+      "v7_evidence": [],
+      "checks": {
+        "commits": true,
+        "ooo": true,
+        "speculation": true
+      },
+      "image_sha256": "e51033effdebdbecbe9527384311c7e6c29ae9dc7779ee4122fd964d4f2b838f"
+    },
+    {
+      "case": "perf_towers",
+      "latency": 10,
+      "passed": true,
+      "errors": [],
+      "commits": 5278,
+      "cycles": 5297,
+      "elapsed_seconds": 0.373,
+      "result_only": false,
+      "ooo_evidence": [],
+      "speculation_evidence": [],
+      "prediction_evidence": [],
+      "pipeline_evidence": {},
+      "lsu_evidence": [],
+      "memory_transaction_evidence": {
+        "requests": 3174,
+        "responses": 3173,
+        "maximum_accepted_outstanding": 3,
+        "killed_responses": 3
+      },
+      "recovery_evidence": [],
+      "selective_invariants": {
+        "selective_flushes": 74,
+        "wrapped_preserved_windows": 29,
+        "maximum_kept": 29,
+        "maximum_killed": 28,
+        "same_cycle_older_completion": 0,
+        "same_cycle_older_retirement": 0
+      },
+      "wide_evidence": {},
+      "v7_invariants": {
+        "applicable": true,
+        "selections": 5339,
+        "retries": 0,
+        "late_store_data": 547,
+        "fast_loads": 1553,
+        "maximum_execution_accepts": 3,
+        "dispatch_maximum": 2,
+        "select_maximum": 2,
+        "commit_maximum": 2
+      },
+      "v7_evidence": [],
+      "checks": {
+        "commits": true,
+        "ooo": true,
+        "speculation": true
+      },
+      "image_sha256": "419ae4f1e80efd4b045afccffefa59cad6bf9395ebd54f947391f6f74f72063e"
+    },
+    {
+      "case": "perf_vvadd",
+      "latency": 10,
+      "passed": true,
+      "errors": [],
+      "commits": 4524,
+      "cycles": 4535,
+      "elapsed_seconds": 0.361,
+      "result_only": false,
+      "ooo_evidence": [],
+      "speculation_evidence": [],
+      "prediction_evidence": [],
+      "pipeline_evidence": {},
+      "lsu_evidence": [],
+      "memory_transaction_evidence": {
+        "requests": 1501,
+        "responses": 1500,
+        "maximum_accepted_outstanding": 2,
+        "killed_responses": 0
+      },
+      "recovery_evidence": [],
+      "selective_invariants": {
+        "selective_flushes": 21,
+        "wrapped_preserved_windows": 7,
+        "maximum_kept": 32,
+        "maximum_killed": 4,
+        "same_cycle_older_completion": 0,
+        "same_cycle_older_retirement": 0
+      },
+      "wide_evidence": {},
+      "v7_invariants": {
+        "applicable": true,
+        "selections": 4539,
+        "retries": 0,
+        "late_store_data": 300,
+        "fast_loads": 1200,
+        "maximum_execution_accepts": 3,
+        "dispatch_maximum": 2,
+        "select_maximum": 2,
+        "commit_maximum": 2
+      },
+      "v7_evidence": [],
+      "checks": {
+        "commits": true,
+        "ooo": true,
+        "speculation": true
+      },
+      "image_sha256": "cb55a0bbc86377fbd49a1de4fe0dbec250b40c74a407c303f6bba1b391caffae"
+    }
+  ]
+}

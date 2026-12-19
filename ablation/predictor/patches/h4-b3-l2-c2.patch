@@ -1,0 +1,67 @@
+--- a/verilog/frontend/fetch_frontend.sv
++++ b/verilog/frontend/fetch_frontend.sv
+@@ -93,7 +93,7 @@
+     logic [BTB_ENTRIES-1:0] btb_valid, btb_conditional;
+     logic [31:0] btb_pc [0:BTB_ENTRIES-1];
+     logic [31:0] btb_target [0:BTB_ENTRIES-1];
+-    logic [1:0] btb_counter [0:BTB_ENTRIES-1];
++    logic [2:0] btb_counter [0:BTB_ENTRIES-1];
+     logic [1:0] btb_ras_action [0:BTB_ENTRIES-1];
+     logic [BW-1:0] lookup_index, redirect_lookup_index, update_index;
+     logic [BTB_ENTRIES-1:0] train_enable;
+@@ -551,7 +551,7 @@
+                 logic [1:0] counters [0:PATTERNS-1];
+                 logic [1:0] chooser;
+                 wire local_taken = counters[history][1];
+-                assign prediction_taken[b] = chooser[1] ? local_taken : btb_counter[b][1];
++                assign prediction_taken[b] = chooser[1] ? local_taken : btb_counter[b][2];
+                 // Local histories train only from retired branches. Recovery
+                 // therefore needs no speculative history checkpoint. The
+                 // chooser changes only when local and bimodal disagree.
+@@ -559,7 +559,7 @@
+                     if (train_enable[b] && train_conditional[b]) begin
+                         if (btb_valid[b] && btb_pc[b] == train_pc && btb_conditional[b]) begin
+                             history <= (history << 1) | HW'(train_taken[b]);
+-                            if (local_taken != btb_counter[b][1]) begin
++                            if (local_taken != btb_counter[b][2]) begin
+                                 if (local_taken == train_taken[b] && chooser != 2'b11)
+                                     chooser <= chooser + 1'b1;
+                                 else if (local_taken != train_taken[b] && chooser != 2'b00)
+@@ -582,7 +582,7 @@
+                     end
+                 end
+             end else begin : bimodal_predictor
+-                assign prediction_taken[b] = btb_counter[b][1];
++                assign prediction_taken[b] = btb_counter[b][2];
+             end
+             always_ff @(posedge clock) begin
+                 if (reset) begin
+@@ -607,13 +607,13 @@
+                     btb_target[b] <= train_target;
+                     btb_ras_action[b] <= train_ras_action;
+                     if (!train_conditional[b])
+-                        btb_counter[b] <= 2'b11;
++                        btb_counter[b] <= 3'b111;
+                     else if (btb_valid[b] && btb_pc[b] == train_pc && btb_conditional[b]) begin
+-                        if (train_taken[b] && btb_counter[b] != 2'b11)
++                        if (train_taken[b] && btb_counter[b] != 3'b111)
+                             btb_counter[b] <= btb_counter[b] + 1'b1;
+-                        else if (!train_taken[b] && btb_counter[b] != 2'b00)
++                        else if (!train_taken[b] && btb_counter[b] != 3'b000)
+                             btb_counter[b] <= btb_counter[b] - 1'b1;
+-                    end else btb_counter[b] <= train_taken[b] ? 2'b10 : 2'b01;
++                    end else btb_counter[b] <= train_taken[b] ? 3'b100 : 3'b011;
+                 end
+             end
+         end
+--- a/verilog/student_top.sv
++++ b/verilog/student_top.sv
+@@ -24,7 +24,7 @@
+     parameter integer FETCH_OUTSTANDING = 4,
+     parameter integer BTB_ENTRIES = 64,
+     parameter integer BTB_INDEX_XOR = 1,
+-    parameter integer LOCAL_HISTORY_BITS = 1,
++    parameter integer LOCAL_HISTORY_BITS = 4,
+     parameter integer REDIRECT_OVERLAP = 1,
+     parameter integer RESPONSE_BYPASS = 1,
+     parameter integer REDIRECT_REQUEST = 1,

@@ -1,0 +1,46 @@
+--- a/verilog/frontend/fetch_frontend.sv
++++ b/verilog/frontend/fetch_frontend.sv
+@@ -549,9 +549,9 @@
+             if (LOCAL_HISTORY_BITS > 0) begin : local_predictor
+                 logic [HW-1:0] history;
+                 logic [1:0] counters [0:PATTERNS-1];
+-                logic [1:0] chooser;
++                logic [2:0] chooser;
+                 wire local_taken = counters[history][1];
+-                assign prediction_taken[b] = chooser[1] ? local_taken : btb_counter[b][1];
++                assign prediction_taken[b] = chooser[2] ? local_taken : btb_counter[b][1];
+                 // Local histories train only from retired branches. Recovery
+                 // therefore needs no speculative history checkpoint. The
+                 // chooser changes only when local and bimodal disagree.
+@@ -560,9 +560,9 @@
+                         if (btb_valid[b] && btb_pc[b] == train_pc && btb_conditional[b]) begin
+                             history <= (history << 1) | HW'(train_taken[b]);
+                             if (local_taken != btb_counter[b][1]) begin
+-                                if (local_taken == train_taken[b] && chooser != 2'b11)
++                                if (local_taken == train_taken[b] && chooser != 3'b111)
+                                     chooser <= chooser + 1'b1;
+-                                else if (local_taken != train_taken[b] && chooser != 2'b00)
++                                else if (local_taken != train_taken[b] && chooser != 3'b000)
+                                     chooser <= chooser - 1'b1;
+                             end
+                             for (integer p = 0; p < PATTERNS; p = p + 1) begin
+@@ -575,7 +575,7 @@
+                             end
+                         end else begin
+                             history <= HW'(train_taken[b]);
+-                            chooser <= 2'b01;
++                            chooser <= 3'b011;
+                             for (integer p = 0; p < PATTERNS; p = p + 1)
+                                 counters[p] <= p == 0 ? (train_taken[b] ? 2'b10 : 2'b00) : 2'b01;
+                         end
+--- a/verilog/student_top.sv
++++ b/verilog/student_top.sv
+@@ -24,7 +24,7 @@
+     parameter integer FETCH_OUTSTANDING = 4,
+     parameter integer BTB_ENTRIES = 64,
+     parameter integer BTB_INDEX_XOR = 1,
+-    parameter integer LOCAL_HISTORY_BITS = 1,
++    parameter integer LOCAL_HISTORY_BITS = 3,
+     parameter integer REDIRECT_OVERLAP = 1,
+     parameter integer RESPONSE_BYPASS = 1,
+     parameter integer REDIRECT_REQUEST = 1,

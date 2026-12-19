@@ -1,0 +1,11 @@
+--- a/verilog/student_top.sv
++++ b/verilog/student_top.sv
+@@ -24,7 +24,7 @@
+     parameter integer FETCH_OUTSTANDING = 4,
+     parameter integer BTB_ENTRIES = 64,
+     parameter integer BTB_INDEX_XOR = 1,
+-    parameter integer LOCAL_HISTORY_BITS = 1,
++    parameter integer LOCAL_HISTORY_BITS = 3,
+     parameter integer REDIRECT_OVERLAP = 1,
+     parameter integer RESPONSE_BYPASS = 1,
+     parameter integer REDIRECT_REQUEST = 1,

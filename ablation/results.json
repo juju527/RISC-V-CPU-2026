@@ -1,37 +1,25 @@
 {
-  "schema_version": 1,
-  "source": "verification/runners/run_ablation.py smoke run",
+  "schema_version": 2,
+  "matrix_sha256": "37d1bc50403d39fdbc679c15ac7b41f4fc633210d563a34386480c35e2371d72",
   "baseline": "baseline",
   "latency": 10,
   "max_cycles": 100000000,
-  "synthesis": "baseline, width-scalar, issue-width-1 completed with local Yosys 0.63 + ABC master + OpenSTA 3.1.0 + ASAP7 RVT TT",
-  "matrix_sha256": "b69a069d69574c20b42b7713d90dfe5efe6f57455736af90705b23b9632bef27",
+  "synth_mode": "all",
   "experiments": [
     {
       "name": "baseline",
       "group": "baseline",
-      "overrides": {},
+      "description": "default V10 configuration",
       "status": "ok",
+      "overrides": {},
       "ipc_geomean": 1.100201368597644,
       "delta_ipc_percent": 0.0,
       "total_cycles": 288847,
       "delta_cycles_percent": 0.0,
-      "area_um2": 33985.03930400453,
+      "area_um2": 34226.892344003216,
       "delta_area_percent": 0.0,
-      "estimated_fmax_mhz": 468.0073126142596,
+      "estimated_fmax_mhz": 513.7982940291018,
       "delta_fmax_percent": 0.0,
-      "synth": {
-        "report": "/home/gifbmp/RISC-V-CPU-2026/build/ablation/synth-run/baseline/synth/opt/report.json",
-        "log": "/home/gifbmp/RISC-V-CPU-2026/build/ablation/synth-run/baseline/synth.log",
-        "area_um2": 33985.03930400453,
-        "logic_area_um2": 22173.307740004537,
-        "combinational_area_um2": 14854.439340004537,
-        "sequential_area_um2": 7318.8684,
-        "sram_area_um2": 11811.731563999994,
-        "estimated_fmax_mhz": 468.0073126142596,
-        "minimum_period_ns": 2.13671875,
-        "worst_setup_slack_ns": -0.136085
-      },
       "benchmarks": [
         {
           "name": "perf_median",
@@ -70,38 +58,56 @@
           "ipc": 0.997574421168688
         }
       ],
-      "error": null
+      "synth": {
+        "report": "ablation/results/baseline/synth/report.json",
+        "log": "ablation/results/baseline/synth/synth.log",
+        "area_um2": 34226.892344003216,
+        "logic_area_um2": 22415.16078000322,
+        "combinational_area_um2": 15096.292380003222,
+        "sequential_area_um2": 7318.8684,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 513.7982940291018,
+        "minimum_period_ns": 1.9462890625,
+        "worst_setup_slack_ns": 0.053848,
+        "timing_report": "ablation/results/baseline/synth/timing.rpt",
+        "critical_paths": "ablation/results/baseline/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_399537_/QN",
+          "endpoint": "_423620_/D"
+        },
+        "student_top_sha256": "e888a5cd144caab30beea96a5a1fea91c359367ccebef0722c8542bc6b448b31",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "23ef202f2661dd01650a125351be80b6dd10b9130b817f998223958170899b74",
+        "mapped_sha256": "36ef64bfe8b14e11f0589ce3f139532c16ae8c513e4a818dd3c5e4844018dfb6",
+        "finished_at": "2026-12-19T12:08:04+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 565.2815862739525,
+      "delta_throughput_percent": 0.0,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": true
     },
     {
       "name": "width-scalar",
       "group": "width",
+      "description": "all four pipeline widths forced to 1",
+      "status": "ok",
       "overrides": {
         "FETCH_WIDTH": 1,
         "RENAME_WIDTH": 1,
         "ISSUE_WIDTH": 1,
         "COMMIT_WIDTH": 1
       },
-      "status": "ok",
       "ipc_geomean": 0.7925518615829138,
       "delta_ipc_percent": -27.963018025224894,
       "total_cycles": 437667,
       "delta_cycles_percent": 51.522086087098,
-      "area_um2": 31264.338402007597,
-      "delta_area_percent": -8.005584097342345,
-      "estimated_fmax_mhz": 473.85469689958353,
-      "delta_fmax_percent": 1.2494215640906914,
-      "synth": {
-        "report": "/home/gifbmp/RISC-V-CPU-2026/build/ablation/synth-run/width-scalar/synth/opt/report.json",
-        "log": "/home/gifbmp/RISC-V-CPU-2026/build/ablation/synth-run/width-scalar/synth.log",
-        "area_um2": 31264.338402007597,
-        "logic_area_um2": 19452.6068400076,
-        "combinational_area_um2": 12243.6716400076,
-        "sequential_area_um2": 7208.9352,
-        "sram_area_um2": 11811.731561999997,
-        "estimated_fmax_mhz": 473.85469689958353,
-        "minimum_period_ns": 2.1103515625,
-        "worst_setup_slack_ns": -0.109945
-      },
+      "area_um2": 31451.45812200761,
+      "delta_area_percent": -8.108928482611367,
+      "estimated_fmax_mhz": 507.6846802181458,
+      "delta_fmax_percent": -1.1898859692612729,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -140,35 +146,138 @@
           "ipc": 0.7174119885823026
         }
       ],
-      "error": null
+      "synth": {
+        "report": "ablation/results/width-scalar/synth/report.json",
+        "log": "ablation/results/width-scalar/synth/synth.log",
+        "area_um2": 31451.45812200761,
+        "logic_area_um2": 19639.726560007613,
+        "combinational_area_um2": 12430.791360007614,
+        "sequential_area_um2": 7208.9352,
+        "sram_area_um2": 11811.731561999997,
+        "estimated_fmax_mhz": 507.6846802181458,
+        "minimum_period_ns": 1.9697265625,
+        "worst_setup_slack_ns": 0.030433,
+        "timing_report": "ablation/results/width-scalar/synth/timing.rpt",
+        "critical_paths": "ablation/results/width-scalar/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "memory.write_back.data_cache.arrays[2].tags.lane_0/rd_out[0]",
+          "endpoint": "_363610_/D"
+        },
+        "student_top_sha256": "09d67fe6ff5f4a11821c42942eecd963d4d28ab7849f68018685afa113d10ee3",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "722882906fc9dea8c19957e7eaea136c77b8c346cb3b6f784770403c52dce4ba",
+        "mapped_sha256": "a3aebe34efb7e04815a3f3724d7f24298d44e7e0c5219d875e0dbdefc1a18aec",
+        "finished_at": "2026-12-19T12:08:22+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 402.36643840401774,
+      "delta_throughput_percent": -28.820175966422013,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "fetch-width-1",
+      "group": "width",
+      "description": "single-instruction fetch width",
+      "status": "ok",
+      "overrides": {
+        "FETCH_WIDTH": 1
+      },
+      "ipc_geomean": 0.823789647831769,
+      "delta_ipc_percent": -25.12373904044486,
+      "total_cycles": 421675,
+      "delta_cycles_percent": 45.98559098761628,
+      "area_um2": 33665.693562004206,
+      "delta_area_percent": -1.63964281757919,
+      "estimated_fmax_mhz": 506.67986145472537,
+      "delta_fmax_percent": -1.385452746165261,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 10052,
+          "ipc": 0.6924990051730999
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 23895,
+          "ipc": 0.9090604729022808
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 170445,
+          "ipc": 0.8207926310540057
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 205002,
+          "ipc": 0.9547175149510736
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 6270,
+          "ipc": 0.8417862838915471
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 6011,
+          "ipc": 0.7526201963067709
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/fetch-width-1/synth/report.json",
+        "log": "ablation/results/fetch-width-1/synth/synth.log",
+        "area_um2": 33665.693562004206,
+        "logic_area_um2": 21853.96200000421,
+        "combinational_area_um2": 14539.75920000421,
+        "sequential_area_um2": 7314.2028,
+        "sram_area_um2": 11811.731561999997,
+        "estimated_fmax_mhz": 506.67986145472537,
+        "minimum_period_ns": 1.9736328125,
+        "worst_setup_slack_ns": 0.027166,
+        "timing_report": "ablation/results/fetch-width-1/synth/timing.rpt",
+        "critical_paths": "ablation/results/fetch-width-1/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_390595_/QN",
+          "endpoint": "_411928_/D"
+        },
+        "student_top_sha256": "0621c3cdf0b967a9238aca6f04511644177104651212461e453dc5393402fb42",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "2725f6cb6dfc30052ea000906e03d6de7a5978bb1fea99e92d042a77c6e15587",
+        "mapped_sha256": "0014512a5555f6b3eaa674500580afe89516138161976076ce12e0d98b30ea28",
+        "finished_at": "2026-12-19T12:21:03+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 417.3976246312377,
+      "delta_throughput_percent": -26.161114254134887,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
     },
     {
       "name": "issue-width-1",
       "group": "width",
+      "description": "single-issue execution",
+      "status": "ok",
       "overrides": {
         "ISSUE_WIDTH": 1
       },
-      "status": "ok",
       "ipc_geomean": 0.7951853152119487,
       "delta_ipc_percent": -27.723656967858503,
       "total_cycles": 435501,
       "delta_cycles_percent": 50.77220812402415,
-      "area_um2": 32590.50604400786,
-      "delta_area_percent": -4.103373980304181,
-      "estimated_fmax_mhz": 469.2942254812099,
-      "delta_fmax_percent": 0.274977085242889,
-      "synth": {
-        "report": "/home/gifbmp/RISC-V-CPU-2026/build/ablation/synth-run/issue-width-1/synth/opt/report.json",
-        "log": "/home/gifbmp/RISC-V-CPU-2026/build/ablation/synth-run/issue-width-1/synth.log",
-        "area_um2": 32590.50604400786,
-        "logic_area_um2": 20778.774480007865,
-        "combinational_area_um2": 13513.268880007865,
-        "sequential_area_um2": 7265.5056,
-        "sram_area_um2": 11811.731563999994,
-        "estimated_fmax_mhz": 469.2942254812099,
-        "minimum_period_ns": 2.130859375,
-        "worst_setup_slack_ns": -0.130831
-      },
+      "area_um2": 32585.650904007976,
+      "delta_area_percent": -4.7951810041638065,
+      "estimated_fmax_mhz": 494.9250845819236,
+      "delta_fmax_percent": -3.673272112131465,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -207,24 +316,53 @@
           "ipc": 0.7185514612452351
         }
       ],
-      "error": null
+      "synth": {
+        "report": "ablation/results/issue-width-1/synth/report.json",
+        "log": "ablation/results/issue-width-1/synth/synth.log",
+        "area_um2": 32585.650904007976,
+        "logic_area_um2": 20773.919340007982,
+        "combinational_area_um2": 13508.413740007982,
+        "sequential_area_um2": 7265.5056,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 494.9250845819236,
+        "minimum_period_ns": 2.0205078125,
+        "worst_setup_slack_ns": -0.019536,
+        "timing_report": "ablation/results/issue-width-1/synth/timing.rpt",
+        "critical_paths": "ablation/results/issue-width-1/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "memory.instruction_cache.per_line_tags.tag_array.lane_0/rd_out[8]",
+          "endpoint": "_369750_/D"
+        },
+        "student_top_sha256": "d4ce9fcf620cf177d7b774f14d6a0c737d912b4d5db0d0b4941254248c4fd512",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "3dfa022aef171ce4a950a9b2bcbb388c23498f7bf0d795e2d94faf99078e0f71",
+        "mapped_sha256": "1aebfb3408b89c272a826413adb2268c6efbf89b719108ac6433be9646c14c96",
+        "finished_at": "2026-12-19T12:07:54+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 393.5571593895773,
+      "delta_throughput_percent": -30.378563720126618,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
     },
     {
       "name": "rename-width-1",
       "group": "width",
+      "description": "single-instruction rename",
+      "status": "ok",
       "overrides": {
         "RENAME_WIDTH": 1
       },
-      "status": "ok",
       "ipc_geomean": 0.7972340817902082,
       "delta_ipc_percent": -27.53743955014424,
       "total_cycles": 435016,
       "delta_cycles_percent": 50.60429916184002,
-      "area_um2": null,
-      "delta_area_percent": null,
-      "estimated_fmax_mhz": null,
-      "delta_fmax_percent": null,
-      "synth": null,
+      "area_um2": 33572.002484002354,
+      "delta_area_percent": -1.9133780929299071,
+      "estimated_fmax_mhz": 495.88377723970945,
+      "delta_fmax_percent": -3.486682808716701,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -263,24 +401,53 @@
           "ipc": 0.7233770386952351
         }
       ],
-      "error": null
+      "synth": {
+        "report": "ablation/results/rename-width-1/synth/report.json",
+        "log": "ablation/results/rename-width-1/synth/synth.log",
+        "area_um2": 33572.002484002354,
+        "logic_area_um2": 21760.27092000236,
+        "combinational_area_um2": 14444.901720002359,
+        "sequential_area_um2": 7315.3692,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 495.88377723970945,
+        "minimum_period_ns": 2.0166015625,
+        "worst_setup_slack_ns": -0.016543,
+        "timing_report": "ablation/results/rename-width-1/synth/timing.rpt",
+        "critical_paths": "ablation/results/rename-width-1/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_386669_/QN",
+          "endpoint": "_391492_/D"
+        },
+        "student_top_sha256": "2478eaa1c8d922b776fe6f72fe0fab6d662ce721d22a525751985ea442fe8ceb",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "d82df2bbbb3d7599c0f3c5279b69b6360b3ec508e934c68552f26b461b1d8c36",
+        "mapped_sha256": "8436aab5f2900aef8e384ea38801a8158c30611434fe32cd9bfef7cea2ca05e6",
+        "finished_at": "2026-12-19T12:22:56+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 395.33544782235987,
+      "delta_throughput_percent": -30.063979188105307,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
     },
     {
       "name": "commit-width-1",
       "group": "width",
+      "description": "single-instruction commit",
+      "status": "ok",
       "overrides": {
         "COMMIT_WIDTH": 1
       },
-      "status": "ok",
       "ipc_geomean": 0.8367493703079707,
       "delta_ipc_percent": -23.945798088351644,
       "total_cycles": 408909,
       "delta_cycles_percent": 41.56595013969333,
-      "area_um2": null,
-      "delta_area_percent": null,
-      "estimated_fmax_mhz": null,
-      "delta_fmax_percent": null,
-      "synth": null,
+      "area_um2": 33753.34852400214,
+      "delta_area_percent": -1.383543136904286,
+      "estimated_fmax_mhz": 492.0711196540125,
+      "delta_fmax_percent": -4.228736184526671,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -319,24 +486,1243 @@
           "ipc": 0.7191225560324273
         }
       ],
-      "error": null
+      "synth": {
+        "report": "ablation/results/commit-width-1/synth/report.json",
+        "log": "ablation/results/commit-width-1/synth/synth.log",
+        "area_um2": 33753.34852400214,
+        "logic_area_um2": 21941.616960002146,
+        "combinational_area_um2": 14622.748560002146,
+        "sequential_area_um2": 7318.8684,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 492.0711196540125,
+        "minimum_period_ns": 2.0322265625,
+        "worst_setup_slack_ns": -0.031347,
+        "timing_report": "ablation/results/commit-width-1/synth/timing.rpt",
+        "critical_paths": "ablation/results/commit-width-1/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_413654_/QN",
+          "endpoint": "_408143_/D"
+        },
+        "student_top_sha256": "090464fd8264b8179ddbc77d2a82ec2f1a9f94657baf04ddaed13685254eeeee",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "7b12f3b787276a02b429bc7201d4c6e81332abdee7ed92b37fd02245ca594780",
+        "mapped_sha256": "f655afca13c65c319f9cd421c47893955f31b7f8cd3fe8b54d82c303d37dcde2",
+        "finished_at": "2026-12-19T12:24:30+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 411.74019951723307,
+      "delta_throughput_percent": -27.161929644442484,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "no-predict",
+      "group": "frontend",
+      "description": "disable BTB and direction prediction",
+      "status": "ok",
+      "overrides": {
+        "PREDICT_ENABLE": 0
+      },
+      "ipc_geomean": 0.8184085788110116,
+      "delta_ipc_percent": -25.612837597704097,
+      "total_cycles": 374747,
+      "delta_cycles_percent": 29.738927529107094,
+      "area_um2": 28909.14352400665,
+      "delta_area_percent": -15.536756204885982,
+      "estimated_fmax_mhz": 496.1240310077519,
+      "delta_fmax_percent": -3.439922480620161,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 11154,
+          "ipc": 0.6240810471579702
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 33479,
+          "ipc": 0.6488246363391977
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 171470,
+          "ipc": 0.8158861608444626
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 146811,
+          "ipc": 1.33313580045092
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5833,
+          "ipc": 0.9048517058117607
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 6000,
+          "ipc": 0.754
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/no-predict/synth/report.json",
+        "log": "ablation/results/no-predict/synth/synth.log",
+        "area_um2": 28909.14352400665,
+        "logic_area_um2": 17097.411960006655,
+        "combinational_area_um2": 11865.233160006655,
+        "sequential_area_um2": 5232.1788,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 496.1240310077519,
+        "minimum_period_ns": 2.015625,
+        "worst_setup_slack_ns": -0.014768,
+        "timing_report": "ablation/results/no-predict/synth/timing.rpt",
+        "critical_paths": "ablation/results/no-predict/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_313807_/QN",
+          "endpoint": "_330928_/D"
+        },
+        "student_top_sha256": "5907c14562efa31a1a4654217324dd6f5f00f89d31b04888af1881ff3296d126",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "47f3ae8c9a29fa1569a48c4f77d310225ffbe9c86b688a14e0189ccd37bcdc14",
+        "mapped_sha256": "8f4db3e70361edc251a0b0f381cb89cdc4b73491fa6e0b465e14938d00b927be",
+        "finished_at": "2026-12-19T12:32:25+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 406.0321631310445,
+      "delta_throughput_percent": -28.171698319876093,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "btb-16",
+      "group": "frontend",
+      "description": "shrink BTB to 16 entries",
+      "status": "ok",
+      "overrides": {
+        "BTB_ENTRIES": 16
+      },
+      "ipc_geomean": 1.0802490417380317,
+      "delta_ipc_percent": -1.8135159098233267,
+      "total_cycles": 291273,
+      "delta_cycles_percent": 0.8398910149663985,
+      "area_um2": 31229.244344005598,
+      "delta_area_percent": -8.758165859375266,
+      "estimated_fmax_mhz": 493.97009165460685,
+      "delta_fmax_percent": -3.8591413410516084,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 9042,
+          "ipc": 0.769851802698518
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 17627,
+          "ipc": 1.2323140636523515
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 133458,
+          "ipc": 1.048269867673725
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121294,
+          "ipc": 1.6135917687602024
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/btb-16/synth/report.json",
+        "log": "ablation/results/btb-16/synth/synth.log",
+        "area_um2": 31229.244344005598,
+        "logic_area_um2": 19417.512780005603,
+        "combinational_area_um2": 13190.394780005603,
+        "sequential_area_um2": 6227.118,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 493.97009165460685,
+        "minimum_period_ns": 2.0244140625,
+        "worst_setup_slack_ns": -0.023912,
+        "timing_report": "ablation/results/btb-16/synth/timing.rpt",
+        "critical_paths": "ablation/results/btb-16/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_351264_/QN",
+          "endpoint": "_369028_/D"
+        },
+        "student_top_sha256": "1ce16893292bb6e5c98b8a2aa2e00c33d43ec136d1f3a772e0b04c6b4e7b3a55",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "0c91957ebdcaae9f74815b53b18f70cce82d54e25222e3db5819ba66b89f5fea",
+        "mapped_sha256": "e90c7b9eb6cc6c6bdf9f493ca3aae8d2e61562def37a081c4a42f90cd45ac5e1",
+        "finished_at": "2026-12-19T12:40:26+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 533.6107181571367,
+      "delta_throughput_percent": -5.602671108672396,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "btb-256",
+      "group": "frontend",
+      "description": "enlarge BTB to 256 entries",
+      "status": "ok",
+      "overrides": {
+        "BTB_ENTRIES": 256
+      },
+      "ipc_geomean": 1.1012909744712867,
+      "delta_ipc_percent": 0.09903694948421027,
+      "total_cycles": 288063,
+      "delta_cycles_percent": -0.27142397186054046,
+      "area_um2": 46216.5220639417,
+      "delta_area_percent": 35.029851963872936,
+      "estimated_fmax_mhz": 498.539435248296,
+      "delta_fmax_percent": -2.969814995131448,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 131611,
+          "ipc": 1.0629810578143164
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/btb-256/synth/report.json",
+        "log": "ablation/results/btb-256/synth/synth.log",
+        "area_um2": 46216.5220639417,
+        "logic_area_um2": 34404.79049994171,
+        "combinational_area_um2": 22718.920499941705,
+        "sequential_area_um2": 11685.87,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 498.539435248296,
+        "minimum_period_ns": 2.005859375,
+        "worst_setup_slack_ns": -0.005321,
+        "timing_report": "ablation/results/btb-256/synth/timing.rpt",
+        "critical_paths": "ablation/results/btb-256/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_606294_/QN",
+          "endpoint": "_636097_/D"
+        },
+        "student_top_sha256": "cd700673e5dda94dc1fa35477031dc520d93111aaf42afe8127a4c456916104c",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "7f787edd0bc75085a0b41c0d11c3fe683a31166c4df1208e1618a0d171bd4769",
+        "mapped_sha256": "0a33e77472c02b3c71733d1d5be8054ed3abc6b46b4f47e7dee7493192fa3a72",
+        "finished_at": "2026-12-19T13:19:19+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 549.0369804569608,
+      "delta_throughput_percent": -2.873719259823737,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "local-history-0",
+      "group": "frontend",
+      "description": "bimodal-only direction prediction",
+      "status": "ok",
+      "overrides": {
+        "LOCAL_HISTORY_BITS": 0
+      },
+      "ipc_geomean": 1.0929925613246536,
+      "delta_ipc_percent": -0.6552261684766747,
+      "total_cycles": 288598,
+      "delta_cycles_percent": -0.08620480738937841,
+      "area_um2": 33717.146384003245,
+      "delta_area_percent": -1.4893141769246276,
+      "estimated_fmax_mhz": 512.0,
+      "delta_fmax_percent": -0.34999999999999476,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8866,
+          "ipc": 0.7851342206180916
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16645,
+          "ipc": 1.3050165214779212
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 131852,
+          "ipc": 1.0610381336650183
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5418,
+          "ipc": 0.9741602067183462
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/local-history-0/synth/report.json",
+        "log": "ablation/results/local-history-0/synth/synth.log",
+        "area_um2": 33717.146384003245,
+        "logic_area_um2": 21905.41482000325,
+        "combinational_area_um2": 14717.183220003251,
+        "sequential_area_um2": 7188.2316,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 512.0,
+        "minimum_period_ns": 1.953125,
+        "worst_setup_slack_ns": 0.047359,
+        "timing_report": "ablation/results/local-history-0/synth/timing.rpt",
+        "critical_paths": "ablation/results/local-history-0/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_390409_/QN",
+          "endpoint": "_409980_/D"
+        },
+        "student_top_sha256": "ab70036618c718c224c68bab9875b8c6260e076acdff507699031436861a9ba8",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "0d20da9acfe97db91eb733fd333ebf515eeee033f6ed8413b2504aec4141aa56",
+        "mapped_sha256": "03ab95ee0d49d5eca7d147cac6e85ee9b94842dd9bae7f03c943cec3c7cae171",
+        "finished_at": "2026-12-19T12:45:36+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 559.6121913982226,
+      "delta_throughput_percent": -1.0029328768869972,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "local-history-2",
+      "group": "frontend",
+      "description": "two-bit local history",
+      "status": "ok",
+      "overrides": {
+        "LOCAL_HISTORY_BITS": 2
+      },
+      "ipc_geomean": 1.100218458197555,
+      "delta_ipc_percent": 0.001553315638269659,
+      "total_cycles": 289164,
+      "delta_cycles_percent": 0.10974668249972286,
+      "area_um2": 34513.49140400236,
+      "delta_area_percent": 0.8373505170105044,
+      "estimated_fmax_mhz": 509.70632155301143,
+      "delta_fmax_percent": -0.7964161274265802,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8670,
+          "ipc": 0.802883506343714
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16645,
+          "ipc": 1.3050165214779212
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132742,
+          "ipc": 1.0539241536213104
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5290,
+          "ipc": 0.9977315689981097
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/local-history-2/synth/report.json",
+        "log": "ablation/results/local-history-2/synth/synth.log",
+        "area_um2": 34513.49140400236,
+        "logic_area_um2": 22701.759840002363,
+        "combinational_area_um2": 15289.579440002362,
+        "sequential_area_um2": 7412.1804,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 509.70632155301143,
+        "minimum_period_ns": 1.9619140625,
+        "worst_setup_slack_ns": 0.038473,
+        "timing_report": "ablation/results/local-history-2/synth/timing.rpt",
+        "critical_paths": "ablation/results/local-history-2/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_428212_/QN",
+          "endpoint": "_417502_/D"
+        },
+        "student_top_sha256": "482d26c0dc5d9eaf0bb374e76736fdbee27ec24c1fed0b42b3b066899b694c9a",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "7a3296d0c8a42c1224f61682ea7da7214b677d05743d6bf5b5e7b377f6e004e3",
+        "mapped_sha256": "14cd0c96d72e4c658caeb5d5c24774dd085e7e22641e15bd86cff4c30138358e",
+        "finished_at": "2026-12-19T12:50:23+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 560.7883032326014,
+      "delta_throughput_percent": -0.7948751826445499,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": true
+    },
+    {
+      "name": "btb-index-plain",
+      "group": "frontend",
+      "description": "plain PC BTB index instead of XOR folding",
+      "status": "ok",
+      "overrides": {
+        "BTB_INDEX_XOR": 0
+      },
+      "ipc_geomean": 1.0999038756393904,
+      "delta_ipc_percent": -0.027039864405253855,
+      "total_cycles": 289062,
+      "delta_cycles_percent": 0.07443386983421174,
+      "area_um2": 34039.23316400439,
+      "delta_area_percent": -0.5482799259504012,
+      "estimated_fmax_mhz": 510.72319201995015,
+      "delta_fmax_percent": -0.5985037406483706,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132610,
+          "ipc": 1.0549732297715104
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/btb-index-plain/synth/report.json",
+        "log": "ablation/results/btb-index-plain/synth/synth.log",
+        "area_um2": 34039.23316400439,
+        "logic_area_um2": 22227.501600004398,
+        "combinational_area_um2": 14908.633200004399,
+        "sequential_area_um2": 7318.8684,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 510.72319201995015,
+        "minimum_period_ns": 1.9580078125,
+        "worst_setup_slack_ns": 0.04214,
+        "timing_report": "ablation/results/btb-index-plain/synth/timing.rpt",
+        "critical_paths": "ablation/results/btb-index-plain/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_420398_/QN",
+          "endpoint": "_420096_/D"
+        },
+        "student_top_sha256": "4c47e76f682f14894217422b7f2f13d9d5c9a8aaf06cb2c818aee79023d5602b",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "6915ef1aae0b7fef374ea7c0d39bcf5145069d72bfd2a4825a893fb40fbcf95a",
+        "mapped_sha256": "fc34b38b6064156b86d72c2b3dbb82f1ceffc890ab694ac3a3401f617405e3a7",
+        "finished_at": "2026-12-19T12:54:43+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 561.7464182816638,
+      "delta_throughput_percent": -0.6253817704536924,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": true
+    },
+    {
+      "name": "redirect-overlap-0",
+      "group": "frontend",
+      "description": "disable new-path overlap with draining fetch",
+      "status": "ok",
+      "overrides": {
+        "REDIRECT_OVERLAP": 0
+      },
+      "ipc_geomean": 1.100201368597644,
+      "delta_ipc_percent": 0.0,
+      "total_cycles": 288847,
+      "delta_cycles_percent": 0.0,
+      "area_um2": 33942.52402400389,
+      "delta_area_percent": -0.8308330103160788,
+      "estimated_fmax_mhz": 480.07501172058136,
+      "delta_fmax_percent": -6.563525550867322,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/redirect-overlap-0/synth/report.json",
+        "log": "ablation/results/redirect-overlap-0/synth/synth.log",
+        "area_um2": 33942.52402400389,
+        "logic_area_um2": 22130.792460003897,
+        "combinational_area_um2": 14811.340860003897,
+        "sequential_area_um2": 7319.4516,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 480.07501172058136,
+        "minimum_period_ns": 2.0830078125,
+        "worst_setup_slack_ns": -0.08267,
+        "timing_report": "ablation/results/redirect-overlap-0/synth/timing.rpt",
+        "critical_paths": "ablation/results/redirect-overlap-0/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_393582_/QN",
+          "endpoint": "_417938_/D"
+        },
+        "student_top_sha256": "906e180b7e7f54cac6b71eaaaa31570d4a4715107e7ba9233a8016e968f5f68b",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "f4ec97bee5bcaa0bd5ad410e2dbe24e0825fc77a58f63d83db9aa72117962b70",
+        "mapped_sha256": "c58992011b5dbe78232a933ea2462842f4530db79b90f13be5ac6418f4bd2b12",
+        "finished_at": "2026-12-19T12:59:44+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 528.1791849245136,
+      "delta_throughput_percent": -6.5635255508673,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "response-bypass-0",
+      "group": "frontend",
+      "description": "disable fetch-response bypass to decode",
+      "status": "ok",
+      "overrides": {
+        "RESPONSE_BYPASS": 0
+      },
+      "ipc_geomean": 1.0873224379243265,
+      "delta_ipc_percent": -1.1705975870338503,
+      "total_cycles": 291017,
+      "delta_cycles_percent": 0.7512627792568338,
+      "area_um2": 33928.19188400208,
+      "delta_area_percent": -0.8727069258844589,
+      "estimated_fmax_mhz": 494.4471269917914,
+      "delta_fmax_percent": -3.766296475132791,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8727,
+          "ipc": 0.7976395095680073
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 17433,
+          "ipc": 1.2460276487122124
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 133659,
+          "ipc": 1.0466934512453332
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121317,
+          "ipc": 1.613285854414468
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5339,
+          "ipc": 0.9885746394455891
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4542,
+          "ipc": 0.9960369881109643
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/response-bypass-0/synth/report.json",
+        "log": "ablation/results/response-bypass-0/synth/synth.log",
+        "area_um2": 33928.19188400208,
+        "logic_area_um2": 22116.460320002083,
+        "combinational_area_um2": 14797.591920002083,
+        "sequential_area_um2": 7318.8684,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 494.4471269917914,
+        "minimum_period_ns": 2.0224609375,
+        "worst_setup_slack_ns": -0.021724,
+        "timing_report": "ablation/results/response-bypass-0/synth/timing.rpt",
+        "critical_paths": "ablation/results/response-bypass-0/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_393497_/QN",
+          "endpoint": "_396360_/D"
+        },
+        "student_top_sha256": "06db59d75bd5a94d854cf7c5bec446d9f25fdded5e43f6cdb9da7e8a69baeee7",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "238ffbcf26dd4f7bf2fee416e45d4d3aa8b68b839615cc385ad1093271ecb311",
+        "mapped_sha256": "9dc830180100e2365b45c6d25381eb1f77d20d9ea8d7c3636a452a203ec9e29f",
+        "finished_at": "2026-12-19T13:01:32+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 537.6234555453937,
+      "delta_throughput_percent": -4.892805886508189,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "redirect-request-0",
+      "group": "frontend",
+      "description": "do not issue the target fetch on the redirect cycle",
+      "status": "ok",
+      "overrides": {
+        "REDIRECT_REQUEST": 0
+      },
+      "ipc_geomean": 1.0896732986395918,
+      "delta_ipc_percent": -0.9569220924958044,
+      "total_cycles": 290619,
+      "delta_cycles_percent": 0.6134735690521254,
+      "area_um2": 33490.42738400493,
+      "delta_area_percent": -2.1517143671599515,
+      "estimated_fmax_mhz": 508.18858560794047,
+      "delta_fmax_percent": -1.091811414392052,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8712,
+          "ipc": 0.7990128558310376
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 17277,
+          "ipc": 1.25727846269607
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 133467,
+          "ipc": 1.0481991803217274
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121284,
+          "ipc": 1.6137248111869662
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5342,
+          "ipc": 0.9880194683639086
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4537,
+          "ipc": 0.997134670487106
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/redirect-request-0/synth/report.json",
+        "log": "ablation/results/redirect-request-0/synth/synth.log",
+        "area_um2": 33490.42738400493,
+        "logic_area_um2": 21678.69582000493,
+        "combinational_area_um2": 14359.82742000493,
+        "sequential_area_um2": 7318.8684,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 508.18858560794047,
+        "minimum_period_ns": 1.9677734375,
+        "worst_setup_slack_ns": 0.032842,
+        "timing_report": "ablation/results/redirect-request-0/synth/timing.rpt",
+        "critical_paths": "ablation/results/redirect-request-0/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_383243_/QN",
+          "endpoint": "_386472_/D"
+        },
+        "student_top_sha256": "8f6a495928116ca4b8a00bf3a53724e9b65eb3402cd9e123fc8b0617e8a28dfd",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "77e31a3c5786291572ea07afc1b2c40bdbc9e2efcbe25c2594e2a93361897614",
+        "mapped_sha256": "521b23a3169f2dc2e3c84dbe989e8f3a46462cc4a45f76048c7d07b827a0d6ce",
+        "finished_at": "2026-12-19T13:08:37+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 553.7595324103931,
+      "delta_throughput_percent": -2.03828572225514,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "fetch-queue-8",
+      "group": "frontend",
+      "description": "halve the instruction FIFO",
+      "status": "ok",
+      "overrides": {
+        "FETCH_QUEUE_DEPTH": 8
+      },
+      "ipc_geomean": 1.0980288833863567,
+      "delta_ipc_percent": -0.1974625076186176,
+      "total_cycles": 289250,
+      "delta_cycles_percent": 0.13952023043342088,
+      "area_um2": 33619.139624003845,
+      "delta_area_percent": -1.7756584906717499,
+      "estimated_fmax_mhz": 496.3645176926806,
+      "delta_fmax_percent": -3.3931168201647988,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8648,
+          "ipc": 0.8049259944495837
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16699,
+          "ipc": 1.3007964548775375
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132550,
+          "ipc": 1.0554507732930969
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121474,
+          "ipc": 1.6112007507779442
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5314,
+          "ipc": 0.9932254422280767
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4565,
+          "ipc": 0.9910186199342825
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/fetch-queue-8/synth/report.json",
+        "log": "ablation/results/fetch-queue-8/synth/synth.log",
+        "area_um2": 33619.139624003845,
+        "logic_area_um2": 21807.408060003854,
+        "combinational_area_um2": 14717.737260003854,
+        "sequential_area_um2": 7089.6708,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 496.3645176926806,
+        "minimum_period_ns": 2.0146484375,
+        "worst_setup_slack_ns": -0.014297,
+        "timing_report": "ablation/results/fetch-queue-8/synth/timing.rpt",
+        "critical_paths": "ablation/results/fetch-queue-8/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_387693_/QN",
+          "endpoint": "_411021_/D"
+        },
+        "student_top_sha256": "13702d2d5d81233eda7a04349dec91626f6c1059d0b92ae41b013e377b8e8f46",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "728f82e32f0283de91e6ada3507fb35a84e3864675170c527e9e8f0692e5480d",
+        "mapped_sha256": "12e7ff4e867dad3823a1359375d83c0b30a5a4934a0c6d52184a28e0359472b9",
+        "finished_at": "2026-12-19T13:10:49+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 545.0225771147016,
+      "delta_throughput_percent": -3.5838791942238823,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "fetch-queue-32",
+      "group": "frontend",
+      "description": "double the instruction FIFO",
+      "status": "ok",
+      "overrides": {
+        "FETCH_QUEUE_DEPTH": 32
+      },
+      "ipc_geomean": 1.1021357186088478,
+      "delta_ipc_percent": 0.17581781539406371,
+      "total_cycles": 288172,
+      "delta_cycles_percent": -0.23368773087482086,
+      "area_um2": 34955.48410400235,
+      "delta_area_percent": 2.1287114023566645,
+      "estimated_fmax_mhz": 485.7685009487666,
+      "delta_fmax_percent": -5.45540796963947,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8568,
+          "ipc": 0.8124416433239963
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16710,
+          "ipc": 1.2999401555954517
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132111,
+          "ipc": 1.0589579974415453
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 120924,
+          "ipc": 1.618528993417353
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5359,
+          "ipc": 0.9848852397835417
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4500,
+          "ipc": 1.0053333333333334
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/fetch-queue-32/synth/report.json",
+        "log": "ablation/results/fetch-queue-32/synth/synth.log",
+        "area_um2": 34955.48410400235,
+        "logic_area_um2": 23143.75254000236,
+        "combinational_area_um2": 15366.780540002359,
+        "sequential_area_um2": 7776.972,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 485.7685009487666,
+        "minimum_period_ns": 2.05859375,
+        "worst_setup_slack_ns": -0.058515,
+        "timing_report": "ablation/results/fetch-queue-32/synth/timing.rpt",
+        "critical_paths": "ablation/results/fetch-queue-32/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_434323_/QN",
+          "endpoint": "_433911_/D"
+        },
+        "student_top_sha256": "593b4494ca7897363fc40c1ffcc0e2f1a4d658ea2367f79e15ae3ba7fb0dc0a0",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "196321b3a9f62aa4ca70d9e669794965d06e5706a5fd748b991961eb112a3e64",
+        "mapped_sha256": "77178f386f10ed179d2884bb635f255c6f02ec3b371fa2338d9d5cee03ad25ce",
+        "finished_at": "2026-12-19T13:17:22+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 535.3828158707116,
+      "delta_throughput_percent": -5.289181733358461,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "fetch-outstanding-2",
+      "group": "frontend",
+      "description": "halve outstanding fetch requests",
+      "status": "ok",
+      "overrides": {
+        "FETCH_OUTSTANDING": 2
+      },
+      "ipc_geomean": 1.100201368597644,
+      "delta_ipc_percent": 0.0,
+      "total_cycles": 288847,
+      "delta_cycles_percent": 0.0,
+      "area_um2": 34024.04080400296,
+      "delta_area_percent": -0.5926671284131269,
+      "estimated_fmax_mhz": 499.7559785261103,
+      "delta_fmax_percent": -2.7330405075646547,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/fetch-outstanding-2/synth/report.json",
+        "log": "ablation/results/fetch-outstanding-2/synth/synth.log",
+        "area_um2": 34024.04080400296,
+        "logic_area_um2": 22212.30924000296,
+        "combinational_area_um2": 14951.46924000296,
+        "sequential_area_um2": 7260.84,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 499.7559785261103,
+        "minimum_period_ns": 2.0009765625,
+        "worst_setup_slack_ns": -0.000689,
+        "timing_report": "ablation/results/fetch-outstanding-2/synth/timing.rpt",
+        "critical_paths": "ablation/results/fetch-outstanding-2/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_397470_/QN",
+          "endpoint": "_421404_/D"
+        },
+        "student_top_sha256": "f909662973d332e0b2a189a4b5b9824dce22353db7a9577523e980fdb34204d0",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "51a29056e68e3fb947042d2b028a57fec5c0086b62e8d942dcbae858bebddb5c",
+        "mapped_sha256": "c959045d4f904e57702c55783e26d5d86d4d9304ebae1ccd21073971474cb4ae",
+        "finished_at": "2026-12-19T13:21:17+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 549.8322115392813,
+      "delta_throughput_percent": -2.7330405075646658,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "fetch-outstanding-8",
+      "group": "frontend",
+      "description": "double outstanding fetch requests",
+      "status": "ok",
+      "overrides": {
+        "FETCH_OUTSTANDING": 8
+      },
+      "ipc_geomean": 1.100201368597644,
+      "delta_ipc_percent": 0.0,
+      "total_cycles": 288847,
+      "delta_cycles_percent": 0.0,
+      "area_um2": 34363.71106400265,
+      "delta_area_percent": 0.39974041062307286,
+      "estimated_fmax_mhz": 507.93650793650795,
+      "delta_fmax_percent": -1.1408730158730118,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/fetch-outstanding-8/synth/report.json",
+        "log": "ablation/results/fetch-outstanding-8/synth/synth.log",
+        "area_um2": 34363.71106400265,
+        "logic_area_um2": 22551.979500002653,
+        "combinational_area_um2": 15117.637500002653,
+        "sequential_area_um2": 7434.342,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 507.93650793650795,
+        "minimum_period_ns": 1.96875,
+        "worst_setup_slack_ns": 0.032178,
+        "timing_report": "ablation/results/fetch-outstanding-8/synth/timing.rpt",
+        "critical_paths": "ablation/results/fetch-outstanding-8/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_403764_/QN",
+          "endpoint": "_425791_/D"
+        },
+        "student_top_sha256": "b799e0c12d35ffc6b0ba207e1fe6da97d00d075f3b7417b1c5fadbed10bc2384",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "5a5bb6c14cf088e00ebba384f7864dc96fb43ee44ba57843819460888d6321eb",
+        "mapped_sha256": "0f20a909b42b224f0b423edc1916a6bb8fc37e9cbf794c1aaaaadee885a3d35c",
+        "finished_at": "2026-12-19T13:28:15+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 558.8324411924541,
+      "delta_throughput_percent": -1.1408730158730007,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": true
+    },
+    {
+      "name": "rob-16",
+      "group": "capacity",
+      "description": "halve the reorder buffer",
+      "status": "ok",
+      "overrides": {
+        "ROB_DEPTH": 16
+      },
+      "ipc_geomean": 1.0725123097718199,
+      "delta_ipc_percent": -2.516726448097184,
+      "total_cycles": 295977,
+      "delta_cycles_percent": 2.468434846129619,
+      "area_um2": 30619.902404006807,
+      "delta_area_percent": -10.538467541089446,
+      "estimated_fmax_mhz": 479.85004686035614,
+      "delta_fmax_percent": -6.6073102155576375,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8666,
+          "ipc": 0.8032540964689592
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16702,
+          "ipc": 1.300562806849479
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132757,
+          "ipc": 1.0538050724255594
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 127500,
+          "ipc": 1.5350509803921568
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5704,
+          "ipc": 0.9253155680224404
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4648,
+          "ipc": 0.9733218588640276
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/rob-16/synth/report.json",
+        "log": "ablation/results/rob-16/synth/synth.log",
+        "area_um2": 30619.902404006807,
+        "logic_area_um2": 18808.170840006813,
+        "combinational_area_um2": 12388.305240006812,
+        "sequential_area_um2": 6419.8656,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 479.85004686035614,
+        "minimum_period_ns": 2.083984375,
+        "worst_setup_slack_ns": -0.08302,
+        "timing_report": "ablation/results/rob-16/synth/timing.rpt",
+        "critical_paths": "ablation/results/rob-16/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_352073_/QN",
+          "endpoint": "_346919_/D"
+        },
+        "student_top_sha256": "357e8649231fc7e1e931c6557af9ab8fd6adb41a381cb05615afad26edf19d5b",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "4ea4cb928e887c44a5a1f5fadfb89333b1ba2e45b0ee5c2d8c8df39888872f4f",
+        "mapped_sha256": "7993f25f721b9cd4c249794a0f3ae1481e46d4a86cafdce84e0d6b85953b290d",
+        "finished_at": "2026-12-19T13:26:57+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 514.6450821023166,
+      "delta_throughput_percent": -8.957748739952043,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
     },
     {
       "name": "rob-64",
       "group": "capacity",
+      "description": "double the reorder buffer",
+      "status": "ok",
       "overrides": {
         "ROB_DEPTH": 64
       },
-      "status": "ok",
       "ipc_geomean": 1.1002050340626794,
       "delta_ipc_percent": 0.00033316310450448583,
       "total_cycles": 288849,
       "delta_cycles_percent": 0.000692408091484964,
-      "area_um2": null,
-      "delta_area_percent": null,
-      "estimated_fmax_mhz": null,
-      "delta_fmax_percent": null,
-      "synth": null,
+      "area_um2": 40803.88660397689,
+      "delta_area_percent": 19.21586743508723,
+      "estimated_fmax_mhz": 384.38438438438436,
+      "delta_fmax_percent": -25.18768768768769,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -375,24 +1761,53 @@
           "ipc": 1.0002210921954455
         }
       ],
-      "error": null
+      "synth": {
+        "report": "ablation/results/rob-64/synth/report.json",
+        "log": "ablation/results/rob-64/synth/synth.log",
+        "area_um2": 40803.88660397689,
+        "logic_area_um2": 28992.155039976893,
+        "combinational_area_um2": 19892.485439976896,
+        "sequential_area_um2": 9099.6696,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 384.38438438438436,
+        "minimum_period_ns": 2.6015625,
+        "worst_setup_slack_ns": -0.600914,
+        "timing_report": "ablation/results/rob-64/synth/timing.rpt",
+        "critical_paths": "ablation/results/rob-64/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_525228_/QN",
+          "endpoint": "_525210_/D"
+        },
+        "student_top_sha256": "9936daed2fbc670164df90504cb917e4e1c1a1ca301c5a97362c7485396e4ffb",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "576b441cc29e6609f6304cd02a954051959560d8aed2e92471d42430e06c3691",
+        "mapped_sha256": "4bcb8fdbdb57e63c1a6098d51ee5f3a61ef6da1e95000ab69cca5ae07d53aeb0",
+        "finished_at": "2026-12-19T13:46:07+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 422.90163471478365,
+      "delta_throughput_percent": -25.18743844066543,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
     },
     {
       "name": "prf-48",
       "group": "capacity",
+      "description": "shrink the physical register file",
+      "status": "ok",
       "overrides": {
         "PRF_SIZE": 48
       },
-      "status": "ok",
       "ipc_geomean": 1.077234671299969,
       "delta_ipc_percent": -2.0874994299406424,
       "total_cycles": 299568,
       "delta_cycles_percent": 3.7116535743836776,
-      "area_um2": null,
-      "delta_area_percent": null,
-      "estimated_fmax_mhz": null,
-      "delta_fmax_percent": null,
-      "synth": null,
+      "area_um2": 33571.75462400502,
+      "delta_area_percent": -1.914102260332673,
+      "estimated_fmax_mhz": 505.18006906758757,
+      "delta_fmax_percent": -1.6773556980759663,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -431,24 +1846,393 @@
           "ipc": 0.9785853341985724
         }
       ],
-      "error": null
+      "synth": {
+        "report": "ablation/results/prf-48/synth/report.json",
+        "log": "ablation/results/prf-48/synth/synth.log",
+        "area_um2": 33571.75462400502,
+        "logic_area_um2": 21760.023060005027,
+        "combinational_area_um2": 14599.785060005026,
+        "sequential_area_um2": 7160.238,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 505.18006906758757,
+        "minimum_period_ns": 1.9794921875,
+        "worst_setup_slack_ns": 0.020909,
+        "timing_report": "ablation/results/prf-48/synth/timing.rpt",
+        "critical_paths": "ablation/results/prf-48/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "memory.write_back.data_cache.arrays[0].tags.lane_0/rd_out[9]",
+          "endpoint": "_410260_/D"
+        },
+        "student_top_sha256": "12f6766603f37a7b2c67a40d9a0c70b08a94e893987b1df1fb735c13eeff212c",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "1f1b6f11991df8a516610998af02b3939ba047710b6c15a9f32860ce848f3c4f",
+        "mapped_sha256": "cb8df12dbf5f5cc50904aa704a49d0412ec138ff8a56c2924362228af5a76a9b",
+        "finished_at": "2026-12-19T13:35:44+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 544.1974856493183,
+      "delta_throughput_percent": -3.729840337381196,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "prf-96",
+      "group": "capacity",
+      "description": "enlarge the physical register file",
+      "status": "ok",
+      "overrides": {
+        "PRF_SIZE": 96
+      },
+      "ipc_geomean": 1.100201368597644,
+      "delta_ipc_percent": 0.0,
+      "total_cycles": 288847,
+      "delta_cycles_percent": 0.0,
+      "area_um2": 35649.44836400116,
+      "delta_area_percent": 4.156252357649959,
+      "estimated_fmax_mhz": 475.61542034370643,
+      "delta_fmax_percent": -7.431490942870411,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/prf-96/synth/report.json",
+        "log": "ablation/results/prf-96/synth/synth.log",
+        "area_um2": 35649.44836400116,
+        "logic_area_um2": 23837.716800001162,
+        "combinational_area_um2": 16073.283600001163,
+        "sequential_area_um2": 7764.4332,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 475.61542034370643,
+        "minimum_period_ns": 2.1025390625,
+        "worst_setup_slack_ns": -0.102085,
+        "timing_report": "ablation/results/prf-96/synth/timing.rpt",
+        "critical_paths": "ablation/results/prf-96/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_447890_/QN",
+          "endpoint": "_445244_/D"
+        },
+        "student_top_sha256": "08f0f41e83bfbbc4d2543dc2869a87bb5c0caa41b55b636076f54aee991d2762",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "1125bb57f6cea68d05f28d43e8119dab86e7603a8e9e40d49137eae856902593",
+        "mapped_sha256": "451644d8803e01154beec22862cdc52bc01dae40ccc60e8c65acf36412d02542",
+        "finished_at": "2026-12-19T13:56:11+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 523.2727363882896,
+      "delta_throughput_percent": -7.431490942870401,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "iq-6",
+      "group": "capacity",
+      "description": "halve the issue queue",
+      "status": "ok",
+      "overrides": {
+        "IQ_DEPTH": 6
+      },
+      "ipc_geomean": 1.0875381612444044,
+      "delta_ipc_percent": -1.1509899655351763,
+      "total_cycles": 293002,
+      "delta_cycles_percent": 1.438477810051686,
+      "area_um2": 31905.260624007507,
+      "delta_area_percent": -6.783063144213486,
+      "estimated_fmax_mhz": 510.46859421734797,
+      "delta_fmax_percent": -0.648055832502481,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132438,
+          "ipc": 1.056343345565472
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 125192,
+          "ipc": 1.5633506933350374
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5516,
+          "ipc": 0.9568527918781726
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4538,
+          "ipc": 0.996914940502424
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/iq-6/synth/report.json",
+        "log": "ablation/results/iq-6/synth/synth.log",
+        "area_um2": 31905.260624007507,
+        "logic_area_um2": 20093.529060007513,
+        "combinational_area_um2": 13154.323860007513,
+        "sequential_area_um2": 6939.2052,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 510.46859421734797,
+        "minimum_period_ns": 1.958984375,
+        "worst_setup_slack_ns": 0.041879,
+        "timing_report": "ablation/results/iq-6/synth/timing.rpt",
+        "critical_paths": "ablation/results/iq-6/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_351858_/QN",
+          "endpoint": "_370829_/D"
+        },
+        "student_top_sha256": "360cd8f5fd35b1da98313dec2730c8e71c2247c0529cc8112c136c446af8d1e3",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "e81e10d038b15023591311c5cde9941fa96967865e0ed1355f18ebae78e0f44f",
+        "mapped_sha256": "52cbc43de1f24fd24f555abf1d766339191905825f312031d4f55ee3f69e3bb4",
+        "finished_at": "2026-12-19T13:36:08+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 555.1540763281506,
+      "delta_throughput_percent": -1.791586740434492,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "iq-16",
+      "group": "capacity",
+      "description": "enlarge the issue queue",
+      "status": "ok",
+      "overrides": {
+        "IQ_DEPTH": 16
+      },
+      "ipc_geomean": 1.1001915089853833,
+      "delta_ipc_percent": -0.0008961643333749159,
+      "total_cycles": 288810,
+      "delta_cycles_percent": -0.012809549692394118,
+      "area_um2": 35655.45532399828,
+      "delta_area_percent": 4.173802767826684,
+      "estimated_fmax_mhz": 481.65569143932265,
+      "delta_fmax_percent": -6.25587958607714,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132396,
+          "ipc": 1.0566784494999848
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121242,
+          "ipc": 1.6142838290361425
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5319,
+          "ipc": 0.9922917841699568
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/iq-16/synth/report.json",
+        "log": "ablation/results/iq-16/synth/synth.log",
+        "area_um2": 35655.45532399828,
+        "logic_area_um2": 23843.723759998287,
+        "combinational_area_um2": 16260.082559998287,
+        "sequential_area_um2": 7583.6412,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 481.65569143932265,
+        "minimum_period_ns": 2.076171875,
+        "worst_setup_slack_ns": -0.075271,
+        "timing_report": "ablation/results/iq-16/synth/timing.rpt",
+        "critical_paths": "ablation/results/iq-16/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_426882_/QN",
+          "endpoint": "_451818_/D"
+        },
+        "student_top_sha256": "518c70e42612f48b3b04d790652c3a19d3d2d266a98762439922fa0802130f7a",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "9eb0d342e7b16852dfdd14f3e1f3d6a5b8f8c7d0890c3061676b50c52c32a601",
+        "mapped_sha256": "eeb5e8ebba60e6a4948014562de1f9b91fbd560d1f295e56ad1c66ed19f557ba",
+        "finished_at": "2026-12-19T13:46:01+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 529.9135019760265,
+      "delta_throughput_percent": -6.25671968744893,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "lsq-8",
+      "group": "capacity",
+      "description": "halve the load/store credit",
+      "status": "ok",
+      "overrides": {
+        "LSQ_DEPTH": 8
+      },
+      "ipc_geomean": 1.086664756568775,
+      "delta_ipc_percent": -1.230375858023447,
+      "total_cycles": 291008,
+      "delta_cycles_percent": 0.7481469428451737,
+      "area_um2": 34103.03524400301,
+      "delta_area_percent": -0.36187071486174505,
+      "estimated_fmax_mhz": 500.7334963325183,
+      "delta_fmax_percent": -2.5427872860635747,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16695,
+          "ipc": 1.3011081162024558
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132400,
+          "ipc": 1.0566465256797584
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 123116,
+          "ipc": 1.589712141395107
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5625,
+          "ipc": 0.9383111111111111
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4548,
+          "ipc": 0.9947229551451188
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/lsq-8/synth/report.json",
+        "log": "ablation/results/lsq-8/synth/synth.log",
+        "area_um2": 34103.03524400301,
+        "logic_area_um2": 22291.30368000302,
+        "combinational_area_um2": 14972.726880003022,
+        "sequential_area_um2": 7318.5768,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 500.7334963325183,
+        "minimum_period_ns": 1.9970703125,
+        "worst_setup_slack_ns": 0.003789,
+        "timing_report": "ablation/results/lsq-8/synth/timing.rpt",
+        "critical_paths": "ablation/results/lsq-8/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "memory.write_back.data_cache.arrays[2].tags.lane_0/rd_out[3]",
+          "endpoint": "_419467_/D"
+        },
+        "student_top_sha256": "296dded18afb17c533fc2710c2b5510dc5f096c9c41f01e68f5c1a72547e0434",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "56a78718d71f2136e84a4d8e466e61e8aa0f8585cc2b8abd190a539c06d253fd",
+        "mapped_sha256": "98f065770c4f77512a9cd48558c7d95fd256c3cea77db3a40bee4c69e3a1df25",
+        "finished_at": "2026-12-19T13:44:41+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 544.1294428980076,
+      "delta_throughput_percent": -3.741877303198393,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
     },
     {
       "name": "lsq-32",
       "group": "capacity",
+      "description": "double the load/store credit",
+      "status": "ok",
       "overrides": {
         "LSQ_DEPTH": 32
       },
-      "status": "ok",
       "ipc_geomean": 1.0998912925141673,
       "delta_ipc_percent": -0.028183575509621583,
       "total_cycles": 288856,
       "delta_cycles_percent": 0.0031158364116601334,
-      "area_um2": null,
-      "delta_area_percent": null,
-      "estimated_fmax_mhz": null,
-      "delta_fmax_percent": null,
-      "synth": null,
+      "area_um2": 34222.29964400374,
+      "delta_area_percent": -0.013418396135167487,
+      "estimated_fmax_mhz": 491.5986557849256,
+      "delta_fmax_percent": -4.320691310609693,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -487,24 +2271,308 @@
           "ipc": 0.997574421168688
         }
       ],
-      "error": null
+      "synth": {
+        "report": "ablation/results/lsq-32/synth/report.json",
+        "log": "ablation/results/lsq-32/synth/synth.log",
+        "area_um2": 34222.29964400374,
+        "logic_area_um2": 22410.568080003744,
+        "combinational_area_um2": 15091.408080003745,
+        "sequential_area_um2": 7319.16,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 491.5986557849256,
+        "minimum_period_ns": 2.0341796875,
+        "worst_setup_slack_ns": -0.033393,
+        "timing_report": "ablation/results/lsq-32/synth/timing.rpt",
+        "critical_paths": "ablation/results/lsq-32/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_400354_/QN",
+          "endpoint": "_403227_/D"
+        },
+        "student_top_sha256": "0ba6084756ae08a21882d10206c5cbf8d909c9baf2014291bf63ad70d99311c4",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "ac9859623d2a871923b5caa966792e4b953e9d9f6e84291abcc7be26e98ddff1",
+        "mapped_sha256": "b426f7f4190bb9cf5d96051877b0545eda63cb2d038c9732f6e5fc461adadc08",
+        "finished_at": "2026-12-19T13:52:38+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 540.705080909509,
+      "delta_throughput_percent": -4.347657160821261,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "mq-8",
+      "group": "capacity",
+      "description": "halve the persistent memory queue",
+      "status": "ok",
+      "overrides": {
+        "MEM_QUEUE_DEPTH": 8
+      },
+      "ipc_geomean": 1.0959168651405866,
+      "delta_ipc_percent": -0.3894290244810805,
+      "total_cycles": 289603,
+      "delta_cycles_percent": 0.2617302585798065,
+      "area_um2": 33340.07842400514,
+      "delta_area_percent": -2.590985798783596,
+      "estimated_fmax_mhz": 506.1789421651013,
+      "delta_fmax_percent": -1.4829461196243177,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16695,
+          "ipc": 1.3011081162024558
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132391,
+          "ipc": 1.0567183569880128
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121945,
+          "ipc": 1.6049776538603469
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5412,
+          "ipc": 0.975240206947524
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4536,
+          "ipc": 0.9973544973544973
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/mq-8/synth/report.json",
+        "log": "ablation/results/mq-8/synth/synth.log",
+        "area_um2": 33340.07842400514,
+        "logic_area_um2": 21528.346860005153,
+        "combinational_area_um2": 14579.518860005152,
+        "sequential_area_um2": 6948.828,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 506.1789421651013,
+        "minimum_period_ns": 1.9755859375,
+        "worst_setup_slack_ns": 0.024776,
+        "timing_report": "ablation/results/mq-8/synth/timing.rpt",
+        "critical_paths": "ablation/results/mq-8/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_383290_/QN",
+          "endpoint": "_405995_/D"
+        },
+        "student_top_sha256": "68a250e2e070e11c99ba20949394017135ae335b2ac866d694807e7b4103959b",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "456e6e4a1002baa739fc62755efa08120f1632bafc1c3c9eb9db775475ad5192",
+        "mapped_sha256": "dcdbc6e2b14ba0d043c4ab6122ec7d3a7d4436c1f8f4b3eff01af6d2ba7ccf64",
+        "finished_at": "2026-12-19T13:54:29+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 554.7300394977561,
+      "delta_throughput_percent": -1.8666001214981631,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "mq-32",
+      "group": "capacity",
+      "description": "double the persistent memory queue",
+      "status": "ok",
+      "overrides": {
+        "MEM_QUEUE_DEPTH": 32
+      },
+      "ipc_geomean": 1.1012830696074856,
+      "delta_ipc_percent": 0.09831845703123232,
+      "total_cycles": 288134,
+      "delta_cycles_percent": -0.24684348461295746,
+      "area_um2": 36130.83622399812,
+      "delta_area_percent": 5.562713263182051,
+      "estimated_fmax_mhz": 478.0578898225957,
+      "delta_fmax_percent": -6.956115779645189,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 120569,
+          "ipc": 1.623294545032305
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/mq-32/synth/report.json",
+        "log": "ablation/results/mq-32/synth/synth.log",
+        "area_um2": 36130.83622399812,
+        "logic_area_um2": 24319.10465999813,
+        "combinational_area_um2": 16261.61345999813,
+        "sequential_area_um2": 8057.4912,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 478.0578898225957,
+        "minimum_period_ns": 2.091796875,
+        "worst_setup_slack_ns": -0.091133,
+        "timing_report": "ablation/results/mq-32/synth/timing.rpt",
+        "critical_paths": "ablation/results/mq-32/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_433137_/QN",
+          "endpoint": "_459840_/D"
+        },
+        "student_top_sha256": "ec5a5eee1ca099181f7d99b0218498ae02fff340689e7060058983d442913e7e",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "16c4a8d7a81bba875349b87be18cb82aa954baf31b8ae948ffec0ac21ec2b530",
+        "mapped_sha256": "083152b714aca8b188418e75a683062147795aea64b6d6526f7ddd5ba870dbeb",
+        "finished_at": "2026-12-19T14:07:44+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 526.4770603539054,
+      "delta_throughput_percent": -6.8646364683178085,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "checkpoints-4",
+      "group": "capacity",
+      "description": "halve branch checkpoints",
+      "status": "ok",
+      "overrides": {
+        "BRANCH_CHECKPOINTS": 4
+      },
+      "ipc_geomean": 1.0916178961613117,
+      "delta_ipc_percent": -0.7801728557448651,
+      "total_cycles": 290061,
+      "delta_cycles_percent": 0.42029171152893063,
+      "area_um2": 33752.72158400246,
+      "delta_area_percent": -1.3853748544712219,
+      "estimated_fmax_mhz": 487.6190476190476,
+      "delta_fmax_percent": -5.095238095238097,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8773,
+          "ipc": 0.7934571982218169
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16702,
+          "ipc": 1.300562806849479
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132912,
+          "ipc": 1.0525761406043097
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121722,
+          "ipc": 1.6079180427531587
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5315,
+          "ipc": 0.993038570084666
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4637,
+          "ipc": 0.9756307957731292
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/checkpoints-4/synth/report.json",
+        "log": "ablation/results/checkpoints-4/synth/synth.log",
+        "area_um2": 33752.72158400246,
+        "logic_area_um2": 21940.990020002468,
+        "combinational_area_um2": 14862.691620002468,
+        "sequential_area_um2": 7078.2984,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 487.6190476190476,
+        "minimum_period_ns": 2.05078125,
+        "worst_setup_slack_ns": -0.049893,
+        "timing_report": "ablation/results/checkpoints-4/synth/timing.rpt",
+        "critical_paths": "ablation/results/checkpoints-4/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_416000_/QN",
+          "endpoint": "_403085_/D"
+        },
+        "student_top_sha256": "cf99960d26cda7182a8ae29ae9f3d4957d1f955513e709d74a2a97e985f0d237",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "024096f1a10e551f1ad751ab75a9a147110022bda709fe66f7a4f004a3b551c2",
+        "mapped_sha256": "a91c264fc956e04ab610983d062f6eb73e127e3ccc233a5eeff9e1b2de6cfded",
+        "finished_at": "2026-12-19T14:01:09+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 532.2936788900872,
+      "delta_throughput_percent": -5.83565928642833,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
     },
     {
       "name": "checkpoints-16",
       "group": "capacity",
+      "description": "double branch checkpoints",
+      "status": "ok",
       "overrides": {
         "BRANCH_CHECKPOINTS": 16
       },
-      "status": "ok",
       "ipc_geomean": 1.1013605405549227,
       "delta_ipc_percent": 0.10535998139651337,
       "total_cycles": 288431,
       "delta_cycles_percent": -0.14402088302803984,
-      "area_um2": null,
-      "delta_area_percent": null,
-      "estimated_fmax_mhz": null,
-      "delta_fmax_percent": null,
-      "synth": null,
+      "area_um2": 34892.54224400304,
+      "delta_area_percent": 1.9448154781614324,
+      "estimated_fmax_mhz": 469.72477064220186,
+      "delta_fmax_percent": -8.577981651376144,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -543,24 +2611,53 @@
           "ipc": 0.9993373094764745
         }
       ],
-      "error": null
+      "synth": {
+        "report": "ablation/results/checkpoints-16/synth/report.json",
+        "log": "ablation/results/checkpoints-16/synth/synth.log",
+        "area_um2": 34892.54224400304,
+        "logic_area_um2": 23080.81068000304,
+        "combinational_area_um2": 15290.42508000304,
+        "sequential_area_um2": 7790.3856,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 469.72477064220186,
+        "minimum_period_ns": 2.12890625,
+        "worst_setup_slack_ns": -0.127998,
+        "timing_report": "ablation/results/checkpoints-16/synth/timing.rpt",
+        "critical_paths": "ablation/results/checkpoints-16/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "memory.instruction_cache.per_line_tags.tag_array.lane_0/rd_out[4]",
+          "endpoint": "_421562_/D"
+        },
+        "student_top_sha256": "af3386ea730d1d4f72d29b783b8fd37287913ce41683ba2d1e1831cdda3cf9c0",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "e36ce4d280985ebb05761068f39682be67b01dd1b0355998ee7fc5153d01dad7",
+        "mapped_sha256": "cdc7cabe284ec08ccb1eb101992e3635bb782e460aa7458e26ea6de2056a63da",
+        "finished_at": "2026-12-19T14:04:18+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 517.3363273065326,
+      "delta_throughput_percent": -8.481659429851696,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": false
     },
     {
       "name": "no-select-load",
       "group": "feature",
+      "description": "disable selection-cycle load admission",
+      "status": "ok",
       "overrides": {
         "SELECT_LOAD": 0
       },
-      "status": "ok",
       "ipc_geomean": 1.0806723846913446,
       "delta_ipc_percent": -1.775037230792731,
       "total_cycles": 298350,
       "delta_cycles_percent": 3.289977046671777,
-      "area_um2": null,
-      "delta_area_percent": null,
-      "estimated_fmax_mhz": null,
-      "delta_fmax_percent": null,
-      "synth": null,
+      "area_um2": 31323.27076400838,
+      "delta_area_percent": -8.483450822270077,
+      "estimated_fmax_mhz": 554.1125541125541,
+      "delta_fmax_percent": 7.846320346320357,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -599,24 +2696,138 @@
           "ipc": 0.9960369881109643
         }
       ],
-      "error": null
+      "synth": {
+        "report": "ablation/results/no-select-load/synth/report.json",
+        "log": "ablation/results/no-select-load/synth/synth.log",
+        "area_um2": 31323.27076400838,
+        "logic_area_um2": 19511.539200008385,
+        "combinational_area_um2": 12304.645200008385,
+        "sequential_area_um2": 7206.894,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 554.1125541125541,
+        "minimum_period_ns": 1.8046875,
+        "worst_setup_slack_ns": 0.195707,
+        "timing_report": "ablation/results/no-select-load/synth/timing.rpt",
+        "critical_paths": "ablation/results/no-select-load/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_360692_/QN",
+          "endpoint": "_353559_/D"
+        },
+        "student_top_sha256": "e4888412e76b99fd8347f96931711e78ede0689b57029750815191a0ffa577dc",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "c5c61e8eed30a999399fdfeee8dc4f4f74395ec4a2e01d797afa6ea5afcde991",
+        "mapped_sha256": "0933fb5315fa3a433db8919e525ebfb56a9a502d6f3920f0a4527887062ef081",
+        "finished_at": "2026-12-19T14:05:26+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 598.8141352402256,
+      "delta_throughput_percent": 5.932008008133183,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "no-execute-redirect",
+      "group": "feature",
+      "description": "disable execute-cycle frontend redirect",
+      "status": "ok",
+      "overrides": {
+        "EXECUTE_REDIRECT": 0
+      },
+      "ipc_geomean": 1.089780786087881,
+      "delta_ipc_percent": -0.9471522947699484,
+      "total_cycles": 290660,
+      "delta_cycles_percent": 0.6276679349274783,
+      "area_um2": 34197.630284003724,
+      "delta_area_percent": -0.08549435252662718,
+      "estimated_fmax_mhz": 485.5381697486961,
+      "delta_fmax_percent": -5.500237079184444,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8712,
+          "ipc": 0.7990128558310376
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 17277,
+          "ipc": 1.25727846269607
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 133513,
+          "ipc": 1.0478380382434669
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121284,
+          "ipc": 1.6137248111869662
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5337,
+          "ipc": 0.9889451002435825
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4537,
+          "ipc": 0.997134670487106
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/no-execute-redirect/synth/report.json",
+        "log": "ablation/results/no-execute-redirect/synth/synth.log",
+        "area_um2": 34197.630284003724,
+        "logic_area_um2": 22385.89872000373,
+        "combinational_area_um2": 15067.03032000373,
+        "sequential_area_um2": 7318.8684,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 485.5381697486961,
+        "minimum_period_ns": 2.0595703125,
+        "worst_setup_slack_ns": -0.058906,
+        "timing_report": "ablation/results/no-execute-redirect/synth/timing.rpt",
+        "critical_paths": "ablation/results/no-execute-redirect/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_398897_/QN",
+          "endpoint": "_416019_/D"
+        },
+        "student_top_sha256": "53c2269f070057bf83aef44fe122d2508ec07d25ffd9e9565d1791948c4c801f",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "c386cd3ed80926c230ef14788e7d990b54db34e20f8a7708ef5d2f394324b9a4",
+        "mapped_sha256": "8398403953908d8205c8078f1dd0d4b4e198158b3db99dc6f01e6b9fcd8ed2eb",
+        "finished_at": "2026-12-19T14:12:15+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 529.1301683044051,
+      "delta_throughput_percent": -6.395293752241093,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
     },
     {
       "name": "no-early-recovery",
       "group": "feature",
+      "description": "recover the backend at commit instead of early",
+      "status": "ok",
       "overrides": {
         "EARLY_RECOVERY": 0
       },
-      "status": "ok",
       "ipc_geomean": 1.0404848985367476,
       "delta_ipc_percent": -5.427776383973515,
       "total_cycles": 308144,
       "delta_cycles_percent": 6.680699470654017,
-      "area_um2": null,
-      "delta_area_percent": null,
-      "estimated_fmax_mhz": null,
-      "delta_fmax_percent": null,
-      "synth": null,
+      "area_um2": 33493.416284003004,
+      "delta_area_percent": -2.142981760155982,
+      "estimated_fmax_mhz": 490.8916586768936,
+      "delta_fmax_percent": -4.45829338446787,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -655,192 +2866,53 @@
           "ipc": 0.9792207792207792
         }
       ],
-      "error": null
+      "synth": {
+        "report": "ablation/results/no-early-recovery/synth/report.json",
+        "log": "ablation/results/no-early-recovery/synth/synth.log",
+        "area_um2": 33493.416284003004,
+        "logic_area_um2": 21681.684720003006,
+        "combinational_area_um2": 14470.708320003007,
+        "sequential_area_um2": 7210.9764,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 490.8916586768936,
+        "minimum_period_ns": 2.037109375,
+        "worst_setup_slack_ns": -0.036834,
+        "timing_report": "ablation/results/no-early-recovery/synth/timing.rpt",
+        "critical_paths": "ablation/results/no-early-recovery/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_383223_/QN",
+          "endpoint": "_388537_/D"
+        },
+        "student_top_sha256": "c13d48a654aaf1b6626c4177b06f03761323049fac6ead98f2624f1668b0cadd",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "88afbbd134a31179d1576ae6ce116dd6b6f8c6705e18c46ddd2ac892b93f8528",
+        "mapped_sha256": "21462b2e0b9e481fe30e716c80d1d4b912017f7121746266a24e58b17b69c9ff",
+        "finished_at": "2026-12-19T14:15:23+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 510.7653576709634,
+      "delta_throughput_percent": -9.64408357299098,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
     },
     {
-      "name": "no-parallel-completion",
+      "name": "no-early-fetch",
       "group": "feature",
-      "overrides": {
-        "PARALLEL_COMPLETION": 0
-      },
+      "description": "disable early fetch after misprediction",
       "status": "ok",
-      "ipc_geomean": 1.0935499015647723,
-      "delta_ipc_percent": -0.6045681474973863,
-      "total_cycles": 293115,
-      "delta_cycles_percent": 1.4775988672203644,
-      "area_um2": null,
-      "delta_area_percent": null,
-      "estimated_fmax_mhz": null,
-      "delta_fmax_percent": null,
-      "synth": null,
-      "benchmarks": [
-        {
-          "name": "perf_median",
-          "instructions": 6961,
-          "cycles": 8646,
-          "ipc": 0.8051121906083738
-        },
-        {
-          "name": "perf_multiply",
-          "instructions": 21722,
-          "cycles": 16694,
-          "ipc": 1.3011860548700132
-        },
-        {
-          "name": "perf_qsort",
-          "instructions": 139900,
-          "cycles": 133180,
-          "ipc": 1.0504580267307404
-        },
-        {
-          "name": "perf_rsort",
-          "instructions": 195719,
-          "cycles": 124744,
-          "ipc": 1.5689652408131853
-        },
-        {
-          "name": "perf_towers",
-          "instructions": 5278,
-          "cycles": 5317,
-          "ipc": 0.9926650366748166
-        },
-        {
-          "name": "perf_vvadd",
-          "instructions": 4524,
-          "cycles": 4534,
-          "ipc": 0.9977944419938244
-        }
-      ],
-      "error": null
-    },
-    {
-      "name": "train-execute",
-      "group": "feature",
       "overrides": {
-        "TRAIN_EXECUTE": 1
+        "EARLY_FETCH": 0
       },
-      "status": "ok",
-      "ipc_geomean": 1.1028801292625752,
-      "delta_ipc_percent": 0.24347912494833146,
-      "total_cycles": 288442,
-      "delta_cycles_percent": -0.14021263852489474,
-      "area_um2": null,
-      "delta_area_percent": null,
-      "estimated_fmax_mhz": null,
-      "delta_fmax_percent": null,
-      "synth": null,
-      "benchmarks": [
-        {
-          "name": "perf_median",
-          "instructions": 6961,
-          "cycles": 8624,
-          "ipc": 0.8071660482374768
-        },
-        {
-          "name": "perf_multiply",
-          "instructions": 21722,
-          "cycles": 16590,
-          "ipc": 1.3093429776974082
-        },
-        {
-          "name": "perf_qsort",
-          "instructions": 139900,
-          "cycles": 132134,
-          "ipc": 1.0587736691540406
-        },
-        {
-          "name": "perf_rsort",
-          "instructions": 195719,
-          "cycles": 121277,
-          "ipc": 1.6138179539401536
-        },
-        {
-          "name": "perf_towers",
-          "instructions": 5278,
-          "cycles": 5273,
-          "ipc": 1.0009482268158543
-        },
-        {
-          "name": "perf_vvadd",
-          "instructions": 4524,
-          "cycles": 4544,
-          "ipc": 0.9955985915492958
-        }
-      ],
-      "error": null
-    },
-    {
-      "name": "icache-line-64",
-      "group": "cache",
-      "overrides": {
-        "ICACHE_LINE_BYTES": 64
-      },
-      "status": "ok",
-      "ipc_geomean": 1.0985250070957095,
-      "delta_ipc_percent": -0.1523686072188002,
-      "total_cycles": 288976,
-      "delta_cycles_percent": 0.04466032190051372,
-      "area_um2": null,
-      "delta_area_percent": null,
-      "estimated_fmax_mhz": null,
-      "delta_fmax_percent": null,
-      "synth": null,
-      "benchmarks": [
-        {
-          "name": "perf_median",
-          "instructions": 6961,
-          "cycles": 8627,
-          "ipc": 0.8068853599165411
-        },
-        {
-          "name": "perf_multiply",
-          "instructions": 21722,
-          "cycles": 16714,
-          "ipc": 1.2996290534880939
-        },
-        {
-          "name": "perf_qsort",
-          "instructions": 139900,
-          "cycles": 132410,
-          "ipc": 1.056566724567631
-        },
-        {
-          "name": "perf_rsort",
-          "instructions": 195719,
-          "cycles": 121335,
-          "ipc": 1.6130465240862075
-        },
-        {
-          "name": "perf_towers",
-          "instructions": 5278,
-          "cycles": 5357,
-          "ipc": 0.9852529400784021
-        },
-        {
-          "name": "perf_vvadd",
-          "instructions": 4524,
-          "cycles": 4533,
-          "ipc": 0.9980145598941098
-        }
-      ],
-      "error": null
-    },
-    {
-      "name": "dcache-1way",
-      "group": "cache",
-      "overrides": {
-        "DCACHE_WAYS": 1
-      },
-      "status": "ok",
       "ipc_geomean": 1.100201368597644,
       "delta_ipc_percent": 0.0,
       "total_cycles": 288847,
       "delta_cycles_percent": 0.0,
-      "area_um2": null,
-      "delta_area_percent": null,
-      "estimated_fmax_mhz": null,
-      "delta_fmax_percent": null,
-      "synth": null,
+      "area_um2": 34226.892344003216,
+      "delta_area_percent": 0.0,
+      "estimated_fmax_mhz": 513.7982940291018,
+      "delta_fmax_percent": 0.0,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -879,25 +2951,1244 @@
           "ipc": 0.997574421168688
         }
       ],
-      "error": null
+      "synth": {
+        "report": "ablation/results/no-early-fetch/synth/report.json",
+        "log": "ablation/results/no-early-fetch/synth/synth.log",
+        "area_um2": 34226.892344003216,
+        "logic_area_um2": 22415.16078000322,
+        "combinational_area_um2": 15096.292380003222,
+        "sequential_area_um2": 7318.8684,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 513.7982940291018,
+        "minimum_period_ns": 1.9462890625,
+        "worst_setup_slack_ns": 0.053848,
+        "timing_report": "ablation/results/no-early-fetch/synth/timing.rpt",
+        "critical_paths": "ablation/results/no-early-fetch/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_399537_/QN",
+          "endpoint": "_423620_/D"
+        },
+        "student_top_sha256": "1df7f79ee7425455d1d4765c161f96f899c173f8019db2851ea75608769b712a",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "f04cacef80510b050af4dbf9a576d40cebce4d88e9f3b6c79018be9345da211c",
+        "mapped_sha256": "36ef64bfe8b14e11f0589ce3f139532c16ae8c513e4a818dd3c5e4844018dfb6",
+        "finished_at": "2026-12-19T14:19:16+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 565.2815862739525,
+      "delta_throughput_percent": 0.0,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": true
+    },
+    {
+      "name": "no-load-request-bypass",
+      "group": "feature",
+      "description": "route new loads through the memory queue",
+      "status": "ok",
+      "overrides": {
+        "LOAD_REQUEST_BYPASS": 0
+      },
+      "ipc_geomean": 1.0890592322960404,
+      "delta_ipc_percent": -1.0127360881041048,
+      "total_cycles": 293713,
+      "delta_cycles_percent": 1.6846288865731696,
+      "area_um2": 34307.15524400233,
+      "delta_area_percent": 0.23450244676734844,
+      "estimated_fmax_mhz": 506.1789421651013,
+      "delta_fmax_percent": -1.4829461196243177,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8765,
+          "ipc": 0.7941814033086138
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16743,
+          "ipc": 1.2973780087200621
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 137041,
+          "ipc": 1.0208623696557964
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121273,
+          "ipc": 1.6138711831982386
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5350,
+          "ipc": 0.9865420560747663
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4541,
+          "ipc": 0.9962563312045805
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/no-load-request-bypass/synth/report.json",
+        "log": "ablation/results/no-load-request-bypass/synth/synth.log",
+        "area_um2": 34307.15524400233,
+        "logic_area_um2": 22495.423680002335,
+        "combinational_area_um2": 15176.555280002336,
+        "sequential_area_um2": 7318.8684,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 506.1789421651013,
+        "minimum_period_ns": 1.9755859375,
+        "worst_setup_slack_ns": 0.024476,
+        "timing_report": "ablation/results/no-load-request-bypass/synth/timing.rpt",
+        "critical_paths": "ablation/results/no-load-request-bypass/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_401247_/QN",
+          "endpoint": "_425495_/D"
+        },
+        "student_top_sha256": "0321465f0fe97d32ee9442a7318734af59cdffff6a59d9504de0a460dc7b0538",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "0ec8523a560727a930f6a15d052580da93c6ebf79c19ade85fbe637a53ee7bca",
+        "mapped_sha256": "6def8501d9f16489c27b5009d1ef3b2c7da9889a0f25fb150964cbf25f41600f",
+        "finished_at": "2026-12-19T14:24:31+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 551.2588501587471,
+      "delta_throughput_percent": -2.4806638772078338,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "no-parallel-store",
+      "group": "feature",
+      "description": "serialize load and store enqueue",
+      "status": "ok",
+      "overrides": {
+        "PARALLEL_STORE_ENQUEUE": 0
+      },
+      "ipc_geomean": 1.0838968283434376,
+      "delta_ipc_percent": -1.4819596411690283,
+      "total_cycles": 289940,
+      "delta_cycles_percent": 0.37840102199433456,
+      "area_um2": 34159.882664002485,
+      "delta_area_percent": -0.19578078934902043,
+      "estimated_fmax_mhz": 488.0838894184938,
+      "delta_fmax_percent": -5.0047664442326,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8448,
+          "ipc": 0.8239820075757576
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16685,
+          "ipc": 1.3018879232843872
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 130723,
+          "ipc": 1.070201877251899
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 123724,
+          "ipc": 1.5819000355630273
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5480,
+          "ipc": 0.9631386861313869
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4880,
+          "ipc": 0.9270491803278689
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/no-parallel-store/synth/report.json",
+        "log": "ablation/results/no-parallel-store/synth/synth.log",
+        "area_um2": 34159.882664002485,
+        "logic_area_um2": 22348.15110000249,
+        "combinational_area_um2": 15029.282700002492,
+        "sequential_area_um2": 7318.8684,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 488.0838894184938,
+        "minimum_period_ns": 2.048828125,
+        "worst_setup_slack_ns": -0.047951,
+        "timing_report": "ablation/results/no-parallel-store/synth/timing.rpt",
+        "critical_paths": "ablation/results/no-parallel-store/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_422138_/QN",
+          "endpoint": "_421964_/D"
+        },
+        "student_top_sha256": "352753476d6d539b1bf64ee6c48d6c5ccae6225d386800c47db13eda9a0568b2",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "82981a0d838ad597fac29faf364373a3003442488650991c1af664150927d4da",
+        "mapped_sha256": "a67bd603535edf81a1d2f99bac1598278d1114e5ee5114b8df857419d74eaa9a",
+        "finished_at": "2026-12-19T14:28:59+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 529.0325797062345,
+      "delta_throughput_percent": -6.412557466563329,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "no-parallel-completion",
+      "group": "feature",
+      "description": "share the A-lane completion port",
+      "status": "ok",
+      "overrides": {
+        "PARALLEL_COMPLETION": 0
+      },
+      "ipc_geomean": 1.0935499015647723,
+      "delta_ipc_percent": -0.6045681474973863,
+      "total_cycles": 293115,
+      "delta_cycles_percent": 1.4775988672203644,
+      "area_um2": 33267.51376400379,
+      "delta_area_percent": -2.8029964577474087,
+      "estimated_fmax_mhz": 476.7225325884544,
+      "delta_fmax_percent": -7.216014897579138,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8646,
+          "ipc": 0.8051121906083738
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 133180,
+          "ipc": 1.0504580267307404
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 124744,
+          "ipc": 1.5689652408131853
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4534,
+          "ipc": 0.9977944419938244
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/no-parallel-completion/synth/report.json",
+        "log": "ablation/results/no-parallel-completion/synth/synth.log",
+        "area_um2": 33267.51376400379,
+        "logic_area_um2": 21455.782200003792,
+        "combinational_area_um2": 14136.913800003793,
+        "sequential_area_um2": 7318.8684,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 476.7225325884544,
+        "minimum_period_ns": 2.09765625,
+        "worst_setup_slack_ns": -0.097309,
+        "timing_report": "ablation/results/no-parallel-completion/synth/timing.rpt",
+        "critical_paths": "ablation/results/no-parallel-completion/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "memory.write_back.data_cache.arrays[2].tags.lane_0/rd_out[6]",
+          "endpoint": "_382100_/D"
+        },
+        "student_top_sha256": "13a8f6920a9cf719495e3f3e9bf4bccb8a396b5e6bc13b0eb22a62afa94105cb",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "07c3fb2f5644a5befabb366352561bf1a06f87d09cbbdff802bd79855352e953",
+        "mapped_sha256": "578d4b62fafedd12f80622efe746a7d7ead4119011ebce7f8f1c222f1a7dd1ed",
+        "finished_at": "2026-12-19T14:30:48+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 521.3198785858133,
+      "delta_throughput_percent": -7.776957317487076,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "train-execute",
+      "group": "feature",
+      "description": "train the predictor from execute instead of commit",
+      "status": "ok",
+      "overrides": {
+        "TRAIN_EXECUTE": 1
+      },
+      "ipc_geomean": 1.1028801292625752,
+      "delta_ipc_percent": 0.24347912494833146,
+      "total_cycles": 288442,
+      "delta_cycles_percent": -0.14021263852489474,
+      "area_um2": 32728.33078400222,
+      "delta_area_percent": -4.378316164200502,
+      "estimated_fmax_mhz": 475.17401392111367,
+      "delta_fmax_percent": -7.517401392111367,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16590,
+          "ipc": 1.3093429776974082
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132134,
+          "ipc": 1.0587736691540406
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121277,
+          "ipc": 1.6138179539401536
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5273,
+          "ipc": 1.0009482268158543
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4544,
+          "ipc": 0.9955985915492958
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/train-execute/synth/report.json",
+        "log": "ablation/results/train-execute/synth/synth.log",
+        "area_um2": 32728.33078400222,
+        "logic_area_um2": 20916.599220002227,
+        "combinational_area_um2": 14204.258820002226,
+        "sequential_area_um2": 6712.3404,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 475.17401392111367,
+        "minimum_period_ns": 2.1044921875,
+        "worst_setup_slack_ns": -0.104118,
+        "timing_report": "ablation/results/train-execute/synth/timing.rpt",
+        "critical_paths": "ablation/results/train-execute/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "memory.write_back.data_cache.arrays[2].tags.lane_0/rd_out[15]",
+          "endpoint": "_396420_/D"
+        },
+        "student_top_sha256": "a7428997c086659b631ffde72286211d82baf1462b1dc749c0fc2db0c43e8cc7",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "fa693dab903947ec902017a479c2c9414b5d4363189e333c4f0751c720216b84",
+        "mapped_sha256": "8d173b24bb33dfdb24cfc51faaa518e48ef4613e7895e898ab548af08ee3debe",
+        "finished_at": "2026-12-19T12:11:44+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 524.0599778955345,
+      "delta_throughput_percent": -7.2922255702913885,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "icache-1k",
+      "group": "cache",
+      "description": "shrink the I-cache to 1 KiB",
+      "status": "ok",
+      "overrides": {
+        "ICACHE_BYTES": 1024
+      },
+      "ipc_geomean": 1.095747380475057,
+      "delta_ipc_percent": -0.404833901294277,
+      "total_cycles": 288978,
+      "delta_cycles_percent": 0.045352729991998686,
+      "area_um2": 33733.085822003966,
+      "delta_area_percent": -1.4427442521984246,
+      "estimated_fmax_mhz": 501.46914789422135,
+      "delta_fmax_percent": -2.3996082272282004,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5448,
+          "ipc": 0.9687958883994127
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/icache-1k/synth/report.json",
+        "log": "ablation/results/icache-1k/synth/synth.log",
+        "area_um2": 33733.085822003966,
+        "logic_area_um2": 22272.058080003975,
+        "combinational_area_um2": 14955.522480003976,
+        "sequential_area_um2": 7316.5356,
+        "sram_area_um2": 11461.027741999995,
+        "estimated_fmax_mhz": 501.46914789422135,
+        "minimum_period_ns": 1.994140625,
+        "worst_setup_slack_ns": 0.005864,
+        "timing_report": "ablation/results/icache-1k/synth/timing.rpt",
+        "critical_paths": "ablation/results/icache-1k/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "memory.instruction_cache.per_line_tags.tag_array.lane_0/rd_out[2]",
+          "endpoint": "_406945_/D"
+        },
+        "student_top_sha256": "7ea70320632d582fa14249c6b70b69a1cb20443ce39c4dd2910a4160510653e7",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "ae790d0e0290dd1e39093aa7075cf96df282f5d391e338e13042d27405037268",
+        "mapped_sha256": "9944a3a8b1dc84f6ea8b4a9c8fbd626494266a0a7d7a5be3318d9d1e40b647fc",
+        "finished_at": "2026-12-19T14:36:16+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 549.483505194152,
+      "delta_throughput_percent": -2.7947277009204075,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "icache-4k",
+      "group": "cache",
+      "description": "enlarge the I-cache to 4 KiB",
+      "status": "ok",
+      "overrides": {
+        "ICACHE_BYTES": 4096
+      },
+      "ipc_geomean": 1.100201368597644,
+      "delta_ipc_percent": 0.0,
+      "total_cycles": 288847,
+      "delta_cycles_percent": 0.0,
+      "area_um2": 34645.942540004675,
+      "delta_area_percent": 1.2243302482437546,
+      "estimated_fmax_mhz": 482.5636192271442,
+      "delta_fmax_percent": -6.079170593779448,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/icache-4k/synth/report.json",
+        "log": "ablation/results/icache-4k/synth/synth.log",
+        "area_um2": 34645.942540004675,
+        "logic_area_um2": 22133.475180004683,
+        "combinational_area_um2": 14809.941180004684,
+        "sequential_area_um2": 7323.534,
+        "sram_area_um2": 12512.467359999995,
+        "estimated_fmax_mhz": 482.5636192271442,
+        "minimum_period_ns": 2.072265625,
+        "worst_setup_slack_ns": -0.07185,
+        "timing_report": "ablation/results/icache-4k/synth/timing.rpt",
+        "critical_paths": "ablation/results/icache-4k/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_392466_/QN",
+          "endpoint": "_395335_/D"
+        },
+        "student_top_sha256": "403f48dc28794409d9791188440b9eb452a1665d752ca51203f5b11098f1d54b",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "05eac46093df6be2acc58dc387c44653057de2245681f71e1c7e2f93e3f3dc52",
+        "mapped_sha256": "918ee6adb7390d0059b79d380d8aa56d16606e0ba0e973a1e033c99a01331ab7",
+        "finished_at": "2026-12-19T14:38:45+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 530.9171543091364,
+      "delta_throughput_percent": -6.079170593779438,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "icache-line-64",
+      "group": "cache",
+      "description": "64-byte I-cache lines",
+      "status": "ok",
+      "overrides": {
+        "ICACHE_LINE_BYTES": 64
+      },
+      "ipc_geomean": 1.0985250070957095,
+      "delta_ipc_percent": -0.1523686072188002,
+      "total_cycles": 288976,
+      "delta_cycles_percent": 0.04466032190051372,
+      "area_um2": 34043.966999003766,
+      "delta_area_percent": -0.5344491786193339,
+      "estimated_fmax_mhz": 476.27906976744185,
+      "delta_fmax_percent": -7.302325581395353,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8627,
+          "ipc": 0.8068853599165411
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16714,
+          "ipc": 1.2996290534880939
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132410,
+          "ipc": 1.056566724567631
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121335,
+          "ipc": 1.6130465240862075
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5357,
+          "ipc": 0.9852529400784021
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4533,
+          "ipc": 0.9980145598941098
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/icache-line-64/synth/report.json",
+        "log": "ablation/results/icache-line-64/synth/synth.log",
+        "area_um2": 34043.966999003766,
+        "logic_area_um2": 22218.12666000377,
+        "combinational_area_um2": 14895.175860003772,
+        "sequential_area_um2": 7322.9508,
+        "sram_area_um2": 11825.840338999995,
+        "estimated_fmax_mhz": 476.27906976744185,
+        "minimum_period_ns": 2.099609375,
+        "worst_setup_slack_ns": -0.099206,
+        "timing_report": "ablation/results/icache-line-64/synth/timing.rpt",
+        "critical_paths": "ablation/results/icache-line-64/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "memory.write_back.data_cache.arrays[0].tags.lane_0/rd_out[16]",
+          "endpoint": "_396816_/D"
+        },
+        "student_top_sha256": "0add5f1d37a326cd11e3e01812e80d9269f48b09c4e74251599b5a4f7d10f233",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "13153e2e43a160f593b6bf15cf2101d74e3e3997f4a71ffc5ff3cc2165a59d24",
+        "mapped_sha256": "365d40839f077f20011aec7643c1b640a6b5106f892907b9d5c7bf7083f449f0",
+        "finished_at": "2026-12-19T14:42:53+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 523.204468495817,
+      "delta_throughput_percent": -7.443567736831191,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "dcache-8k",
+      "group": "cache",
+      "description": "shrink the D-cache to 8 KiB",
+      "status": "ok",
+      "overrides": {
+        "DCACHE_BYTES": 8192
+      },
+      "ipc_geomean": 0.8697992253841763,
+      "delta_ipc_percent": -20.94181572480195,
+      "total_cycles": 657757,
+      "delta_cycles_percent": 127.71813451411992,
+      "area_um2": 25476.678504004798,
+      "delta_area_percent": -25.565317914500973,
+      "estimated_fmax_mhz": 468.22130772748056,
+      "delta_fmax_percent": -8.87059899405578,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8612,
+          "ipc": 0.8082907570831398
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16682,
+          "ipc": 1.3021220477161013
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 136085,
+          "ipc": 1.0280339493698791
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 486550,
+          "ipc": 0.4022587606618025
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5298,
+          "ipc": 0.9962249905624764
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4530,
+          "ipc": 0.9986754966887417
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/dcache-8k/synth/report.json",
+        "log": "ablation/results/dcache-8k/synth/synth.log",
+        "area_um2": 25476.678504004798,
+        "logic_area_um2": 21994.498620004797,
+        "combinational_area_um2": 14746.197420004797,
+        "sequential_area_um2": 7248.3012,
+        "sram_area_um2": 3482.1798840000015,
+        "estimated_fmax_mhz": 468.22130772748056,
+        "minimum_period_ns": 2.1357421875,
+        "worst_setup_slack_ns": -0.13518,
+        "timing_report": "ablation/results/dcache-8k/synth/timing.rpt",
+        "critical_paths": "ablation/results/dcache-8k/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "memory.instruction_cache.per_line_tags.tag_array.lane_0/rd_out[6]",
+          "endpoint": "_404060_/D"
+        },
+        "student_top_sha256": "eb0e526ff6fde520be45097100097566ecd60b66a41cd53f915922effa7c60eb",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "08fafdd359cc1ff0489cb1c1bb5d1667dd3c970cbfad065b41c38f49d4cb3597",
+        "mapped_sha256": "7879a2969c601dd3ca7b49e87790ca4aee25876ebe6250003d6a11c7dff24972",
+        "finished_at": "2026-12-19T14:43:23+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 407.2585307697286,
+      "delta_throughput_percent": -27.954750223836434,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "dcache-16k",
+      "group": "cache",
+      "description": "shrink the D-cache to 16 KiB",
+      "status": "ok",
+      "overrides": {
+        "DCACHE_BYTES": 16384
+      },
+      "ipc_geomean": 1.0873342946131717,
+      "delta_ipc_percent": -1.1695199035130388,
+      "total_cycles": 298297,
+      "delta_cycles_percent": 3.2716282322475143,
+      "area_um2": 28406.146352004456,
+      "delta_area_percent": -17.006352588182295,
+      "estimated_fmax_mhz": 496.1240310077519,
+      "delta_fmax_percent": -3.439922480620161,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8616,
+          "ipc": 0.8079155060352832
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16686,
+          "ipc": 1.3018099005154022
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132516,
+          "ipc": 1.0557215732439855
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 130643,
+          "ipc": 1.4981208331100786
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5309,
+          "ipc": 0.9941608589188171
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4527,
+          "ipc": 0.9993373094764745
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/dcache-16k/synth/report.json",
+        "log": "ablation/results/dcache-16k/synth/synth.log",
+        "area_um2": 28406.146352004456,
+        "logic_area_um2": 22146.553440004456,
+        "combinational_area_um2": 14874.632640004456,
+        "sequential_area_um2": 7271.9208,
+        "sram_area_um2": 6259.592911999999,
+        "estimated_fmax_mhz": 496.1240310077519,
+        "minimum_period_ns": 2.015625,
+        "worst_setup_slack_ns": -0.014962,
+        "timing_report": "ablation/results/dcache-16k/synth/timing.rpt",
+        "critical_paths": "ablation/results/dcache-16k/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_394575_/QN",
+          "endpoint": "_397435_/D"
+        },
+        "student_top_sha256": "520b19594b0829f4ab62a7b88243583663a02c2623d9f2cf5f35fece644380f1",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "1576664a9c98dd416cf1f31c3c587f9c9fca93347094433b5d0c7a85d0737bc4",
+        "mapped_sha256": "edcc604055a1fb3ea6be48808569e3867d39f4759bc52dc8352a2535807b9cef",
+        "finished_at": "2026-12-19T14:44:55+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 539.4526732964572,
+      "delta_throughput_percent": -4.569211806056927,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "dcache-64k",
+      "group": "cache",
+      "description": "enlarge the D-cache to 64 KiB",
+      "status": "ok",
+      "overrides": {
+        "DCACHE_BYTES": 65536
+      },
+      "ipc_geomean": 1.0984441201032416,
+      "delta_ipc_percent": -0.15972062429282508,
+      "total_cycles": 288943,
+      "delta_cycles_percent": 0.03323558839107843,
+      "area_um2": 45638.4921240027,
+      "delta_area_percent": 33.34103390195422,
+      "estimated_fmax_mhz": 516.6498486377396,
+      "delta_fmax_percent": 0.5549949545913258,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8640,
+          "ipc": 0.8056712962962963
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16710,
+          "ipc": 1.2999401555954517
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132411,
+          "ipc": 1.0565587451193632
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121298,
+          "ipc": 1.6135385579317054
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5333,
+          "ipc": 0.9896868554284642
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4551,
+          "ipc": 0.994067237969677
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/dcache-64k/synth/report.json",
+        "log": "ablation/results/dcache-64k/synth/synth.log",
+        "area_um2": 45638.4921240027,
+        "logic_area_um2": 22727.8580400027,
+        "combinational_area_um2": 15315.386040002699,
+        "sequential_area_um2": 7412.472,
+        "sram_area_um2": 22910.63408400001,
+        "estimated_fmax_mhz": 516.6498486377396,
+        "minimum_period_ns": 1.935546875,
+        "worst_setup_slack_ns": 0.065072,
+        "timing_report": "ablation/results/dcache-64k/synth/timing.rpt",
+        "critical_paths": "ablation/results/dcache-64k/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "memory.instruction_cache.per_line_tags.tag_array.lane_0/rd_out[11]",
+          "endpoint": "_416734_/D"
+        },
+        "student_top_sha256": "aa189d46837595d36d072ca71dc01f30b6da87ca60da3df1eb2ee8694df58440",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "b35d8e55754a83fe3ff2ba12aa4f49187b749810c69d02ffd85a5881f1c762a1",
+        "mapped_sha256": "362a149640fe4385f8574098aa71df1727faea59a5ae1f2bf8c86c6f5d9c5d47",
+        "finished_at": "2026-12-19T14:48:58+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 567.5109883883548,
+      "delta_throughput_percent": 0.39438788889223364,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "dcache-1way",
+      "group": "cache",
+      "description": "direct-mapped D-cache",
+      "status": "ok",
+      "overrides": {
+        "DCACHE_WAYS": 1
+      },
+      "ipc_geomean": 1.100201368597644,
+      "delta_ipc_percent": 0.0,
+      "total_cycles": 288847,
+      "delta_cycles_percent": 0.0,
+      "area_um2": 34101.23781400208,
+      "delta_area_percent": -0.36712222873821476,
+      "estimated_fmax_mhz": 501.46914789422135,
+      "delta_fmax_percent": -2.3996082272282004,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/dcache-1way/synth/report.json",
+        "log": "ablation/results/dcache-1way/synth/synth.log",
+        "area_um2": 34101.23781400208,
+        "logic_area_um2": 22300.25580000208,
+        "combinational_area_um2": 15001.50780000208,
+        "sequential_area_um2": 7298.748,
+        "sram_area_um2": 11800.982014,
+        "estimated_fmax_mhz": 501.46914789422135,
+        "minimum_period_ns": 1.994140625,
+        "worst_setup_slack_ns": 0.005888,
+        "timing_report": "ablation/results/dcache-1way/synth/timing.rpt",
+        "critical_paths": "ablation/results/dcache-1way/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_417823_/QN",
+          "endpoint": "_420129_/D"
+        },
+        "student_top_sha256": "647763ec8c3dca509ecefd5f4bd90e868de92af3f6cfb5518c264d173d75e245",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "729821a93e25d43706c3ec8e44bd4a33f1f4fc7e153af6325504cff5457afee7",
+        "mapped_sha256": "f65468a0bff0ade745ed3931e8a25e404ba648b5c027421f013b56e83af25a8f",
+        "finished_at": "2026-12-19T12:32:09+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 551.7170428227166,
+      "delta_throughput_percent": -2.3996082272282004,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": true
+    },
+    {
+      "name": "dcache-2way",
+      "group": "cache",
+      "description": "two-way D-cache",
+      "status": "ok",
+      "overrides": {
+        "DCACHE_WAYS": 2
+      },
+      "ipc_geomean": 1.100201368597644,
+      "delta_ipc_percent": 0.0,
+      "total_cycles": 288847,
+      "delta_cycles_percent": 0.0,
+      "area_um2": 34083.211686001756,
+      "delta_area_percent": -0.4197887922671284,
+      "estimated_fmax_mhz": 506.67986145472537,
+      "delta_fmax_percent": -1.385452746165261,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5317,
+          "ipc": 0.9926650366748166
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4535,
+          "ipc": 0.997574421168688
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/dcache-2way/synth/report.json",
+        "log": "ablation/results/dcache-2way/synth/synth.log",
+        "area_um2": 34083.211686001756,
+        "logic_area_um2": 22276.854900001756,
+        "combinational_area_um2": 14958.861300001756,
+        "sequential_area_um2": 7317.9936,
+        "sram_area_um2": 11806.356785999998,
+        "estimated_fmax_mhz": 506.67986145472537,
+        "minimum_period_ns": 1.9736328125,
+        "worst_setup_slack_ns": 0.02707,
+        "timing_report": "ablation/results/dcache-2way/synth/timing.rpt",
+        "critical_paths": "ablation/results/dcache-2way/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "memory.instruction_cache.per_line_tags.tag_array.lane_0/rd_out[1]",
+          "endpoint": "_407391_/D"
+        },
+        "student_top_sha256": "8e2b557d3ff2e5d5dbe1425f6ed3b69cf29e2a319abe61aaebd84db2871ccb61",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "aa95e161cefea4ff82d9338ca1bff3dc30e4cda9595ed81cae5c47dc44c4d0d8",
+        "mapped_sha256": "f6121ae433573334d518d49f892a41abdcbb34569fce3285e1c1288524f0153d",
+        "finished_at": "2026-12-19T12:35:05+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 557.4498770133534,
+      "delta_throughput_percent": -1.385452746165261,
+      "meets_stage3": true,
+      "meets_stage3_500mhz": true
+    },
+    {
+      "name": "dcache-line-64",
+      "group": "cache",
+      "description": "64-byte D-cache lines",
+      "status": "ok",
+      "overrides": {
+        "DCACHE_LINE_BYTES": 64
+      },
+      "ipc_geomean": 1.0353686845746202,
+      "delta_ipc_percent": -5.892801615549869,
+      "total_cycles": 298935,
+      "delta_cycles_percent": 3.492506413429952,
+      "area_um2": 35098.987464000704,
+      "delta_area_percent": 2.547982186733022,
+      "estimated_fmax_mhz": 478.7283777466106,
+      "delta_fmax_percent": -6.825619448340337,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 9546,
+          "ipc": 0.7292059501361827
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 17014,
+          "ipc": 1.2767132949335842
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 134789,
+          "ipc": 1.0379185245086766
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 126832,
+          "ipc": 1.543135801690425
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5278,
+          "ipc": 1.0
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 5476,
+          "ipc": 0.8261504747991234
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/dcache-line-64/synth/report.json",
+        "log": "ablation/results/dcache-line-64/synth/synth.log",
+        "area_um2": 35098.987464000704,
+        "logic_area_um2": 22980.893940000704,
+        "combinational_area_um2": 15383.255940000705,
+        "sequential_area_um2": 7597.638,
+        "sram_area_um2": 12118.093523999998,
+        "estimated_fmax_mhz": 478.7283777466106,
+        "minimum_period_ns": 2.0888671875,
+        "worst_setup_slack_ns": -0.088202,
+        "timing_report": "ablation/results/dcache-line-64/synth/timing.rpt",
+        "critical_paths": "ablation/results/dcache-line-64/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_432374_/QN",
+          "endpoint": "_432043_/D"
+        },
+        "student_top_sha256": "392362c5b0aa5a940905fd33d83290063c76079caf3c9eab437755e21a8d4c27",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "74b2020579faa4746f82363028ae0f2c5394d092dd98d69557cfae46507ca64d",
+        "mapped_sha256": "5449749004841a178bef9bad71ca29faf83dc8bacd656301df6dab65afc8f617",
+        "finished_at": "2026-12-19T14:53:32+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 495.6603707360501,
+      "delta_throughput_percent": -12.316200850767123,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "dcache-line-512",
+      "group": "cache",
+      "description": "512-byte D-cache lines",
+      "status": "ok",
+      "overrides": {
+        "DCACHE_LINE_BYTES": 512
+      },
+      "ipc_geomean": 1.0928786883089108,
+      "delta_ipc_percent": -0.6655763660853187,
+      "total_cycles": 288965,
+      "delta_cycles_percent": 0.040852077397368625,
+      "area_um2": 33974.992520003536,
+      "delta_area_percent": -0.7359704803694078,
+      "estimated_fmax_mhz": 487.15509039010465,
+      "delta_fmax_percent": -5.185537583254041,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8704,
+          "ipc": 0.7997472426470589
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16728,
+          "ipc": 1.2985413677666189
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132235,
+          "ipc": 1.0579649865769274
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121292,
+          "ipc": 1.6136183754905518
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5433,
+          "ipc": 0.9714706423706976
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4573,
+          "ipc": 0.9892849333041767
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/dcache-line-512/synth/report.json",
+        "log": "ablation/results/dcache-line-512/synth/synth.log",
+        "area_um2": 33974.992520003536,
+        "logic_area_um2": 22214.32128000354,
+        "combinational_area_um2": 14941.525680003539,
+        "sequential_area_um2": 7272.7956,
+        "sram_area_um2": 11760.671239999998,
+        "estimated_fmax_mhz": 487.15509039010465,
+        "minimum_period_ns": 2.052734375,
+        "worst_setup_slack_ns": -0.051881,
+        "timing_report": "ablation/results/dcache-line-512/synth/timing.rpt",
+        "critical_paths": "ablation/results/dcache-line-512/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_397903_/QN",
+          "endpoint": "_419229_/D"
+        },
+        "student_top_sha256": "41d88646fae31e2a914174fd3320966f5b92d96b1f7c58767748d5a1fd0c7282",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "3b165c4523e729fd9846dfda2ae517c5208b35eed1a3a8e856459fd69c047544",
+        "mapped_sha256": "8c839a4654bc2b26de021950611bbe4f85207c6b3a7b55b4dec2d23706709133",
+        "finished_at": "2026-12-19T14:51:48+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 532.4014161885465,
+      "delta_throughput_percent": -5.81660023673074,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
     },
     {
       "name": "write-through",
       "group": "cache",
+      "description": "write-through, write-no-allocate D-cache",
+      "status": "ok",
       "overrides": {
         "DCACHE_WRITE_BACK": 0,
         "DCACHE_WAYS": 1
       },
-      "status": "ok",
       "ipc_geomean": 0.3830147854353831,
       "delta_ipc_percent": -65.18684702932269,
       "total_cycles": 1158605,
       "delta_cycles_percent": 301.1137384151471,
-      "area_um2": null,
-      "delta_area_percent": null,
-      "estimated_fmax_mhz": null,
-      "delta_fmax_percent": null,
-      "synth": null,
+      "area_um2": 35093.27734400207,
+      "delta_area_percent": 2.5312990478104203,
+      "estimated_fmax_mhz": 487.38695859114705,
+      "delta_fmax_percent": -5.140409328891005,
       "benchmarks": [
         {
           "name": "perf_median",
@@ -936,7 +4227,667 @@
           "ipc": 0.4467706893146356
         }
       ],
-      "error": null
+      "synth": {
+        "report": "ablation/results/write-through/synth/report.json",
+        "log": "ablation/results/write-through/synth/synth.log",
+        "area_um2": 35093.27734400207,
+        "logic_area_um2": 23383.666440002067,
+        "combinational_area_um2": 15583.949640002067,
+        "sequential_area_um2": 7799.7168,
+        "sram_area_um2": 11709.610904,
+        "estimated_fmax_mhz": 487.38695859114705,
+        "minimum_period_ns": 2.0517578125,
+        "worst_setup_slack_ns": -0.051638,
+        "timing_report": "ablation/results/write-through/synth/timing.rpt",
+        "critical_paths": "ablation/results/write-through/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "memory.instruction_cache.per_line_tags.tag_array.lane_0/rd_out[14]",
+          "endpoint": "_423542_/D"
+        },
+        "student_top_sha256": "7ff5d4fb936754f0da295b7a2d611ce9fff4b73c0432c828dcf380a584ad5eb4",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "a4a21520f0e41fb825fe8f094c20937c84b4da2d7f57eb8e6ad5d42d09062079",
+        "mapped_sha256": "966d2c8c8f513e2345d14ed8ff234f2ded705cee2eec9a5b1a5773cbd4835abb",
+        "finished_at": "2026-12-19T14:55:23+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 186.67641136879212,
+      "delta_throughput_percent": -66.97638559230849,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "fast-hit-off",
+      "group": "cache",
+      "description": "disable D-cache synchronous hit bypass",
+      "status": "ok",
+      "overrides": {
+        "FAST_HIT_RESPONSE": 0
+      },
+      "ipc_geomean": 1.0791260709306632,
+      "delta_ipc_percent": -1.9155854799421057,
+      "total_cycles": 298858,
+      "delta_cycles_percent": 3.4658487019079365,
+      "area_um2": 34138.770824002706,
+      "delta_area_percent": -0.25746281349422473,
+      "estimated_fmax_mhz": 499.5121951219512,
+      "delta_fmax_percent": -2.7804878048780513,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8915,
+          "ipc": 0.7808188446438586
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16743,
+          "ipc": 1.2973780087200621
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 139035,
+          "ipc": 1.0062214550293092
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 124278,
+          "ipc": 1.574848323918956
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5351,
+          "ipc": 0.9863576901513735
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4536,
+          "ipc": 0.9973544973544973
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/fast-hit-off/synth/report.json",
+        "log": "ablation/results/fast-hit-off/synth/synth.log",
+        "area_um2": 34138.770824002706,
+        "logic_area_um2": 22327.03926000271,
+        "combinational_area_um2": 15008.170860002712,
+        "sequential_area_um2": 7318.8684,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 499.5121951219512,
+        "minimum_period_ns": 2.001953125,
+        "worst_setup_slack_ns": -0.001011,
+        "timing_report": "ablation/results/fast-hit-off/synth/timing.rpt",
+        "critical_paths": "ablation/results/fast-hit-off/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_420443_/QN",
+          "endpoint": "_410532_/D"
+        },
+        "student_top_sha256": "c51dd239566423f8fef015819c6f14e7db9451dd541fe907f995c5a655904102",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "0d2893901597997c5cad5e9f93b9477103f97a79a242130f9b4910c0ec6144a3",
+        "mapped_sha256": "63b12253e12efb665f47ff76ce762a271d1b0a7323c42aebe8a1ef3e5a9487e9",
+        "finished_at": "2026-12-19T15:00:05+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 539.036632503902,
+      "delta_throughput_percent": -4.642810664158348,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "pipelined-store-off",
+      "group": "cache",
+      "description": "disable overlap of successive store hits",
+      "status": "ok",
+      "overrides": {
+        "PIPELINED_STORE_HITS": 0
+      },
+      "ipc_geomean": 1.0775329708812387,
+      "delta_ipc_percent": -2.0603862495916725,
+      "total_cycles": 290125,
+      "delta_cycles_percent": 0.44244877045633846,
+      "area_um2": 34234.517684002596,
+      "delta_area_percent": 0.02227879739340466,
+      "estimated_fmax_mhz": 490.656444657403,
+      "delta_fmax_percent": -4.504072831815997,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16698,
+          "ipc": 1.3008743562103247
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132527,
+          "ipc": 1.05563394629019
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121748,
+          "ipc": 1.6075746624174525
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5990,
+          "ipc": 0.881135225375626
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4538,
+          "ipc": 0.996914940502424
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/pipelined-store-off/synth/report.json",
+        "log": "ablation/results/pipelined-store-off/synth/synth.log",
+        "area_um2": 34234.517684002596,
+        "logic_area_um2": 22422.7861200026,
+        "combinational_area_um2": 15103.917720002599,
+        "sequential_area_um2": 7318.8684,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 490.656444657403,
+        "minimum_period_ns": 2.0380859375,
+        "worst_setup_slack_ns": -0.037437,
+        "timing_report": "ablation/results/pipelined-store-off/synth/timing.rpt",
+        "critical_paths": "ablation/results/pipelined-store-off/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_399544_/QN",
+          "endpoint": "_402412_/D"
+        },
+        "student_top_sha256": "d8e851417d7cccfb1d6cf1ab79bd7f6eaaf2b7e745d19dd1c339c191cf8edb5f",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "4ced4b84c9ecce3ddb4b4db6d86b2b49706dfb9c3686d85829db0bbaf2dbaeb3",
+        "mapped_sha256": "592f39f18ff6079864599c7a93da6854be9cd847f5c5d3539c73f8add683521b",
+        "finished_at": "2026-12-19T15:02:28+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 528.6984964937175,
+      "delta_throughput_percent": -6.4716577841093414,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "fast-instr-off",
+      "group": "cache",
+      "description": "disable I-cache synchronous hit bypass",
+      "status": "ok",
+      "overrides": {
+        "FAST_INSTRUCTION_RESPONSE": 0
+      },
+      "ipc_geomean": 1.0873487009331368,
+      "delta_ipc_percent": -1.1682104777682278,
+      "total_cycles": 291015,
+      "delta_cycles_percent": 0.7505703711653489,
+      "area_um2": 34215.155444003896,
+      "delta_area_percent": -0.03429145679180179,
+      "estimated_fmax_mhz": 512.0,
+      "delta_fmax_percent": -0.34999999999999476,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8727,
+          "ipc": 0.7976395095680073
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 17434,
+          "ipc": 1.245956177584031
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 133657,
+          "ipc": 1.0467091136266713
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121317,
+          "ipc": 1.613285854414468
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5338,
+          "ipc": 0.9887598351442488
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4542,
+          "ipc": 0.9960369881109643
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/fast-instr-off/synth/report.json",
+        "log": "ablation/results/fast-instr-off/synth/synth.log",
+        "area_um2": 34215.155444003896,
+        "logic_area_um2": 22403.423880003902,
+        "combinational_area_um2": 15084.555480003903,
+        "sequential_area_um2": 7318.8684,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 512.0,
+        "minimum_period_ns": 1.953125,
+        "worst_setup_slack_ns": 0.047737,
+        "timing_report": "ablation/results/fast-instr-off/synth/timing.rpt",
+        "critical_paths": "ablation/results/fast-instr-off/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_401677_/QN",
+          "endpoint": "_423331_/D"
+        },
+        "student_top_sha256": "c913ef81f560d11425e85589ab1034c00e4f971df930f87c2098c4551015b283",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "a0147dedd9d588a1030cdda5748e7a569a96aa9e314636df50ebc1ee69a91e32",
+        "mapped_sha256": "1ed70e59a0abb06ab94a7e813a2fca4bee30646994e6398daf6eebfb9058f677",
+        "finished_at": "2026-12-19T15:01:50+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 556.7225348777661,
+      "delta_throughput_percent": -1.5141217410960306,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "rob16-prf48",
+      "group": "interaction",
+      "description": "ROB 16 and PRF 48",
+      "status": "ok",
+      "overrides": {
+        "ROB_DEPTH": 16,
+        "PRF_SIZE": 48
+      },
+      "ipc_geomean": 1.0725123097718199,
+      "delta_ipc_percent": -2.516726448097184,
+      "total_cycles": 295977,
+      "delta_cycles_percent": 2.468434846129619,
+      "area_um2": 30174.789584008133,
+      "delta_area_percent": -11.838944416188102,
+      "estimated_fmax_mhz": 526.7489711934156,
+      "delta_fmax_percent": 2.5205761316872355,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8666,
+          "ipc": 0.8032540964689592
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16702,
+          "ipc": 1.300562806849479
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132757,
+          "ipc": 1.0538050724255594
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 127500,
+          "ipc": 1.5350509803921568
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5704,
+          "ipc": 0.9253155680224404
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4648,
+          "ipc": 0.9733218588640276
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/rob16-prf48/synth/report.json",
+        "log": "ablation/results/rob16-prf48/synth/synth.log",
+        "area_um2": 30174.789584008133,
+        "logic_area_um2": 18363.05802000814,
+        "combinational_area_um2": 12101.82282000814,
+        "sequential_area_um2": 6261.2352,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 526.7489711934156,
+        "minimum_period_ns": 1.8984375,
+        "worst_setup_slack_ns": 0.101744,
+        "timing_report": "ablation/results/rob16-prf48/synth/timing.rpt",
+        "critical_paths": "ablation/results/rob16-prf48/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_342551_/QN",
+          "endpoint": "_342356_/D"
+        },
+        "student_top_sha256": "288dcd7139060f614c2eb44ee21d448c86d1b3defa00eb4c41d5f4ae37f6850a",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "21f8f83caf37e4e2d5c6e4c5928154ba9214e8554630ae9580edd6d69a65ccbf",
+        "mapped_sha256": "086ca09af077cd622226ed1aa7ccde27f1a4c5cc5739ed5d875f5de1ff9cf9e5",
+        "finished_at": "2026-12-19T15:01:11+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 564.94475576458,
+      "delta_throughput_percent": -0.0595863225605342,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "rob16-prf96",
+      "group": "interaction",
+      "description": "ROB 16 and PRF 96",
+      "status": "ok",
+      "overrides": {
+        "ROB_DEPTH": 16,
+        "PRF_SIZE": 96
+      },
+      "ipc_geomean": 1.0725123097718199,
+      "delta_ipc_percent": -2.516726448097184,
+      "total_cycles": 295977,
+      "delta_cycles_percent": 2.468434846129619,
+      "area_um2": 32058.511004004515,
+      "delta_area_percent": -6.335314694086202,
+      "estimated_fmax_mhz": 464.1885766092475,
+      "delta_fmax_percent": -9.655485040797828,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8666,
+          "ipc": 0.8032540964689592
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16702,
+          "ipc": 1.300562806849479
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132757,
+          "ipc": 1.0538050724255594
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 127500,
+          "ipc": 1.5350509803921568
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5704,
+          "ipc": 0.9253155680224404
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4648,
+          "ipc": 0.9733218588640276
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/rob16-prf96/synth/report.json",
+        "log": "ablation/results/rob16-prf96/synth/synth.log",
+        "area_um2": 32058.511004004515,
+        "logic_area_um2": 20246.77944000452,
+        "combinational_area_um2": 13395.34584000452,
+        "sequential_area_um2": 6851.4336,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 464.1885766092475,
+        "minimum_period_ns": 2.154296875,
+        "worst_setup_slack_ns": -0.153793,
+        "timing_report": "ablation/results/rob16-prf96/synth/timing.rpt",
+        "critical_paths": "ablation/results/rob16-prf96/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "memory.write_back.data_cache.arrays[0].tags.lane_0/rd_out[13]",
+          "endpoint": "_376397_/D"
+        },
+        "student_top_sha256": "2e819b5994cf428992be86dd559764705eb20fe6a4d0f15c2df49629c01d089c",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "af7117d8050b2b64533564ef54e73644d89d2dde766bf39e89118a291a811afc",
+        "mapped_sha256": "f1565777811094b76aa8da856bbb40f7f873da063eeca0806fa3d3be6c661dcf",
+        "finished_at": "2026-12-19T15:04:30+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 497.84796246887737,
+      "delta_throughput_percent": -11.92920934318118,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "rob64-prf48",
+      "group": "interaction",
+      "description": "ROB 64 and PRF 48",
+      "status": "ok",
+      "overrides": {
+        "ROB_DEPTH": 64,
+        "PRF_SIZE": 48
+      },
+      "ipc_geomean": 1.077234671299969,
+      "delta_ipc_percent": -2.0874994299406424,
+      "total_cycles": 299568,
+      "delta_cycles_percent": 3.7116535743836776,
+      "area_um2": 40089.59782397402,
+      "delta_area_percent": 17.128944752116794,
+      "estimated_fmax_mhz": 376.47058823529414,
+      "delta_fmax_percent": -26.727941176470583,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8648,
+          "ipc": 0.8049259944495837
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16698,
+          "ipc": 1.3008743562103247
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132676,
+          "ipc": 1.0544484307636648
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 131491,
+          "ipc": 1.4884592861868873
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5432,
+          "ipc": 0.9716494845360825
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4623,
+          "ipc": 0.9785853341985724
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/rob64-prf48/synth/report.json",
+        "log": "ablation/results/rob64-prf48/synth/synth.log",
+        "area_um2": 40089.59782397402,
+        "logic_area_um2": 28277.866259974027,
+        "combinational_area_um2": 19336.827059974028,
+        "sequential_area_um2": 8941.0392,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 376.47058823529414,
+        "minimum_period_ns": 2.65625,
+        "worst_setup_slack_ns": -0.655357,
+        "timing_report": "ablation/results/rob64-prf48/synth/timing.rpt",
+        "critical_paths": "ablation/results/rob64-prf48/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_511273_/QN",
+          "endpoint": "_511261_/D"
+        },
+        "student_top_sha256": "6325bfc4eda7d64967e45d8e1fed81d1bb00491e523ef1c9711ec2dde904e670",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "f9898a67f016b7498195cc8142fb464863faa52be76eaba49c2e7ba12af90233",
+        "mapped_sha256": "bac1267060a396d04ddf484129119002e2962a571369548791561a3b65173ea7",
+        "finished_at": "2026-12-19T14:19:21+00:00"
+      },
+      "error": null,
+      "correctness_passed": null,
+      "throughput_mips": 405.54717037175305,
+      "delta_throughput_percent": -28.257494986717525,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
+    },
+    {
+      "name": "rob64-prf96",
+      "group": "interaction",
+      "description": "ROB 64 and PRF 96",
+      "status": "ok",
+      "overrides": {
+        "ROB_DEPTH": 64,
+        "PRF_SIZE": 96
+      },
+      "ipc_geomean": 1.100245580416525,
+      "delta_ipc_percent": 0.0040185206220400005,
+      "total_cycles": 288848,
+      "delta_cycles_percent": 0.000346204045742482,
+      "area_um2": 42821.18998396545,
+      "delta_area_percent": 25.109780793370852,
+      "estimated_fmax_mhz": 373.7226277372263,
+      "delta_fmax_percent": -27.26277372262773,
+      "benchmarks": [
+        {
+          "name": "perf_median",
+          "instructions": 6961,
+          "cycles": 8624,
+          "ipc": 0.8071660482374768
+        },
+        {
+          "name": "perf_multiply",
+          "instructions": 21722,
+          "cycles": 16694,
+          "ipc": 1.3011860548700132
+        },
+        {
+          "name": "perf_qsort",
+          "instructions": 139900,
+          "cycles": 132395,
+          "ipc": 1.0566864307564485
+        },
+        {
+          "name": "perf_rsort",
+          "instructions": 195719,
+          "cycles": 121282,
+          "ipc": 1.613751422305041
+        },
+        {
+          "name": "perf_towers",
+          "instructions": 5278,
+          "cycles": 5331,
+          "ipc": 0.9900581504408179
+        },
+        {
+          "name": "perf_vvadd",
+          "instructions": 4524,
+          "cycles": 4522,
+          "ipc": 1.0004422821760284
+        }
+      ],
+      "synth": {
+        "report": "ablation/results/rob64-prf96/synth/report.json",
+        "log": "ablation/results/rob64-prf96/synth/synth.log",
+        "area_um2": 42821.18998396545,
+        "logic_area_um2": 31009.458419965456,
+        "combinational_area_um2": 21436.230419965457,
+        "sequential_area_um2": 9573.228,
+        "sram_area_um2": 11811.731563999994,
+        "estimated_fmax_mhz": 373.7226277372263,
+        "minimum_period_ns": 2.67578125,
+        "worst_setup_slack_ns": -0.674958,
+        "timing_report": "ablation/results/rob64-prf96/synth/timing.rpt",
+        "critical_paths": "ablation/results/rob64-prf96/synth/critical_paths.json",
+        "worst_path": {
+          "startpoint": "_563576_/QN",
+          "endpoint": "_563564_/D"
+        },
+        "student_top_sha256": "fbcbfb4643905037dd8c2020067d05a0596dbd5b543825ea7c1951134361d8e3",
+        "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+        "abc_binary_sha256": "b9a7f8fc8d126a8aba42b962167a44857eaa29fbc6aa7ad13d61d46344df9632",
+        "report_sha256": "3c8b77b615d0900d42e8dd691d7d9a7e517e98ca38a3ce1f15b7ac4beeda1804",
+        "mapped_sha256": "38a4918bee973112063c5311043aff57d0cbde83c3cbec5fe11b20931defecea",
+        "finished_at": "2026-12-19T14:34:17+00:00"
+      },
+      "error": null,
+      "correctness_passed": 19,
+      "throughput_mips": 411.1866694695334,
+      "delta_throughput_percent": -27.259850762189885,
+      "meets_stage3": false,
+      "meets_stage3_500mhz": false
     }
-  ]
+  ],
+  "source": "verification/runners/run_ablation.py + scripts/synth.py",
+  "synthesis": "All 57 configurations. Yosys 0.63 with its pinned ABC submodule, OpenSTA 3.1.0 and ASAP7 RVT TT.",
+  "abc_commit": "8e401543d3ecf65e3a3631c7a271793a4d356cb0",
+  "coverage": {
+    "all": {
+      "configurations": 57,
+      "performance_passed": 342,
+      "synthesized": 57,
+      "ipc_at_least_1_0985": 21,
+      "stage3": 17,
+      "stage3_500mhz": 7,
+      "correctness_configurations": 21
+    },
+    "main": {
+      "configurations": 53,
+      "performance_passed": 318,
+      "synthesized": 53,
+      "ipc_at_least_1_0985": 20,
+      "stage3": 17,
+      "stage3_500mhz": 7,
+      "correctness_configurations": 20
+    },
+    "interaction": {
+      "configurations": 4,
+      "performance_passed": 24,
+      "synthesized": 4,
+      "ipc_at_least_1_0985": 1,
+      "stage3": 0,
+      "stage3_500mhz": 0,
+      "correctness_configurations": 1
+    }
+  }
 }

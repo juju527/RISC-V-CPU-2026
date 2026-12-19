@@ -1,0 +1,46 @@
+--- a/verilog/frontend/fetch_frontend.sv
++++ b/verilog/frontend/fetch_frontend.sv
+@@ -548,9 +548,9 @@
+         for (genvar b = 0; b < BTB_ENTRIES; b = b + 1) begin : predictor_rows
+             if (LOCAL_HISTORY_BITS > 0) begin : local_predictor
+                 logic [HW-1:0] history;
+-                logic [1:0] counters [0:PATTERNS-1];
++                logic [2:0] counters [0:PATTERNS-1];
+                 logic [1:0] chooser;
+-                wire local_taken = counters[history][1];
++                wire local_taken = counters[history][2];
+                 assign prediction_taken[b] = chooser[1] ? local_taken : btb_counter[b][1];
+                 // Local histories train only from retired branches. Recovery
+                 // therefore needs no speculative history checkpoint. The
+@@ -567,9 +567,9 @@
+                             end
+                             for (integer p = 0; p < PATTERNS; p = p + 1) begin
+                                 if (history == HW'(p)) begin
+-                                    if (train_taken[b] && counters[p] != 2'b11)
++                                    if (train_taken[b] && counters[p] != 3'b111)
+                                         counters[p] <= counters[p] + 1'b1;
+-                                    else if (!train_taken[b] && counters[p] != 2'b00)
++                                    else if (!train_taken[b] && counters[p] != 3'b000)
+                                         counters[p] <= counters[p] - 1'b1;
+                                 end
+                             end
+@@ -577,7 +577,7 @@
+                             history <= HW'(train_taken[b]);
+                             chooser <= 2'b01;
+                             for (integer p = 0; p < PATTERNS; p = p + 1)
+-                                counters[p] <= p == 0 ? (train_taken[b] ? 2'b10 : 2'b00) : 2'b01;
++                                counters[p] <= p == 0 ? (train_taken[b] ? 3'b100 : 3'b010) : 3'b011;
+                         end
+                     end
+                 end
+--- a/verilog/student_top.sv
++++ b/verilog/student_top.sv
+@@ -24,7 +24,7 @@
+     parameter integer FETCH_OUTSTANDING = 4,
+     parameter integer BTB_ENTRIES = 64,
+     parameter integer BTB_INDEX_XOR = 1,
+-    parameter integer LOCAL_HISTORY_BITS = 1,
++    parameter integer LOCAL_HISTORY_BITS = 2,
+     parameter integer REDIRECT_OVERLAP = 1,
+     parameter integer RESPONSE_BYPASS = 1,
+     parameter integer REDIRECT_REQUEST = 1,
